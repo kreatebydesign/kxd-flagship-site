@@ -214,7 +214,13 @@
 .kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-cal-schedule,
 .kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-cal-command,
 .kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-inv-command,
-.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-filters {
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-filters,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-row,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-panel,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-view-tabs,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-empty,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-loading-shimmer,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-page--loading {
   border-color: var(--kxd-os-border-default);
   background: linear-gradient(
     180deg,
@@ -225,6 +231,42 @@
   box-shadow:
     inset 0 1px 0 rgba(244, 248, 250, 0.05),
     0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-view-tabs__tab.is-active {
+  background: rgba(14, 16, 18, 0.98);
+  color: var(--kxd-os-text-primary);
+  border: 1px solid var(--kxd-os-border-subtle);
+  box-shadow: inset 0 1px 0 rgba(244, 248, 250, 0.05);
+}
+
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-view-tabs__tab {
+  color: var(--kxd-os-text-muted);
+}
+
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-row__name,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-row__interest,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-summary__grid dd,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-summary__title,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-summary__interest,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-loading-hint {
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-row__when,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-lead-row__context {
+  color: var(--kxd-os-text-muted);
+}
+
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-loading-shimmer__eyebrow,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-loading-shimmer__title,
+.kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-loading-shimmer__lead {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 248, 250, 0.06) 0%,
+    rgba(244, 248, 250, 0.14) 50%,
+    rgba(244, 248, 250, 0.06) 100%
+  );
 }
 
 .kxd-ces-app[data-client-slug="primal-motorsports"] .kxd-ces-stat__value {
