@@ -214,6 +214,24 @@ export const CLIENT_NOTIFICATION_KIND_REGISTRY: ClientNotificationKindDefinition
     viewLabel: "Communication",
     fallbackHref: "/portal",
   },
+  {
+    kind: "managed-client.inquiry",
+    category: "general",
+    icon: "●",
+    match: (t) => t.startsWith("managed-client.inquiry"),
+    defaultTitle: "New lead received",
+    viewLabel: "Leads",
+    fallbackHref: "/portal/leads",
+  },
+  {
+    kind: "managed-client.registration-payment",
+    category: "general",
+    icon: "●",
+    match: (t) => t.startsWith("managed-client.registration.payment"),
+    defaultTitle: "Registration payment update",
+    viewLabel: "Leads",
+    fallbackHref: "/portal/leads?view=registrations",
+  },
 ];
 
 const GENERAL_KIND: ClientNotificationKindDefinition = {

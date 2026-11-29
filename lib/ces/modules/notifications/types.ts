@@ -37,6 +37,8 @@ export type ClientNotificationKind =
   | "communication.message"
   | "communication.campaign"
   | "communication.form"
+  | "managed-client.inquiry"
+  | "managed-client.registration-payment"
   | "general";
 
 export interface ClientNotificationItem {
