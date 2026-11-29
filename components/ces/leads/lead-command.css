@@ -640,6 +640,85 @@
   background: color-mix(in srgb, var(--kxd-ces-accent) 4%, transparent);
 }
 
+.kxd-lead-stage--awaiting-review {
+  color: color-mix(in srgb, #d4b896 92%, var(--kxd-os-text-primary));
+  border-color: color-mix(in srgb, #c9a574 38%, transparent);
+  background: color-mix(in srgb, #c9a574 14%, transparent);
+}
+
+.kxd-lead-panel--primal-school-ops {
+  padding: 0.35rem;
+  border-color: color-mix(in srgb, var(--kxd-ces-accent) 18%, var(--kxd-os-border-subtle));
+  background: color-mix(in srgb, var(--kxd-os-bg-elevated, #0e1012) 88%, transparent);
+}
+
+.kxd-lead-primal-school-ops {
+  border-radius: calc(var(--kxd-ces-radius, 2px) + 2px);
+  padding: 1.35rem 1.5rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--kxd-ces-accent) 22%, transparent);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--kxd-ces-accent) 7%, var(--kxd-os-bg-panel, #0a0c0e)) 0%,
+    color-mix(in srgb, var(--kxd-os-bg-surface, #080a0c) 94%, transparent) 100%
+  );
+}
+
+.kxd-lead-primal-school-ops__head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+.kxd-lead-primal-school-ops__icon {
+  flex: 0 0 auto;
+  color: var(--kxd-ces-accent);
+}
+
+.kxd-lead-primal-school-ops__title {
+  margin: 0;
+  font-family: var(--kxd-os-font-sans, inherit);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-lead-primal-school-ops__lead {
+  margin: 0 0 1.15rem;
+  max-width: 36rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--kxd-os-text-muted);
+}
+
+.kxd-lead-primal-school-ops__cta {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.kxd-lead-primal-school-ops__cta-arrow {
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.kxd-lead-primal-school-ops__attribution {
+  margin: 0.85rem 0 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--kxd-os-text-faint);
+}
+
 .kxd-lead-summary__top {
   display: flex;
   flex-wrap: wrap;

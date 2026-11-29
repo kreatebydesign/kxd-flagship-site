@@ -21,6 +21,8 @@ import {
   leadHasRegistrationPayment,
   registrationPaymentStatusClass,
 } from "@/lib/client-command/leads/registration-presentation";
+import { isPrimalAdvancedSchoolApplicationLead } from "@/lib/primal/advanced-school-lead";
+import { PrimalAdvancedSchoolOpsPanel } from "./PrimalAdvancedSchoolOpsPanel";
 
 function Fact({
   label,
@@ -121,6 +123,11 @@ export function LeadDetailScreen({
       "No interest or request summary stored for this inquiry.";
   const originatingPath = pagePathFromUrl(inquiry.landingPage);
   const keyword = inquiry.keyword?.trim() || inquiry.utmTerm?.trim() || null;
+  const showPrimalAdvancedSchoolOps = isPrimalAdvancedSchoolApplicationLead(inquiry);
+  const stageStatusLabel =
+    showPrimalAdvancedSchoolOps && stage === "NEW"
+      ? "Awaiting review"
+      : leadPresentationStageLabel(stage);
 
   return (
     <CesPage className="kxd-lead-command">
@@ -134,8 +141,14 @@ export function LeadDetailScreen({
 
       <header className="kxd-lead-summary">
         <div className="kxd-lead-summary__top">
-          <span className={`kxd-ces-status ${leadStageStatusClass(stage)}`}>
-            {leadPresentationStageLabel(stage)}
+          <span
+            className={`kxd-ces-status ${leadStageStatusClass(stage)}${
+              showPrimalAdvancedSchoolOps && stage === "NEW"
+                ? " kxd-lead-stage--awaiting-review"
+                : ""
+            }`}
+          >
+            {stageStatusLabel}
           </span>
           {showRegistration && inquiry.paymentStatus ? (
             <span
@@ -188,6 +201,8 @@ export function LeadDetailScreen({
           ) : null}
         </dl>
       </header>
+
+      {showPrimalAdvancedSchoolOps ? <PrimalAdvancedSchoolOpsPanel inquiry={inquiry} /> : null}
 
       {showRegistration ? (
         <section className="kxd-lead-panel kxd-lead-panel--registration" aria-labelledby="lead-reg-title">
