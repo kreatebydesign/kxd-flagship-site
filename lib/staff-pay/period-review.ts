@@ -9,6 +9,7 @@ import { assertStaffCapability } from "@/lib/staff/permissions";
 import { staffActorFromUser } from "@/lib/staff/actor";
 import { ensureStaffPayrollFoundation } from "./bootstrap";
 import { STAFF_PAYROLL_DEFAULTS } from "./constants";
+import { computeCanonicalShiftWage } from "./canonical-shift-wage";
 import { preliminaryGrossCentsForMinutes } from "./money";
 import type {
   PayPeriodEmployeeSummary,
@@ -19,7 +20,6 @@ import type {
   PayPeriodWorkflowState,
 } from "./types";
 import { readShiftAuditEvents } from "@/lib/staff-time/audit";
-import { minutesBetween } from "@/lib/staff-time/dates";
 import {
   allocateShiftMinutesByWorkweek,
   dateKeysBetween,
@@ -156,6 +156,20 @@ export function assertFounderMayReviewPayroll(actor: StaffActor): void {
   assertStaffCapability(actor, "admin.payroll.review");
 }
 
+async function staffPayPeriodReviewsTableReady(
+  db: NonNullable<ReturnType<typeof getConnectPostgresExecutor>>,
+): Promise<boolean> {
+  const result = await db.execute(
+    sql`
+      SELECT EXISTS (
+        SELECT 1 FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'staff_pay_period_reviews'
+      ) AS ready
+    `,
+  );
+  return Boolean((result as { rows?: { ready: boolean }[] }).rows?.[0]?.ready);
+}
+
 export async function listStaffPayPeriods(
   actor: StaffActor,
 ): Promise<PayPeriodListItem[]> {
@@ -164,6 +178,9 @@ export async function listStaffPayPeriods(
   await ensureStaffPayrollFoundation(payload);
   const db = getConnectPostgresExecutor(payload);
   if (!db) return [];
+  if (!(await staffPayPeriodReviewsTableReady(db))) {
+    throw new Error("PAY_PERIOD_REVIEW_NOT_FOUND");
+  }
 
   const periods = await db.execute(
     sql`
@@ -341,6 +358,9 @@ export async function loadStaffPayPeriodReview(
   if (!db) {
     throw new Error("PAY_PERIOD_REVIEW_REQUIRES_POSTGRES");
   }
+  if (!(await staffPayPeriodReviewsTableReady(db))) {
+    throw new Error("PAY_PERIOD_REVIEW_NOT_FOUND");
+  }
 
   const periodResult = await db.execute(
     sql`
@@ -403,19 +423,22 @@ export async function loadStaffPayPeriodReview(
   const otWindowStart = workweekStarts[0] ?? periodStart;
   const otWindowEnd = periodEnd;
 
-  const otShiftsResult = await db.execute(
-    sql`
-      SELECT id, staff_user_id, status, started_at, ended_at, local_date_key, pay_period_id, audit_events
-      FROM staff_time_shifts
-      WHERE status = 'completed'
-        AND ended_at IS NOT NULL
-        AND staff_user_id = ANY(${staffUserIds}::int[])
-        AND started_at < (${otWindowEnd}::date + interval '8 days')
-        AND ended_at > (${otWindowStart}::date - interval '1 day')
-      ORDER BY staff_user_id ASC, started_at ASC
-    `,
-  );
-  const otShiftRows = uniqueShifts((otShiftsResult as { rows?: ShiftRow[] }).rows ?? []);
+  let otShiftRows: ShiftRow[] = [];
+  if (staffUserIds.length > 0) {
+    const otShiftsResult = await db.execute(
+      sql`
+        SELECT id, staff_user_id, status, started_at, ended_at, local_date_key, pay_period_id, audit_events
+        FROM staff_time_shifts
+        WHERE status = 'completed'
+          AND ended_at IS NOT NULL
+          AND staff_user_id = ANY(${staffUserIds}::int[])
+          AND started_at < (${otWindowEnd}::date + interval '8 days')
+          AND ended_at > (${otWindowStart}::date - interval '1 day')
+        ORDER BY staff_user_id ASC, started_at ASC
+      `,
+    );
+    otShiftRows = uniqueShifts((otShiftsResult as { rows?: ShiftRow[] }).rows ?? []);
+  }
 
   const fingerprint = computePayPeriodDataFingerprint({
     payPeriodId,
@@ -545,16 +568,21 @@ export async function loadStaffPayPeriodReview(
         });
       }
 
+      const hourlyRateCents = await resolveHourlyRateCents(db, staffUserId, localDateKey);
       let minutes = 0;
-      if (status === "completed" && endedAt) {
-        minutes = minutesBetween(new Date(startedAt), new Date(endedAt));
+      let preliminaryGrossCents = 0;
+      if (status === "completed" && endedAt && hourlyRateCents > 0) {
+        const wage = computeCanonicalShiftWage({
+          startedAt,
+          endedAt,
+          hourlyRateCents,
+        });
+        minutes = wage.payableMinutes;
+        preliminaryGrossCents = wage.preliminaryGrossCents;
         if (minutes > 0) {
           datesWithMinutes.add(localDateKey);
         }
-      }
-
-      const hourlyRateCents = await resolveHourlyRateCents(db, staffUserId, localDateKey);
-      if (minutes > 0 && hourlyRateCents <= 0) {
+      } else if (status === "completed" && endedAt && hourlyRateCents <= 0) {
         exceptions.push({
           kind: "missing_or_unverified_time",
           message: `No hourly rate for ${localDateKey} on shift #${shift.id}.`,
@@ -569,7 +597,7 @@ export async function loadStaffPayPeriodReview(
         status,
         minutes,
         hourlyRateCents,
-        preliminaryGrossCents: preliminaryGrossCentsForMinutes(minutes, hourlyRateCents),
+        preliminaryGrossCents,
         hasCorrectionAudit,
         payPeriodId: shift.pay_period_id != null ? Number(shift.pay_period_id) : null,
       });

@@ -96,10 +96,25 @@ assert.equal(unsettled.settledGrossCents, 107_467);
 assert.equal(unsettled.outstandingGrossCents, 7_833);
 
 const shift12Ref = { sourceKind: "time_shift" as const, shiftId: TYLER_OCT_2026_UNPAID_SHIFT_ID };
-assert.ok(!allocationCoversSource(coveredAllocations, shift12Ref));
+const shift12Gross = preliminaryGrossCentsForMinutes(
+  TYLER_SHIFT_MINUTES[TYLER_OCT_2026_UNPAID_SHIFT_ID],
+  HOURLY,
+);
+assert.ok(!allocationCoversSource(coveredAllocations, shift12Ref, shift12Gross));
 
 const dupRefs = tylerCoveredShiftAllocationRefs();
-assert.equal(new Set(dupRefs.map((r) => (r.sourceKind === "time_shift" ? r.shiftId : r.historicalEntryId))).size, dupRefs.length);
+assert.equal(
+  new Set(
+    dupRefs.map((r) =>
+      r.sourceKind === "time_shift"
+        ? `shift:${r.shiftId}`
+        : r.sourceKind === "historical_entry"
+          ? `hist:${r.historicalEntryId}`
+          : `rounding:${r.payPeriodId}`,
+    ),
+  ).size,
+  dupRefs.length,
+);
 
 const tyler: StaffActor = {
   userId: 3,
@@ -124,7 +139,6 @@ assert.ok(actorHasStaffCapability(matt, "admin.payroll.review"));
 
 assert.equal(maskExternalReference(TYLER_OCT_2026_ZELLE_REFERENCE), "••••9F3P");
 
-const shift12Gross = preliminaryGrossCentsForMinutes(TYLER_SHIFT_MINUTES[12], HOURLY);
 assert.ok(
   allocationExceedsDocumentedGross(shift12Gross, shift12Gross, 1),
   "cannot allocate more than documented on same source",

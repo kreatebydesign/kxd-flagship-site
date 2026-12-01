@@ -15,7 +15,12 @@ export type PayableShiftSlice = {
 
 export type SettledAllocationSlice = Pick<
   StaffWagePaymentAllocationView,
-  "shiftId" | "historicalEntryId" | "grossCents" | "payableMinutes" | "status" | "sourceKind"
+  | "shiftId"
+  | "historicalEntryId"
+  | "grossCents"
+  | "payableMinutes"
+  | "status"
+  | "sourceKind"
 >;
 
 export function isShiftPayable(shift: PayableShiftSlice): boolean {
@@ -80,17 +85,37 @@ export function computeStaffWageSettlementTotals(input: {
   };
 }
 
+export function settledGrossForSource(
+  allocations: SettledAllocationSlice[],
+  source:
+    | { sourceKind: "time_shift"; shiftId: number }
+    | { sourceKind: "historical_entry"; historicalEntryId: number },
+): number {
+  return allocations
+    .filter((a) => a.status === "active")
+    .reduce((sum, a) => {
+      if (source.sourceKind === "time_shift") {
+        if (a.sourceKind === "time_shift" && a.shiftId === source.shiftId) {
+          return sum + a.grossCents;
+        }
+        return sum;
+      }
+      if (a.sourceKind === "historical_entry" && a.historicalEntryId === source.historicalEntryId) {
+        return sum + a.grossCents;
+      }
+      return sum;
+    }, 0);
+}
+
 export function allocationCoversSource(
   allocations: SettledAllocationSlice[],
-  source: { sourceKind: "time_shift"; shiftId: number } | { sourceKind: "historical_entry"; historicalEntryId: number },
+  source:
+    | { sourceKind: "time_shift"; shiftId: number }
+    | { sourceKind: "historical_entry"; historicalEntryId: number },
+  documentedGrossCents: number,
 ): boolean {
-  return allocations.some((a) => {
-    if (a.status !== "active") return false;
-    if (source.sourceKind === "time_shift") {
-      return a.sourceKind === "time_shift" && a.shiftId === source.shiftId;
-    }
-    return a.sourceKind === "historical_entry" && a.historicalEntryId === source.historicalEntryId;
-  });
+  if (documentedGrossCents <= 0) return false;
+  return settledGrossForSource(allocations, source) >= documentedGrossCents;
 }
 
 export function assertGrossMatchesMinutes(minutes: number, hourlyRateCents: number, grossCents: number): void {

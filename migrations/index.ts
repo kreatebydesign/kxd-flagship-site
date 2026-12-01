@@ -130,6 +130,7 @@ import * as migration_20261025_staff_pay_period_reviews from './20261025_staff_p
 import * as migration_20261101_staff_time_pay_requests from './20261101_staff_time_pay_requests';
 import * as migration_20261102_staff_pay_historical_entries from './20261102_staff_pay_historical_entries';
 import * as migration_20261109_staff_wage_external_payments from './20261109_staff_wage_external_payments';
+import * as migration_20261201_staff_wage_partial_allocations from './20261201_staff_wage_partial_allocations';
 import * as migration_20261027_platform_economics_snapshots from './20261027_platform_economics_snapshots';
 import * as migration_20261028_phase17_project_inquiry_attribution from './20261028_phase17_project_inquiry_attribution';
 import * as migration_20261029_staff_sales_activity_staff_recording from './20261029_staff_sales_activity_staff_recording';
@@ -860,6 +861,12 @@ export const migrations = [
     up: migration_20261109_staff_wage_external_payments.up,
     down: migration_20261109_staff_wage_external_payments.down,
     name: '20261109_staff_wage_external_payments',
+  },
+  {
+    // Partial wage allocations, rounding true-ups, declared payment excess tracking.
+    up: migration_20261201_staff_wage_partial_allocations.up,
+    down: migration_20261201_staff_wage_partial_allocations.down,
+    name: '20261201_staff_wage_partial_allocations',
   },
   {
     // Platform Economics V1 — founder-only valuation snapshots.

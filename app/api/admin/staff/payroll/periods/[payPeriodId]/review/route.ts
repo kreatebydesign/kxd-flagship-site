@@ -28,7 +28,7 @@ export async function GET(
   } catch (error) {
     const mapped = staffPayrollErrorResponse(error);
     return NextResponse.json(
-      { success: false, error: mapped.message },
+      { success: false, error: mapped.message, code: mapped.code },
       { status: mapped.status },
     );
   }

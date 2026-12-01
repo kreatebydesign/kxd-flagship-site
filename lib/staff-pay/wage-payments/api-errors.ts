@@ -32,6 +32,21 @@ export function staffWagePaymentErrorResponse(error: unknown): { status: number;
       return { status: 409, message: "Hourly rate missing for payable source." };
     case "WAGE_PAYMENT_SOURCE_ALREADY_SETTLED":
       return { status: 409, message: "One or more sources are already settled." };
+    case "WAGE_PAYMENT_ALLOCATION_EXCEEDS_DOCUMENTED":
+      return { status: 409, message: "Allocation would exceed documented gross for a source." };
+    case "WAGE_PAYMENT_DECLARED_BELOW_ALLOCATIONS":
+      return {
+        status: 400,
+        message: "Declared payment total cannot be less than allocated wage lines.",
+      };
+    case "WAGE_PAYMENT_EXCESS_REQUIRES_FOUNDER_CONFIRMATION":
+      return {
+        status: 400,
+        message:
+          "Payment exceeds allocated wages. Acknowledge to store the remainder as unresolved cash.",
+      };
+    case "WAGE_PAYMENT_ROUNDING_INVALID":
+      return { status: 400, message: "Rounding true-up allocation is invalid." };
     case "WAGE_PAYMENT_DUPLICATE_REFERENCE":
       return { status: 409, message: "External reference already recorded for this employee." };
     case "WAGE_PAYMENT_NOT_FOUND":

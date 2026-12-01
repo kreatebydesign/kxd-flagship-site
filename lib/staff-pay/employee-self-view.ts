@@ -7,7 +7,7 @@ import { getConnectPostgresExecutor } from "@/lib/connect/db";
 import type { StaffActor } from "@/lib/staff/types";
 import { assertStaffCapability } from "@/lib/staff/permissions";
 import { readShiftAuditEvents } from "@/lib/staff-time/audit";
-import { minutesBetween } from "@/lib/staff-time/dates";
+import { computeCanonicalShiftWage } from "./canonical-shift-wage";
 import { listStaffTimePayRequestsForStaff } from "@/lib/staff-time/pay-requests";
 import { loadDocumentedOutsideClockEvents } from "@/lib/staff-pay/documented-outside-clock";
 import {
@@ -118,8 +118,15 @@ function buildShiftLine(
   const audit = readShiftAuditEvents({ auditEvents: shift.audit_events });
   const hasCorrectionAudit = audit.some((e) => CORRECTION_ACTIONS.has(e.action));
   let minutes = 0;
-  if (status === "completed" && endedAt) {
-    minutes = minutesBetween(new Date(startedAt), new Date(endedAt));
+  let preliminaryGrossCents = 0;
+  if (status === "completed" && endedAt && hourlyRateCents > 0) {
+    const wage = computeCanonicalShiftWage({
+      startedAt,
+      endedAt,
+      hourlyRateCents,
+    });
+    minutes = wage.payableMinutes;
+    preliminaryGrossCents = wage.preliminaryGrossCents;
   }
   return {
     shiftId: Number(shift.id),
@@ -129,7 +136,7 @@ function buildShiftLine(
     status,
     minutes,
     hourlyRateCents,
-    preliminaryGrossCents: preliminaryGrossCentsForMinutes(minutes, hourlyRateCents),
+    preliminaryGrossCents,
     hasCorrectionAudit,
     payPeriodId: shift.pay_period_id != null ? Number(shift.pay_period_id) : null,
   };

@@ -43,10 +43,16 @@ export const FOUNDER_PRIMARY_NAV: FounderPrimaryNavItem[] = [
     alsoActiveFor: ["money-moves", "commercial-agreements", "reports", "reporting-ops"],
   },
   {
+    id: "staff-payroll",
+    label: "Payroll",
+    href: "/admin/operations/staff/oversight#payroll-review",
+    alsoActiveFor: ["staff"],
+  },
+  {
     id: "staff",
     label: "Team",
-    href: "/admin/operations/staff",
-    alsoActiveFor: ["training", "staff-documents", "staff-time", "staff-my-work"],
+    href: "/admin/operations/staff/oversight",
+    alsoActiveFor: ["training", "staff-documents", "staff-time", "staff-my-work", "staff-payroll"],
   },
   {
     id: "intelligence",

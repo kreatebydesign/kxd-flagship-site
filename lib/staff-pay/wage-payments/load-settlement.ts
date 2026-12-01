@@ -4,9 +4,8 @@ import { sql } from "@payloadcms/db-postgres";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { getConnectPostgresExecutor } from "@/lib/connect/db";
-import { minutesBetween } from "@/lib/staff-time/dates";
+import { computeCanonicalShiftWage } from "../canonical-shift-wage";
 import { listStaffPayHistoricalEntriesForStaff } from "../historical-entries";
-import { preliminaryGrossCentsForMinutes } from "../money";
 import { listActiveAllocationsForStaff } from "./queries";
 import {
   computeStaffWageSettlementTotals,
@@ -49,9 +48,7 @@ async function loadShiftSlices(staffUserId: number): Promise<PayableShiftSlice[]
   for (const row of rows) {
     const endedAt = row.ended_at ? String(row.ended_at) : null;
     let minutes = 0;
-    if (row.status === "completed" && endedAt) {
-      minutes = minutesBetween(new Date(row.started_at), new Date(endedAt));
-    }
+    let preliminaryGrossCents = 0;
     const localDateKey = String(row.local_date_key);
     const rateResult = await db.execute(
       sql`
@@ -65,12 +62,21 @@ async function loadShiftSlices(staffUserId: number): Promise<PayableShiftSlice[]
     );
     const rateRow = (rateResult as { rows?: { rate_cents: number }[] }).rows?.[0];
     const hourlyRateCents = rateRow ? Number(rateRow.rate_cents) : 0;
+    if (row.status === "completed" && endedAt && hourlyRateCents > 0) {
+      const wage = computeCanonicalShiftWage({
+        startedAt: row.started_at,
+        endedAt,
+        hourlyRateCents,
+      });
+      minutes = wage.payableMinutes;
+      preliminaryGrossCents = wage.preliminaryGrossCents;
+    }
     slices.push({
       shiftId: Number(row.id),
       localDateKey,
       minutes,
       hourlyRateCents,
-      preliminaryGrossCents: preliminaryGrossCentsForMinutes(minutes, hourlyRateCents),
+      preliminaryGrossCents,
       payPeriodId: row.pay_period_id != null ? Number(row.pay_period_id) : null,
       status: String(row.status),
       endedAt,
@@ -162,9 +168,7 @@ export async function loadStaffWagePeriodSettlement(input: {
   for (const row of shifts.rows ?? []) {
     const endedAt = row.ended_at ? String(row.ended_at) : null;
     let minutes = 0;
-    if (row.status === "completed" && endedAt) {
-      minutes = minutesBetween(new Date(row.started_at), new Date(endedAt));
-    }
+    let preliminaryGrossCents = 0;
     const localDateKey = String(row.local_date_key);
     const rateResult = await db.execute(
       sql`
@@ -179,12 +183,21 @@ export async function loadStaffWagePeriodSettlement(input: {
     const hourlyRateCents = Number(
       (rateResult as { rows?: { rate_cents: number }[] }).rows?.[0]?.rate_cents ?? 0,
     );
+    if (row.status === "completed" && endedAt && hourlyRateCents > 0) {
+      const wage = computeCanonicalShiftWage({
+        startedAt: row.started_at,
+        endedAt,
+        hourlyRateCents,
+      });
+      minutes = wage.payableMinutes;
+      preliminaryGrossCents = wage.preliminaryGrossCents;
+    }
     periodShifts.push({
       shiftId: Number(row.id),
       localDateKey,
       minutes,
       hourlyRateCents,
-      preliminaryGrossCents: preliminaryGrossCentsForMinutes(minutes, hourlyRateCents),
+      preliminaryGrossCents,
       payPeriodId: row.pay_period_id != null ? Number(row.pay_period_id) : null,
       status: String(row.status),
       endedAt,

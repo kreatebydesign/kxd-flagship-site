@@ -4,8 +4,9 @@ import type { StaffTimeAuditEvent } from "./types";
 type AnyDoc = Record<string, any>;
 
 export function readShiftAuditEvents(doc: AnyDoc): StaffTimeAuditEvent[] {
-  if (!Array.isArray(doc.auditEvents)) return [];
-  return doc.auditEvents
+  const raw = doc.auditEvents ?? doc.audit_events;
+  if (!Array.isArray(raw)) return [];
+  return raw
     .map((row: AnyDoc) => ({
       id: String(row.id ?? ""),
       at: String(row.at ?? ""),

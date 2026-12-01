@@ -24,7 +24,10 @@ type UnsettledSource = StaffWagePayableSourceRef & {
   localDateKey: string;
   payableMinutes: number;
   grossCents: number;
+  outstandingGrossCents?: number;
+  settledGrossCents?: number;
   label: string;
+  payPeriodId?: number;
 };
 
 export function StaffWagePaymentCard({
@@ -44,9 +47,15 @@ export function StaffWagePaymentCard({
   const [officialPayrollDate, setOfficialPayrollDate] = useState("");
   const [settledAt, setSettledAt] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<StaffWagePaymentMethod>("zelle");
+  const [declaredTotalDollars, setDeclaredTotalDollars] = useState("");
+  const [founderConfirmedExcess, setFounderConfirmedExcess] = useState(false);
 
-  const sourceKey = (s: StaffWagePayableSourceRef) =>
-    s.sourceKind === "time_shift" ? `shift:${s.shiftId}` : `hist:${s.historicalEntryId}`;
+  const sourceKey = (s: UnsettledSource) =>
+    s.sourceKind === "time_shift"
+      ? `shift:${s.shiftId}`
+      : s.sourceKind === "historical_entry"
+        ? `hist:${s.historicalEntryId}`
+        : `rounding:${s.payPeriodId}`;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -81,18 +90,25 @@ export function StaffWagePaymentCard({
 
   const selectedGross = unsettled
     .filter((s) => selected.has(sourceKey(s)))
-    .reduce((sum, s) => sum + s.grossCents, 0);
+    .reduce((sum, s) => sum + (s.outstandingGrossCents ?? s.grossCents), 0);
+
+  const declaredTotalCents = declaredTotalDollars.trim()
+    ? Math.round(Number(declaredTotalDollars) * 100)
+    : selectedGross;
+  const projectedExcess = Math.max(0, declaredTotalCents - selectedGross);
 
   async function recordPayment() {
     setBusy(true);
     try {
-      const allocations: StaffWagePayableSourceRef[] = unsettled
-        .filter((s) => selected.has(sourceKey(s)))
-        .map((s) =>
-          s.sourceKind === "time_shift"
-            ? { sourceKind: "time_shift", shiftId: s.shiftId }
-            : { sourceKind: "historical_entry", historicalEntryId: s.historicalEntryId },
-        );
+      const allocations: StaffWagePayableSourceRef[] = [];
+      for (const s of unsettled) {
+        if (!selected.has(sourceKey(s))) continue;
+        if (s.sourceKind === "time_shift") {
+          allocations.push({ sourceKind: "time_shift", shiftId: s.shiftId });
+        } else if (s.sourceKind === "historical_entry") {
+          allocations.push({ sourceKind: "historical_entry", historicalEntryId: s.historicalEntryId });
+        }
+      }
       const res = await fetch("/api/admin/staff/payroll/wage-payments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -103,6 +119,8 @@ export function StaffWagePaymentCard({
           officialPayrollDate,
           settledAt: settledAt || new Date().toISOString(),
           externalReference,
+          declaredTotalCents: Number.isFinite(declaredTotalCents) ? declaredTotalCents : undefined,
+          founderConfirmedExcessPurpose: founderConfirmedExcess,
           allocations,
         }),
       });
@@ -191,17 +209,46 @@ export function StaffWagePaymentCard({
                         setSelected(next);
                       }}
                     />{" "}
-                    {s.label} · {formatUsdFromCents(s.grossCents)}
+                    {s.label} · outstanding {formatUsdFromCents(s.outstandingGrossCents ?? s.grossCents)}
                   </label>
                 </li>
               );
             })}
           </ul>
-          <p className="kxd-os-meta">Selected total: {formatUsdFromCents(selectedGross)}</p>
+          <p className="kxd-os-meta">
+            Selected wage allocation total: {formatUsdFromCents(selectedGross)}
+            {projectedExcess > 0 ? (
+              <>
+                {" "}
+                · unresolved excess if declared total matches: {formatUsdFromCents(projectedExcess)}
+              </>
+            ) : null}
+          </p>
         </div>
       ) : null}
 
       <div style={{ marginTop: "1rem", display: "grid", gap: "0.5rem" }}>
+        <label className="kxd-os-meta">
+          Declared payment total (USD, optional)
+          <input
+            className="kxd-os-input"
+            style={{ display: "block", width: "100%", marginTop: "0.25rem" }}
+            value={declaredTotalDollars}
+            onChange={(e) => setDeclaredTotalDollars(e.target.value)}
+            placeholder={String((selectedGross / 100).toFixed(2))}
+          />
+        </label>
+        {projectedExcess > 0 ? (
+          <label className="kxd-os-meta">
+            <input
+              type="checkbox"
+              checked={founderConfirmedExcess}
+              onChange={(e) => setFounderConfirmedExcess(e.target.checked)}
+            />{" "}
+            I confirm the excess above allocated wages is not commission, recoverable overpayment, or
+            future credit unless noted in the payment reference.
+          </label>
+        ) : null}
         <label className="kxd-os-meta">
           External reference
           <input
