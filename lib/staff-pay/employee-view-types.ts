@@ -52,6 +52,9 @@ export type StaffMyTimePaySettlementView = {
 };
 
 export type StaffMyTimePayPageData = {
+  payPeriodPayroll: import("./pay-period-presentation-types").StaffPayPeriodPayrollPresentation;
+  paymentReferencesById: Record<number, string>;
+  settlementView: import("./staff-payroll-settlement-types").StaffPayrollSettlementView;
   viewer: { userId: number; displayName: string };
   hourlyRateCents: number;
   grossBeforeTaxDisclaimer: string;

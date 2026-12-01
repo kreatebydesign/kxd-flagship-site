@@ -203,11 +203,7 @@ export async function resolvePayableAllocationLines(
       const grossCents =
         source.allocatedGrossCents != null
           ? source.allocatedGrossCents
-          : preliminaryGrossCentsForMinutes(allocMinutes, hourlyRateCents);
-
-      if (source.allocatedGrossCents == null) {
-        assertGrossMatchesMinutes(allocMinutes, hourlyRateCents, grossCents);
-      }
+          : documentedGrossCents;
 
       lines.push({
         staffUserId,

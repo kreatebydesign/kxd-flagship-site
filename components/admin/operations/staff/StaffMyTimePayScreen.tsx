@@ -13,6 +13,8 @@ import { KxdButton, KxdPage } from "@/components/os";
 import type { StaffMyTimePayPageData } from "@/lib/staff-pay/employee-view-types";
 import { formatStaffPayMinutesLabel } from "@/lib/staff-pay/format-minutes";
 import { formatUsdFromCents } from "@/lib/staff-pay/money";
+import { StaffPayPeriodPayrollSection } from "./StaffPayPeriodPayrollSection";
+import { StaffEmployeeAdvanceCard } from "./StaffEmployeeAdvanceCard";
 
 function formatPacificRange(startIso: string, endIso: string | null): string {
   if (!endIso) return "—";
@@ -56,6 +58,9 @@ export function StaffMyTimePayScreen({
   const [disputeEnd, setDisputeEnd] = useState("");
   const [historicalNote, setHistoricalNote] = useState("");
   const [historicalDate, setHistoricalDate] = useState("2026-10-20");
+  const [selectedPayPeriodId, setSelectedPayPeriodId] = useState(
+    view.payPeriodPayroll.defaultPayPeriodId,
+  );
 
   const verifiedMinutes = useMemo(
     () => view.periods.reduce((s, p) => s + p.verifiedTotalMinutes, 0),
@@ -73,6 +78,7 @@ export function StaffMyTimePayScreen({
       throw new Error(data.error ?? "Could not refresh.");
     }
     setView(data.view);
+    setSelectedPayPeriodId(data.view.payPeriodPayroll.defaultPayPeriodId);
   }, []);
 
   async function submitRequest(payload: Record<string, unknown>) {
@@ -213,6 +219,23 @@ export function StaffMyTimePayScreen({
             {error}
           </p>
         ) : null}
+
+        <section style={{ marginBottom: "1rem" }}>
+          <StaffPayPeriodPayrollSection
+            presentation={view.payPeriodPayroll}
+            paymentReferencesById={view.paymentReferencesById}
+            selectedPayPeriodId={selectedPayPeriodId}
+            onSelectedPayPeriodIdChange={setSelectedPayPeriodId}
+          />
+        </section>
+
+        <section style={{ marginBottom: "1rem" }}>
+          <StaffEmployeeAdvanceCard
+            variant="employee"
+            advanceSummary={view.settlementView.advanceSummary}
+            settlementView={view.settlementView}
+          />
+        </section>
 
         <OpsCard>
           <OpsSectionHead label="Summary" />
@@ -372,7 +395,13 @@ export function StaffMyTimePayScreen({
           </OpsCard>
         </section>
 
-        {view.periods.map((period) => {
+        <p className="kxd-os-meta" style={{ marginTop: "1rem" }}>
+          Shift detail below matches the pay period selected above.
+        </p>
+
+        {view.periods
+          .filter((period) => period.period.id === selectedPayPeriodId)
+          .map((period) => {
           const badge = reviewBadge(period.reviewWorkflowState);
           return (
             <section key={period.period.id} style={{ marginTop: "1.5rem" }}>

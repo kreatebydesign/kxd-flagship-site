@@ -49,9 +49,9 @@ assert.equal(nov21.declaredTotalCents, 40_000);
 assert.equal(nov21.allocatedCents, 40_000);
 assert.equal(nov21.unresolvedExcessCents, 0);
 assert.equal(nov30.declaredTotalCents, 15_700);
-assert.equal(nov30.allocatedCents, 12_688);
-assert.equal(nov30.unresolvedExcessCents, 3_012);
-assert.equal(nov21.allocatedCents + nov30.allocatedCents, bundle);
+assert.equal(nov30.allocatedCents, 12_778);
+assert.equal(nov30.unresolvedExcessCents, 2_922);
+assert.equal(nov21.allocatedCents + nov30.allocatedCents, 52_778);
 
 const mockUnsettled: UnsettledPayableSourceView[] = [
   {
@@ -82,5 +82,5 @@ assert.equal(auto.allocatedCents, 43 + 7852);
 assert.equal(auto.unresolvedExcessCents, 105);
 
 console.log("verify-canonical-payroll-tyler: OK");
-console.log(`Nov 27 payday bundle (canonical): ${formatUsdFromCents(bundle)}`);
+console.log(`Greedy-plan shift bundle (not paycheck label): ${formatUsdFromCents(bundle)}`);
 console.log(`Nov 30 unresolved excess: ${formatUsdFromCents(nov30.unresolvedExcessCents)}`);

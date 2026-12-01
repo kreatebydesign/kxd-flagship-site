@@ -5,6 +5,10 @@ import config from "@payload-config";
 import { staffActorFromUser } from "@/lib/staff/actor";
 import { loadStaffOversight } from "@/lib/staff/oversight";
 import { loadExecutivePayrollSummary, type ExecutivePayrollSummary } from "./executive-payroll-summary";
+import { loadStaffPayPeriodPayrollPresentation } from "./pay-period-payroll-presentation";
+import type { StaffPayPeriodPayrollPresentation } from "./pay-period-presentation-types";
+import { loadStaffPayrollSettlementView } from "./staff-payroll-settlement-view";
+import type { StaffPayrollSettlementView } from "./staff-payroll-settlement-types";
 import { loadStaffWageSettlementSummary } from "./wage-payments/load-settlement";
 import { staffRoleTitle } from "@/lib/staff/permissions";
 import { formatUsdFromCents } from "./money";
@@ -27,6 +31,9 @@ export type PayrollFounderEmployeeRow = {
 
 export type PayrollFounderWorkspace = {
   summary: ExecutivePayrollSummary;
+  payPeriodPayrollByStaffId: Record<number, StaffPayPeriodPayrollPresentation>;
+  paymentReferencesByStaffId: Record<number, Record<number, string>>;
+  settlementViewByStaffId: Record<number, StaffPayrollSettlementView>;
   employees: PayrollFounderEmployeeRow[];
   activeOnClock: Array<{ staffLabel: string; elapsedMinutes: number; workIntent: string }>;
   issues: string[];
@@ -65,12 +72,24 @@ export async function loadPayrollFounderWorkspace(): Promise<PayrollFounderWorks
   );
 
   const employees: PayrollFounderEmployeeRow[] = [];
+  const payPeriodPayrollByStaffId: Record<number, StaffPayPeriodPayrollPresentation> = {};
+  const paymentReferencesByStaffId: Record<number, Record<number, string>> = {};
+  const settlementViewByStaffId: Record<number, StaffPayrollSettlementView> = {};
 
   for (const doc of staffUsers.docs) {
     const actor = staffActorFromUser(doc);
     if (!actor || actor.staffRole === "none" || actor.role === "admin") continue;
 
-    const settlement = await loadStaffWageSettlementSummary(actor.userId);
+    const [settlement, periodPayroll, settlementView] = await Promise.all([
+      loadStaffWageSettlementSummary(actor.userId),
+      loadStaffPayPeriodPayrollPresentation(actor.userId),
+      loadStaffPayrollSettlementView(actor.userId),
+    ]);
+    settlementViewByStaffId[actor.userId] = settlementView;
+    payPeriodPayrollByStaffId[actor.userId] = periodPayroll;
+    paymentReferencesByStaffId[actor.userId] = Object.fromEntries(
+      settlement.wagePayments.map((p) => [p.id, p.externalReference]),
+    );
     const allocations = await listActiveAllocationsForStaff(actor.userId);
     const roundingPending = tylerPeriod1RoundingTrueUpIfUnsettled(actor.userId, allocations);
     const adjustmentCentsPending = roundingPending?.grossCents ?? 0;
@@ -97,8 +116,9 @@ export async function loadPayrollFounderWorkspace(): Promise<PayrollFounderWorks
     issues.push("Wages are past a scheduled payday and still outstanding in the ledger.");
   }
   if (summary.hasUnresolvedExcess) {
+    const excess = summary.employees.reduce((s, e) => s + e.unresolvedPaymentExcessCents, 0);
     issues.push(
-      "Reported cash or ledger payments need your review before purpose is confirmed.",
+      `${formatUsdFromCents(excess)} ledger excess is recorded but not matched to wage lines. It does not reduce accruing wages until you classify it.`,
     );
   }
   for (const emp of employees) {
@@ -122,6 +142,9 @@ export async function loadPayrollFounderWorkspace(): Promise<PayrollFounderWorks
 
   return {
     summary,
+    payPeriodPayrollByStaffId,
+    paymentReferencesByStaffId,
+    settlementViewByStaffId,
     employees,
     activeOnClock: oversight.activeTimeShifts.map((s) => ({
       staffLabel: s.staffLabel,

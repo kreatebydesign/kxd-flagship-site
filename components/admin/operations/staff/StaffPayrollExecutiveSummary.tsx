@@ -19,8 +19,10 @@ export function StaffPayrollExecutiveSummary({ summary }: { summary: ExecutivePa
             value: employee ? formatUsdFromCents(employee.overdueGrossCents) : "—",
           },
           {
-            label: "Nov 27 payday bundle",
-            value: employee ? formatUsdFromCents(employee.throughOverduePaydayGrossCents) : "—",
+            label: employee?.currentPayPeriodLabel
+              ? `Earned (${employee.currentPayPeriodLabel})`
+              : "Earned this pay period",
+            value: employee ? formatUsdFromCents(employee.currentPayPeriodEarnedGrossCents) : "—",
           },
           {
             label: "Next payday",
@@ -49,7 +51,8 @@ export function StaffPayrollExecutiveSummary({ summary }: { summary: ExecutivePa
           <p style={{ marginBottom: "0.75rem" }}>
             <OpsStatusBadge label="Unresolved payment discrepancy" variant="warning" />
             <span className="kxd-os-meta" style={{ marginLeft: "0.5rem" }}>
-              Ledger excess {formatUsdFromCents(employee?.unresolvedPaymentExcessCents ?? 0)}.
+              Ledger excess {formatUsdFromCents(employee?.unresolvedPaymentExcessCents ?? 0)} is held
+              outside wage allocations and is not deducted from future shifts until you classify it.
               {employee && employee.pendingOffLedgerPaymentsCents > 0 ? (
                 <>
                   {" "}
@@ -85,10 +88,18 @@ export function StaffPayrollExecutiveSummary({ summary }: { summary: ExecutivePa
           {employee ? formatUsdFromCents(employee.recordedExternalPaymentsCents) : "—"} ·{" "}
           <strong>Commissions:</strong> not in wage ledger
         </p>
+        {employee?.currentPayPeriodPayday ? (
+          <p className="kxd-os-meta" style={{ marginTop: "0.5rem" }}>
+            <strong>Current pay period</strong> ({employee.currentPayPeriodLabel}): earned{" "}
+            {formatUsdFromCents(employee.currentPayPeriodEarnedGrossCents)}, settled{" "}
+            {formatUsdFromCents(employee.currentPayPeriodSettledGrossCents)}, remaining{" "}
+            {formatUsdFromCents(employee.currentPayPeriodOutstandingGrossCents)} · payday{" "}
+            {employee.currentPayPeriodPayday}.
+          </p>
+        ) : null}
         <p className="kxd-os-meta" style={{ marginTop: "0.5rem" }}>
-          <strong>Last payday wage bundle</strong> includes documented shift time plus any pending
-          period rounding adjustment (for example $0.43). That adjustment is separate from wages
-          accruing toward the next payday (for example shift time after Nov 22).
+          Each official payday shows only wages earned in that pay period. Earlier unpaid amounts appear
+          as carried-forward balance on later periods, not combined into a single paycheck total.
         </p>
         <p className="kxd-os-meta" style={{ marginTop: "0.75rem" }}>
           {summary.disclaimer}

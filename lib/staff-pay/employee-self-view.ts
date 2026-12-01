@@ -19,6 +19,8 @@ import { listStaffPayHistoricalEntriesForStaff } from "@/lib/staff-pay/historica
 import { loadProvisionalHistoricalSummary } from "@/lib/staff-pay/provisional-historical";
 import { TYLER_OCT_21_2026_RECONCILIATION } from "@/lib/staff-pay/tyler-payroll-reconciliation";
 import { loadStaffWageSettlementSummary } from "@/lib/staff-pay/wage-payments/load-settlement";
+import { loadStaffPayPeriodPayrollPresentation } from "@/lib/staff-pay/pay-period-payroll-presentation";
+import { loadStaffPayrollSettlementView } from "@/lib/staff-pay/staff-payroll-settlement-view";
 import { STAFF_WAGE_SELF_VIEW_DISCLAIMER } from "@/lib/staff-pay/wage-payments/types";
 import { preliminaryGrossCentsForMinutes } from "@/lib/staff-pay/money";
 import type {
@@ -312,7 +314,14 @@ export async function loadStaffMyTimePayPage(actor: StaffActor): Promise<StaffMy
     historicalEntries: ownerApprovedHistoricalEntries,
   });
 
-  const wageSettlementSummary = await loadStaffWageSettlementSummary(staffUserId);
+  const [wageSettlementSummary, payPeriodPayroll, settlementView] = await Promise.all([
+    loadStaffWageSettlementSummary(staffUserId),
+    loadStaffPayPeriodPayrollPresentation(staffUserId),
+    loadStaffPayrollSettlementView(staffUserId),
+  ]);
+  const paymentReferencesById = Object.fromEntries(
+    wageSettlementSummary.wagePayments.map((p) => [p.id, p.externalReference]),
+  );
   const paymentRecordedDisclaimer = wageSettlementSummary.ledgerReady
     ? `${PAYMENT_RECORDED_LEGACY} ${STAFF_WAGE_SELF_VIEW_DISCLAIMER}`
     : `${PAYMENT_RECORDED_LEGACY} Wage settlement ledger is not available in this environment yet.`;
@@ -324,6 +333,9 @@ export async function loadStaffMyTimePayPage(actor: StaffActor): Promise<StaffMy
   );
 
   return {
+    payPeriodPayroll,
+    paymentReferencesById,
+    settlementView,
     viewer: { userId: staffUserId, displayName: actor.displayName },
     hourlyRateCents: defaultRate,
     grossBeforeTaxDisclaimer: GROSS_BEFORE_TAX,

@@ -161,8 +161,4 @@ export function sourcesInPayPeriod(input: {
   return { shifts, historicalEntries };
 }
 
-export function maskExternalReference(reference: string): string {
-  const trimmed = reference.trim();
-  if (trimmed.length <= 4) return "••••";
-  return `••••${trimmed.slice(-4)}`;
-}
+export { maskExternalReference } from "./reference-display";

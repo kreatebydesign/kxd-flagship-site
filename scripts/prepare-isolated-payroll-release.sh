@@ -1,35 +1,37 @@
 #!/usr/bin/env bash
-# Stage only payroll + founder payroll navigation + Today pulse (no unrelated work).
+# Stage only payroll + advances isolated release.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 git add \
-  app/admin/operations/\(studio\)/today/page.tsx \
-  app/admin/operations/staff/oversight/page.tsx \
   app/api/admin/staff/payroll/ \
-  components/admin/founder-hybrid/FounderHybridTodayScreen.tsx \
-  components/admin/operations/shared/operations-nav.ts \
-  components/admin/operations/staff/StaffOversightScreen.tsx \
-  components/admin/operations/staff/StaffTimeClockScreen.tsx \
-  components/admin/operations/staff/StaffWagePaymentCard.tsx \
+  app/admin/operations/staff/oversight/page.tsx \
+  components/admin/operations/staff/StaffPayPeriodPayrollSection.tsx \
+  components/admin/operations/staff/StaffEmployeeAdvanceCard.tsx \
+  components/admin/operations/staff/StaffPayrollAdvancesAdminCard.tsx \
   components/admin/operations/staff/StaffPayrollExecutiveSummary.tsx \
   components/admin/operations/staff/StaffPayrollFounderWorkspace.tsx \
   components/admin/operations/staff/StaffSimpleRecordPaymentCard.tsx \
-  lib/admin/founder-hybrid/nav.ts \
-  lib/editions/navigation.ts \
+  components/admin/operations/staff/StaffWagePaymentCard.tsx \
+  components/admin/operations/staff/StaffMyTimePayScreen.tsx \
   lib/staff-pay/ \
-  lib/staff-time/audit.ts \
-  lib/staff-time/load.ts \
-  docs/releases/PAYROLL-2026-12-01-ISOLATED-RELEASE.md \
-  scripts/prepare-isolated-payroll-release.sh \
   migrations/20261201_staff_wage_partial_allocations.ts \
+  migrations/20261202_staff_employee_advances.ts \
+  migrations/20261203_staff_cash_disbursements.ts \
   migrations/index.ts \
   package.json \
-  scripts/dry-run-tyler-november-wage-reconciliation.ts \
+  scripts/prepare-isolated-payroll-release.sh \
+  scripts/apply-tyler-historical-cash-dec-2026.ts \
+  scripts/apply-tyler-rent-advance-2026-11-30.ts \
+  scripts/verify-tyler-founder-settlement-dec-2026.ts \
+  scripts/verify-tyler-pay-period-presentation.ts \
+  scripts/verify-staff-employee-advances.ts \
+  scripts/verify-wage-allocation-canonical-ms.ts \
   scripts/verify-canonical-payroll-tyler.ts \
-  scripts/verify-staff-pay-period-calendar.ts \
   scripts/verify-tyler-november-reconciliation-plan.ts \
-  scripts/verify-staff-wage-payments.ts
+  scripts/verify-staff-wage-payments.ts \
+  docs/releases/PAYROLL-2026-12-01-ISOLATED-RELEASE-DEPLOY.md \
+  docs/releases/PAYROLL-2026-12-02-CORRECTION-SLICE.md
 
 echo "Staged payroll release files only. Review with: git status && git diff --cached --stat"

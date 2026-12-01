@@ -24,6 +24,10 @@ import {
   tylerOutstandingGrossCentsFixture,
 } from "../lib/staff-pay/wage-payments/tyler-oct-2026-fixture.ts";
 import { maskExternalReference } from "../lib/staff-pay/wage-payments/settlement-math.ts";
+import {
+  formatExternalReferenceDisplay,
+  isInternalLedgerReference,
+} from "../lib/staff-pay/wage-payments/reference-display.ts";
 import { TYLER_OCTOBER_15_20_HISTORICAL_DAYS } from "../lib/staff-pay/tyler-october-historical-reference.ts";
 
 const HOURLY = 2000;
@@ -138,6 +142,17 @@ assert.ok(!resolveStaffCapabilities(tyler).has("admin.payroll.review"));
 assert.ok(actorHasStaffCapability(matt, "admin.payroll.review"));
 
 assert.equal(maskExternalReference(TYLER_OCT_2026_ZELLE_REFERENCE), "••••9F3P");
+assert.equal(
+  formatExternalReferenceDisplay(TYLER_OCT_2026_ZELLE_REFERENCE),
+  "Bank confirmation WFCT22V79F3P",
+);
+const internalRef = "KXD-FOUNDER-HIST-TYLER-WAGE-2026-11-30";
+assert.ok(isInternalLedgerReference(internalRef));
+assert.equal(maskExternalReference(internalRef), internalRef);
+assert.equal(
+  formatExternalReferenceDisplay(internalRef),
+  `Internal ledger ID (${internalRef})`,
+);
 
 assert.ok(
   allocationExceedsDocumentedGross(shift12Gross, shift12Gross, 1),

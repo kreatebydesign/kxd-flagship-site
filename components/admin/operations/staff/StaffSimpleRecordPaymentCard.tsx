@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { KxdButton } from "@/components/os";
 import { OpsCard, OpsSectionHead } from "@/components/admin/operations/shared/OpsBriefing";
 import { formatUsdFromCents } from "@/lib/staff-pay/money";
+import { maskExternalReference } from "@/lib/staff-pay/wage-payments/reference-display";
 import type { StaffWagePaymentMethod, StaffWagePaymentView } from "@/lib/staff-pay/wage-payments/types";
 import type { PayrollFounderEmployeeRow } from "@/lib/staff-pay/payroll-founder-workspace";
 
@@ -23,7 +24,8 @@ export function StaffSimpleRecordPaymentCard({
 }) {
   const [staffUserId, setStaffUserId] = useState(String(employees[0]?.staffUserId ?? ""));
   const [amountDollars, setAmountDollars] = useState("");
-  const [paymentDate, setPaymentDate] = useState("");
+  const [cashSentDate, setCashSentDate] = useState("");
+  const [officialPayday, setOfficialPayday] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<StaffWagePaymentMethod>("zelle");
   const [reference, setReference] = useState("");
   const [confirmExcess, setConfirmExcess] = useState(false);
@@ -99,9 +101,12 @@ export function StaffSimpleRecordPaymentCard({
     try {
       const id = Number(staffUserId);
       const declaredTotalCents = Math.round(Number(amountDollars) * 100);
+      const cashDate = cashSentDate || new Date().toISOString().slice(0, 10);
+      const payrollDate = officialPayday.trim() || cashDate;
+      const settledAt = `${cashDate}T20:00:00.000Z`;
       const ref =
         reference.trim() ||
-        `${paymentMethod.toUpperCase()}-${paymentDate || new Date().toISOString().slice(0, 10)}`;
+        `${paymentMethod.toUpperCase()}-${cashDate}`;
       const res = await fetch("/api/admin/staff/payroll/wage-payments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -109,8 +114,8 @@ export function StaffSimpleRecordPaymentCard({
         body: JSON.stringify({
           staffUserId: id,
           paymentMethod,
-          officialPayrollDate: paymentDate,
-          settledAt: new Date().toISOString(),
+          officialPayrollDate: payrollDate,
+          settledAt,
           externalReference: ref,
           declaredTotalCents,
           autoAllocate: true,
@@ -185,13 +190,24 @@ export function StaffSimpleRecordPaymentCard({
           />
         </label>
         <label className="kxd-os-meta">
-          Payment date
+          Date cash was sent
           <input
             type="date"
             className="kxd-os-input"
             style={{ display: "block", width: "100%", marginTop: "0.35rem" }}
-            value={paymentDate}
-            onChange={(e) => setPaymentDate(e.target.value)}
+            value={cashSentDate}
+            onChange={(e) => setCashSentDate(e.target.value)}
+          />
+        </label>
+        <label className="kxd-os-meta">
+          Official scheduled payday (when it differs from cash sent)
+          <input
+            type="date"
+            className="kxd-os-input"
+            style={{ display: "block", width: "100%", marginTop: "0.35rem" }}
+            value={officialPayday}
+            onChange={(e) => setOfficialPayday(e.target.value)}
+            placeholder="Defaults to cash sent date"
           />
         </label>
         <label className="kxd-os-meta">
@@ -215,7 +231,7 @@ export function StaffSimpleRecordPaymentCard({
           <input
             className="kxd-os-input"
             style={{ display: "block", width: "100%", marginTop: "0.35rem" }}
-            placeholder="Bank or Zelle confirmation"
+            placeholder="Bank or Zelle confirmation (not internal KXD ledger IDs)"
             value={reference}
             onChange={(e) => setReference(e.target.value)}
           />
@@ -265,7 +281,7 @@ export function StaffSimpleRecordPaymentCard({
             loading={busy}
             disabled={
               !amountDollars ||
-              !paymentDate ||
+              !cashSentDate ||
               !staffUserId ||
               (needsExcessConfirm && !confirmExcess)
             }
@@ -293,15 +309,23 @@ export function StaffSimpleRecordPaymentCard({
             <strong>Previous external payments</strong>
           </p>
           <ul className="kxd-os-meta" style={{ paddingLeft: "1.25rem" }}>
-            {payments.map((p) => (
-              <li key={p.id}>
-                {new Date(p.officialPayrollDate).toLocaleDateString()} ·{" "}
-                {formatUsdFromCents(p.totalCents)} · {p.paymentMethod}
-                {p.unresolvedExcessCents > 0
-                  ? ` · ${formatUsdFromCents(p.unresolvedExcessCents)} unresolved`
-                  : ""}
-              </li>
-            ))}
+            {payments.map((p) => {
+              const payday = p.officialPayrollDate.slice(0, 10);
+              const cashSent = p.settledAt.slice(0, 10);
+              const dateLine =
+                payday !== cashSent
+                  ? `Payday ${payday} · cash sent ${cashSent}`
+                  : `Cash sent ${cashSent}`;
+              return (
+                <li key={p.id}>
+                  {dateLine} · {formatUsdFromCents(p.totalCents)} · {p.paymentMethod} · ref{" "}
+                  {maskExternalReference(p.externalReference)}
+                  {p.unresolvedExcessCents > 0
+                    ? ` · ${formatUsdFromCents(p.unresolvedExcessCents)} ledger excess (not wages)`
+                    : ""}
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}

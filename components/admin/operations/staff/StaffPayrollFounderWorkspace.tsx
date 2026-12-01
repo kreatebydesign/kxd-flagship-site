@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { PayrollFounderWorkspace } from "@/lib/staff-pay/payroll-founder-workspace";
 import { StaffPayrollExecutiveSummary } from "./StaffPayrollExecutiveSummary";
+import { StaffPayPeriodPayrollSection } from "./StaffPayPeriodPayrollSection";
+import { StaffEmployeeAdvanceCard } from "./StaffEmployeeAdvanceCard";
+import { StaffPayrollAdvancesAdminCard } from "./StaffPayrollAdvancesAdminCard";
 import { StaffSimpleRecordPaymentCard } from "./StaffSimpleRecordPaymentCard";
 import { StaffPayPeriodReviewCard } from "./StaffPayPeriodReviewCard";
 import { StaffTylerHistoricalReviewCard } from "./StaffTylerHistoricalReviewCard";
@@ -20,11 +24,45 @@ export function StaffPayrollFounderWorkspace({
   onError: (text: string) => void;
 }) {
   const [advancedOpen, setAdvancedOpen] = useState(false);
+  const router = useRouter();
 
   return (
     <div id="payroll-review" style={{ scrollMarginTop: "5.5rem" }}>
       <OpsSectionHead label="Payroll" />
       <StaffPayrollExecutiveSummary summary={workspace.summary} />
+
+      {workspace.employees.map((emp) => {
+        const presentation = workspace.payPeriodPayrollByStaffId[emp.staffUserId];
+        const settlementView = workspace.settlementViewByStaffId[emp.staffUserId];
+        const showPayPeriods = (presentation?.periods.length ?? 0) > 0;
+        const showAdvances =
+          settlementView != null &&
+          (settlementView.advanceSummary.ledgerReady ||
+            settlementView.cashDisbursements.length > 0);
+        if (!showPayPeriods && !showAdvances) return null;
+        return (
+          <div key={emp.staffUserId} style={{ marginTop: "1rem" }}>
+            {showPayPeriods ? (
+              <>
+                <OpsSectionHead label={`${emp.label} · pay periods`} />
+                <StaffPayPeriodPayrollSection
+                  presentation={presentation!}
+                  paymentReferencesById={workspace.paymentReferencesByStaffId[emp.staffUserId]}
+                />
+              </>
+            ) : (
+              <OpsSectionHead label={emp.label} />
+            )}
+            {showAdvances ? (
+              <StaffEmployeeAdvanceCard
+                variant="founder"
+                advanceSummary={settlementView!.advanceSummary}
+                settlementView={settlementView}
+              />
+            ) : null}
+          </div>
+        );
+      })}
 
       <section style={{ marginTop: "1rem" }} aria-label="Team wages">
         <OpsCard>
@@ -102,6 +140,16 @@ export function StaffPayrollFounderWorkspace({
           employees={workspace.employees}
           onMessage={onMessage}
           onError={onError}
+        />
+      </div>
+
+      <div style={{ marginTop: "1rem" }}>
+        <StaffPayrollAdvancesAdminCard
+          employees={workspace.employees}
+          settlementViewByStaffId={workspace.settlementViewByStaffId}
+          onMessage={onMessage}
+          onError={onError}
+          onRefresh={() => router.refresh()}
         />
       </div>
 

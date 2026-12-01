@@ -1,8 +1,10 @@
 import type { StaffWagePayableSourceRef } from "./types";
 import {
   TYLER_PERIOD_1_ROUNDING_TRUE_UP_CENTS,
+  TYLER_PERIOD_2_MS_RECONCILIATION_ADJUSTMENT_CENTS,
   TYLER_SHIFT_CANONICAL_GROSS_CENTS,
 } from "../tyler-nov27-payroll-bundle";
+import { STAFF_PAYROLL_DEFAULTS } from "../constants";
 
 export type GreedyPaymentPlan = {
   declaredTotalCents: number;
@@ -46,8 +48,24 @@ function applyBudgetToSources(
     }
 
     const fullGross = source.grossCents;
-    if (remaining >= fullGross) {
-      allocations.push({ sourceKind: "time_shift", shiftId: source.shiftId });
+    const documentedShiftGross =
+      source.kind === "time_shift"
+        ? (TYLER_SHIFT_CANONICAL_GROSS_CENTS[source.shiftId] ?? fullGross)
+        : fullGross;
+  if (remaining >= fullGross) {
+    if (fullGross < documentedShiftGross) {
+      allocations.push({
+        sourceKind: "time_shift",
+        shiftId: source.shiftId,
+        allocatedGrossCents: fullGross,
+      });
+    } else {
+      allocations.push({
+        sourceKind: "time_shift",
+        shiftId: source.shiftId,
+        allocatedGrossCents: documentedShiftGross,
+      });
+    }
       remaining -= fullGross;
       allocated += fullGross;
     } else {
@@ -108,7 +126,17 @@ export function buildTylerNovember2026GreedyPlans(): {
   }
 
   const nov30Declared = 15_700;
-  const second = applyBudgetToSources(nov30Declared, remainingSources);
+  const period2Reconciliation: GreedySource = {
+    kind: "rounding_true_up",
+    payPeriodId: 2,
+    localDateKey: STAFF_PAYROLL_DEFAULTS.firstRegularPeriod.end,
+    grossCents: TYLER_PERIOD_2_MS_RECONCILIATION_ADJUSTMENT_CENTS,
+    minutes: 1,
+  };
+  const second = applyBudgetToSources(nov30Declared, [
+    period2Reconciliation,
+    ...remainingSources,
+  ]);
 
   return {
     nov21: {

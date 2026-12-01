@@ -12,8 +12,10 @@ assert.equal(nov21.declaredTotalCents, 40_000);
 assert.equal(nov21.allocatedCents, 40_000);
 assert.equal(nov21.unresolvedExcessCents, 0);
 assert.equal(nov30.declaredTotalCents, 15_700);
-assert.equal(nov30.allocatedCents, 12_688);
-assert.equal(nov30.unresolvedExcessCents, 3_012);
+assert.equal(nov30.allocatedCents, 12_778);
+assert.equal(nov30.unresolvedExcessCents, 2_922);
+assert.equal(nov21.allocatedCents + nov30.allocatedCents, 52_778);
+assert.equal(107_467 + nov21.allocatedCents + nov30.allocatedCents, 160_245);
 assert.ok(nov30.requiresFounderExcessConfirmation);
 
 assert.equal(nov21.declaredTotalCents, nov21.allocatedCents);

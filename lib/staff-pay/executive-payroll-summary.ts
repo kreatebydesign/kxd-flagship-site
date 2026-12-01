@@ -9,10 +9,8 @@ import { loadStaffWageSettlementSummary } from "./wage-payments/load-settlement"
 import {
   TYLER_RETHWILL_STAFF_USER_ID,
 } from "./tyler-october-historical-reference";
-import {
-  sumTylerShiftGrossCents,
-  tylerNov27PaydayBundleGrossCents,
-} from "./tyler-nov27-payroll-bundle";
+import { sumTylerShiftGrossCents } from "./tyler-nov27-payroll-bundle";
+import { loadStaffPayPeriodPayrollPresentation } from "./pay-period-payroll-presentation";
 
 export type ExecutivePayrollEmployeeSummary = {
   staffUserId: number;
@@ -24,8 +22,12 @@ export type ExecutivePayrollEmployeeSummary = {
   overdueGrossCents: number;
   /** Wages in the open pay period (not yet due on a future payday). */
   accruingGrossCents: number;
-  /** Documented gross through the most recent overdue payday (Tyler Nov 27 bundle). */
-  throughOverduePaydayGrossCents: number;
+  /** Gross earned in the default (current) pay period only. */
+  currentPayPeriodEarnedGrossCents: number;
+  currentPayPeriodSettledGrossCents: number;
+  currentPayPeriodOutstandingGrossCents: number;
+  currentPayPeriodLabel: string | null;
+  currentPayPeriodPayday: string | null;
   unresolvedPaymentExcessCents: number;
   paymentCount: number;
   recordedExternalPaymentsCents: number;
@@ -104,7 +106,10 @@ export async function loadExecutivePayrollSummary(): Promise<ExecutivePayrollSum
     hasActiveClockShift = Boolean((active as { rows?: unknown[] }).rows?.[0]);
   }
 
-  const throughOverduePaydayGrossCents = tylerNov27PaydayBundleGrossCents();
+  const tylerPeriodPayroll = await loadStaffPayPeriodPayrollPresentation(TYLER_RETHWILL_STAFF_USER_ID);
+  const currentPeriod =
+    tylerPeriodPayroll.periods.find((p) => p.payPeriodId === tylerPeriodPayroll.defaultPayPeriodId) ??
+    tylerPeriodPayroll.periods[tylerPeriodPayroll.periods.length - 1];
   const overdueGrossCents = Math.max(0, tylerSettlement.outstandingGrossCents - accruedShiftGrossCents);
   const accruingGrossCents = Math.min(accruedShiftGrossCents, tylerSettlement.outstandingGrossCents);
 
@@ -117,7 +122,11 @@ export async function loadExecutivePayrollSummary(): Promise<ExecutivePayrollSum
       outstandingGrossCents: tylerSettlement.outstandingGrossCents,
       overdueGrossCents,
       accruingGrossCents,
-      throughOverduePaydayGrossCents,
+      currentPayPeriodEarnedGrossCents: currentPeriod?.earnedGrossCents ?? 0,
+      currentPayPeriodSettledGrossCents: currentPeriod?.settledGrossCents ?? 0,
+      currentPayPeriodOutstandingGrossCents: currentPeriod?.outstandingGrossCents ?? 0,
+      currentPayPeriodLabel: currentPeriod?.label ?? null,
+      currentPayPeriodPayday: currentPeriod?.officialScheduledPayday ?? null,
       unresolvedPaymentExcessCents,
       paymentCount: tylerSettlement.wagePayments.filter((p) => p.status === "recorded").length,
       recordedExternalPaymentsCents,
@@ -127,8 +136,7 @@ export async function loadExecutivePayrollSummary(): Promise<ExecutivePayrollSum
     },
   ];
 
-  const hasOverdueWages =
-    tylerSettlement.outstandingGrossCents > 0 && overduePayPeriodLabels.length > 0;
+  const hasOverdueWages = employees.some((e) => e.overdueGrossCents > 0);
 
   return {
     generatedAt: new Date().toISOString(),
@@ -137,9 +145,9 @@ export async function loadExecutivePayrollSummary(): Promise<ExecutivePayrollSum
     accruingPeriodLabel: payday.accruingPeriodLabel,
     overduePayPeriodLabels,
     employees,
-    hasUnresolvedExcess: unresolvedPaymentExcessCents > 0 || pendingOffLedgerPaymentsCents > 0,
+    hasUnresolvedExcess: unresolvedPaymentExcessCents > 0,
     hasOverdueWages,
     disclaimer:
-      "Gross documented wages exclude commission and net pay. External payments record cash settled off-platform. Unresolved excess requires founder purpose confirmation.",
+      "Gross documented wages exclude commission and net pay. Official scheduled payday labels pay period timing; cash settlement date is when money was sent. Unresolved ledger excess is not applied to future wages until you classify it.",
   };
 }

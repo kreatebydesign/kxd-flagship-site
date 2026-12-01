@@ -55,7 +55,7 @@ function buildPaymentPlans(): TylerReconciliationPaymentPlan[] {
     unresolvedExcessCents: nov30.unresolvedExcessCents,
     requiresFounderExcessConfirmation: nov30.unresolvedExcessCents > 0,
     founderNote:
-      "Completes shift 16 and shift 17 for the Nov 27 pay period. Unresolved cash above allocated wages remains in KXD OS until you confirm purpose (not commission, recoverable overpayment, or future credit unless you say so).",
+      "Completes shift 16 and shift 17, plus a $0.90 auditable period-2 ms reconciliation adjustment (shifts 5–11 ledger residue). $29.22 unresolved cash is stored unclassified—not commission, bonus, advance, or future wage credit.",
   };
 
   return [paymentNov21, paymentNov30];
@@ -87,7 +87,8 @@ export function tylerReconciliationRecordInputs(
       externalReference: externalReferences.nov30,
       ownerNote: nov30.founderNote,
       declaredTotalCents: nov30.declaredTotalCents,
-      founderConfirmedExcessPurpose: founderConfirmedExcessOnNov30,
+      acknowledgeUnresolvedCash:
+        nov30.unresolvedExcessCents > 0 ? true : founderConfirmedExcessOnNov30,
       allocations: nov30.allocations,
     },
   ];

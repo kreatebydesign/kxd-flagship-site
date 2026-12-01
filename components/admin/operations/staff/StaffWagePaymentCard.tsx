@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { KxdButton } from "@/components/os";
 import { OpsCard, OpsSectionHead } from "@/components/admin/operations/shared/OpsBriefing";
 import { formatUsdFromCents } from "@/lib/staff-pay/money";
+import { formatExternalReferenceDisplay } from "@/lib/staff-pay/wage-payments/reference-display";
 import type {
   StaffWagePayableSourceRef,
   StaffWagePaymentMethod,
@@ -177,12 +178,21 @@ export function StaffWagePaymentCard({
             <strong>Recorded payments</strong>
           </p>
           <ul className="kxd-os-meta" style={{ paddingLeft: "1.25rem" }}>
-            {payments.map((p) => (
-              <li key={p.id}>
-                {formatUsdFromCents(p.totalCents)} · {p.paymentMethod} · payroll {p.officialPayrollDate}{" "}
-                · settled {new Date(p.settledAt).toLocaleDateString()} · {p.status}
-              </li>
-            ))}
+            {payments.map((p) => {
+              const payday = p.officialPayrollDate.slice(0, 10);
+              const cashSent = p.settledAt.slice(0, 10);
+              return (
+                <li key={p.id}>
+                  {formatUsdFromCents(p.totalCents)} · {p.paymentMethod} · scheduled payday {payday}
+                  {payday !== cashSent ? ` · cash sent ${cashSent}` : null} ·{" "}
+                  {formatExternalReferenceDisplay(p.externalReference)} ·{" "}
+                  {p.status}
+                  {p.unresolvedExcessCents > 0
+                    ? ` · ${formatUsdFromCents(p.unresolvedExcessCents)} ledger excess`
+                    : null}
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : null}
@@ -250,16 +260,17 @@ export function StaffWagePaymentCard({
           </label>
         ) : null}
         <label className="kxd-os-meta">
-          External reference
+          Bank or Zelle confirmation
           <input
             className="kxd-os-input"
             style={{ display: "block", width: "100%", marginTop: "0.25rem" }}
             value={externalReference}
             onChange={(e) => setExternalReference(e.target.value)}
+            placeholder="Not for internal KXD-FOUNDER-HIST ledger IDs"
           />
         </label>
         <label className="kxd-os-meta">
-          Official payroll date
+          Official scheduled payday
           <input
             type="date"
             className="kxd-os-input"
@@ -269,7 +280,7 @@ export function StaffWagePaymentCard({
           />
         </label>
         <label className="kxd-os-meta">
-          Settlement date/time (ISO)
+          Date and time cash was sent (ISO, optional)
           <input
             className="kxd-os-input"
             style={{ display: "block", width: "100%", marginTop: "0.25rem" }}
