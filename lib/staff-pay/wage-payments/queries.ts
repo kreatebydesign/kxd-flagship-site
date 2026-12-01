@@ -40,11 +40,20 @@ type AllocationRow = {
   status: string;
 };
 
-function mapPaymentRow(row: PaymentRow, allocationCount: number): StaffWagePaymentView {
+type PaymentRowExtended = PaymentRow & {
+  allocated_cents?: number | null;
+  unresolved_excess_cents?: number | null;
+};
+
+function mapPaymentRow(row: PaymentRowExtended, allocationCount: number): StaffWagePaymentView {
+  const totalCents = Number(row.total_cents);
   return {
     id: Number(row.id),
     staffUserId: Number(row.staff_user_id),
-    totalCents: Number(row.total_cents),
+    totalCents,
+    allocatedCents:
+      row.allocated_cents != null ? Number(row.allocated_cents) : totalCents,
+    unresolvedExcessCents: Number(row.unresolved_excess_cents ?? 0),
     paymentMethod: row.payment_method as StaffWagePaymentMethod,
     officialPayrollDate: String(row.official_payroll_date).slice(0, 10),
     settledAt: String(row.settled_at),
@@ -61,7 +70,7 @@ function mapAllocationRow(row: AllocationRow): StaffWagePaymentAllocationView {
     id: Number(row.id),
     wagePaymentId: Number(row.wage_payment_id),
     staffUserId: Number(row.staff_user_id),
-    sourceKind: row.source_kind as "time_shift" | "historical_entry",
+    sourceKind: row.source_kind as StaffWagePaymentAllocationView["sourceKind"],
     shiftId: row.shift_id != null ? Number(row.shift_id) : null,
     historicalEntryId: row.historical_entry_id != null ? Number(row.historical_entry_id) : null,
     payPeriodId: row.pay_period_id != null ? Number(row.pay_period_id) : null,

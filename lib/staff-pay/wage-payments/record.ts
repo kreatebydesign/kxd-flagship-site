@@ -56,10 +56,28 @@ export async function recordStaffWagePayment(
   }
 
   const resolvedLines = await resolvePayableAllocationLines(db, input.staffUserId, input.allocations);
-  const totalCents = sumAllocationGrossCents(resolvedLines);
-  if (totalCents <= 0) {
+  const allocatedCents = sumAllocationGrossCents(resolvedLines);
+  if (allocatedCents <= 0) {
     throw new Error("WAGE_PAYMENT_TOTAL_INVALID");
   }
+
+  const declaredTotalCents = input.declaredTotalCents ?? allocatedCents;
+  if (declaredTotalCents <= 0) {
+    throw new Error("WAGE_PAYMENT_TOTAL_INVALID");
+  }
+  if (declaredTotalCents < allocatedCents) {
+    throw new Error("WAGE_PAYMENT_DECLARED_BELOW_ALLOCATIONS");
+  }
+
+  const unresolvedExcessCents = declaredTotalCents - allocatedCents;
+  const acknowledgedExcess =
+    Boolean(input.founderConfirmedExcessPurpose) ||
+    Boolean(input.acknowledgeUnresolvedCash);
+  if (unresolvedExcessCents > 0 && !acknowledgedExcess) {
+    throw new Error("WAGE_PAYMENT_EXCESS_REQUIRES_FOUNDER_CONFIRMATION");
+  }
+
+  const partialReady = await import("./table-ready").then((m) => m.staffWagePartialAllocationsReady());
 
   const at = new Date().toISOString();
   const initialAudit = appendWagePaymentAudit([], {
@@ -69,36 +87,64 @@ export async function recordStaffWagePayment(
     note: input.ownerNote?.trim() ? input.ownerNote.trim().slice(0, 500) : null,
     detail: {
       externalReference,
-      totalCents,
+      totalCents: declaredTotalCents,
+      allocatedCents,
+      unresolvedExcessCents,
       allocationCount: resolvedLines.length,
       officialPayrollDate: input.officialPayrollDate,
       settledAt: input.settledAt,
       paymentMethod: input.paymentMethod,
+      founderConfirmedExcessPurpose: Boolean(input.founderConfirmedExcessPurpose),
     },
   });
 
   await db.execute(sql`BEGIN`);
   try {
-    const insertPayment = await db.execute(
-      sql`
-        INSERT INTO staff_wage_payments (
-          staff_user_id, total_cents, payment_method, official_payroll_date, settled_at,
-          external_reference, status, owner_note, recorded_by_user_id, audit_events
-        ) VALUES (
-          ${input.staffUserId},
-          ${totalCents},
-          ${input.paymentMethod},
-          ${input.officialPayrollDate}::date,
-          ${input.settledAt}::timestamptz,
-          ${externalReference},
-          'recorded',
-          ${input.ownerNote?.trim() ? input.ownerNote.trim().slice(0, 500) : null},
-          ${operator.userId},
-          ${JSON.stringify(initialAudit)}::jsonb
+    await db.execute(sql`SELECT pg_advisory_xact_lock(${input.staffUserId})`);
+    const insertPayment = partialReady
+      ? await db.execute(
+          sql`
+            INSERT INTO staff_wage_payments (
+              staff_user_id, total_cents, allocated_cents, unresolved_excess_cents,
+              payment_method, official_payroll_date, settled_at,
+              external_reference, status, owner_note, recorded_by_user_id, audit_events
+            ) VALUES (
+              ${input.staffUserId},
+              ${declaredTotalCents},
+              ${allocatedCents},
+              ${unresolvedExcessCents},
+              ${input.paymentMethod},
+              ${input.officialPayrollDate}::date,
+              ${input.settledAt}::timestamptz,
+              ${externalReference},
+              'recorded',
+              ${input.ownerNote?.trim() ? input.ownerNote.trim().slice(0, 500) : null},
+              ${operator.userId},
+              ${JSON.stringify(initialAudit)}::jsonb
+            )
+            RETURNING id
+          `,
         )
-        RETURNING id
-      `,
-    );
+      : await db.execute(
+          sql`
+            INSERT INTO staff_wage_payments (
+              staff_user_id, total_cents, payment_method, official_payroll_date, settled_at,
+              external_reference, status, owner_note, recorded_by_user_id, audit_events
+            ) VALUES (
+              ${input.staffUserId},
+              ${declaredTotalCents},
+              ${input.paymentMethod},
+              ${input.officialPayrollDate}::date,
+              ${input.settledAt}::timestamptz,
+              ${externalReference},
+              'recorded',
+              ${input.ownerNote?.trim() ? input.ownerNote.trim().slice(0, 500) : null},
+              ${operator.userId},
+              ${JSON.stringify(initialAudit)}::jsonb
+            )
+            RETURNING id
+          `,
+        );
     const paymentId = Number(
       (insertPayment as { rows?: { id: number }[] }).rows?.[0]?.id,
     );

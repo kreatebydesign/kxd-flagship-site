@@ -18,7 +18,8 @@ import { StaffTimeOperatorCorrectionsCard } from "./StaffTimeOperatorCorrections
 import { StaffPayPeriodReviewCard } from "./StaffPayPeriodReviewCard";
 import { StaffTimePayRequestsCard } from "./StaffTimePayRequestsCard";
 import { StaffTylerHistoricalReviewCard } from "./StaffTylerHistoricalReviewCard";
-import { StaffWagePaymentCard } from "./StaffWagePaymentCard";
+import { StaffPayrollFounderWorkspace } from "./StaffPayrollFounderWorkspace";
+import type { PayrollFounderWorkspace } from "@/lib/staff-pay/payroll-founder-workspace";
 import { WORK_PRIORITY_LABELS, WORK_STATUS_LABELS } from "@/lib/work/constants";
 import { workViewHref } from "@/lib/work/planning/client";
 
@@ -284,12 +285,14 @@ export interface StaffOversightScreenProps {
   data: StaffOversightData;
   canCorrectStaffTime?: boolean;
   canReviewPayroll?: boolean;
+  payrollWorkspace?: PayrollFounderWorkspace | null;
 }
 
 export function StaffOversightScreen({
   data,
   canCorrectStaffTime = false,
   canReviewPayroll = false,
+  payrollWorkspace = null,
 }: StaffOversightScreenProps) {
   const router = useRouter();
   const [previewingId, setPreviewingId] = useState<number | null>(null);
@@ -419,7 +422,7 @@ export function StaffOversightScreen({
   }
 
   return (
-    <OperationsShell activeId="staff">
+    <OperationsShell activeId={canReviewPayroll ? "staff-payroll" : "staff"}>
       <KxdPage className="kxd-os-page--ops kxd-os-page--staff">
         <OperationsPageHero
           eyebrow="Staff oversight"
@@ -447,6 +450,14 @@ export function StaffOversightScreen({
               </>
             ) : null}
           </p>
+        ) : null}
+
+        {canReviewPayroll && payrollWorkspace ? (
+          <StaffPayrollFounderWorkspace
+            workspace={payrollWorkspace}
+            onMessage={setMessage}
+            onError={setError}
+          />
         ) : null}
 
         <section aria-label="Team members">
@@ -830,15 +841,6 @@ export function StaffOversightScreen({
             onError={setError}
             onDone={() => router.refresh()}
           />
-        ) : null}
-
-        {canReviewPayroll ? (
-          <div id="payroll-review" style={{ scrollMarginTop: "5.5rem" }}>
-            <StaffTylerHistoricalReviewCard onError={setError} />
-            <StaffWagePaymentCard onMessage={setMessage} onError={setError} />
-            <StaffTimePayRequestsCard onMessage={setMessage} onError={setError} />
-            <StaffPayPeriodReviewCard onMessage={setMessage} onError={setError} />
-          </div>
         ) : null}
 
         <section style={{ marginTop: "1.5rem" }} aria-label="End-of-day notes">

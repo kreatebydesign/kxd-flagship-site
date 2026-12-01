@@ -342,13 +342,18 @@ export function StaffTimeClockScreen({ initial }: { initial: StaffTimeClockPageD
               <div>
                 <dt className="kxd-os-label">Current pay period</dt>
                 <dd className="kxd-os-staff-time__pay-value">
-                  {data.payroll.nextPeriodLabel ?? "Pending payroll configuration"}
+                  {data.payroll.nextPeriodLabel ??
+                    data.payroll.accruingPeriodLabel ??
+                    "Pay period calendar updating"}
                 </dd>
               </div>
               <div>
                 <dt className="kxd-os-label">Next payday</dt>
                 <dd className="kxd-os-staff-time__pay-value">
-                  {data.payroll.nextPayday ?? "Schedule pending"}
+                  {data.payroll.nextPayday ??
+                    (data.payroll.accruingPeriodLabel
+                      ? "Payday will post when the period closes"
+                      : "Schedule pending")}
                 </dd>
               </div>
               <div>

@@ -7,21 +7,31 @@ import { FounderHybridTodayScreen } from "@/components/admin/founder-hybrid/Foun
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import { requireStaffAwarePage } from "@/lib/staff/guard";
+import { actorHasStaffCapability, staffActorFromUser } from "@/lib/staff";
 import { loadExecutiveToday } from "@/lib/executive-today";
+import { loadTodayPayrollPulse } from "@/lib/staff-pay/today-payroll-pulse";
 
 export const dynamic = "force-dynamic";
 
 export default async function ExecutiveTodayPage() {
   const user = await requireStaffAwarePage("/admin/operations/today");
-  const data = await loadExecutiveToday({
-    displayName: typeof user.displayName === "string" ? user.displayName : null,
-    email: typeof user.email === "string" ? user.email : null,
-  });
+  const actor = staffActorFromUser(user);
+  const canReviewPayroll = actor
+    ? actorHasStaffCapability(actor, "admin.payroll.review")
+    : false;
+
+  const [data, payrollPulse] = await Promise.all([
+    loadExecutiveToday({
+      displayName: typeof user.displayName === "string" ? user.displayName : null,
+      email: typeof user.email === "string" ? user.email : null,
+    }),
+    canReviewPayroll ? loadTodayPayrollPulse() : Promise.resolve(null),
+  ]);
 
   if (FOUNDER_HYBRID_SHELL_ENABLED) {
     return (
       <OperationsShell activeId="today" dateDisplay={data.dateDisplay} showQuickActions={false}>
-        <FounderHybridTodayScreen data={data} />
+        <FounderHybridTodayScreen data={data} payrollPulse={payrollPulse} />
       </OperationsShell>
     );
   }

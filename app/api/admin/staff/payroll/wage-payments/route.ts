@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireStaffCapabilityApi } from "@/lib/staff/guard";
 import { staffWagePaymentErrorResponse } from "@/lib/staff-pay/wage-payments/api-errors";
+import { planAutoWageAllocations } from "@/lib/staff-pay/wage-payments/auto-allocate-wage-payment";
 import { listUnsettledPayableSourcesForStaff } from "@/lib/staff-pay/wage-payments/list-payable-sources";
 import { loadStaffWageSettlementSummary } from "@/lib/staff-pay/wage-payments/load-settlement";
 import { recordStaffWagePayment } from "@/lib/staff-pay/wage-payments/record";
@@ -59,24 +60,73 @@ export async function POST(request: Request) {
       settledAt?: string;
       externalReference?: string;
       ownerNote?: string | null;
+      declaredTotalCents?: number;
+      founderConfirmedExcessPurpose?: boolean;
       allocations?: StaffWagePayableSourceRef[];
+      autoAllocate?: boolean;
+      acknowledgeUnresolvedCash?: boolean;
     };
 
-    if (!body.staffUserId || !body.externalReference || !body.allocations?.length) {
+    const staffUserId = Number(body.staffUserId);
+    if (!Number.isFinite(staffUserId) || staffUserId <= 0) {
+      return NextResponse.json({ success: false, error: "Employee is required." }, { status: 400 });
+    }
+
+    const declaredTotalCents =
+      body.declaredTotalCents != null ? Number(body.declaredTotalCents) : undefined;
+
+    let allocations = body.allocations ?? [];
+    let autoPlan: ReturnType<typeof planAutoWageAllocations> | null = null;
+
+    if (body.autoAllocate) {
+      if (!declaredTotalCents || declaredTotalCents <= 0) {
+        return NextResponse.json({ success: false, error: "Amount is required." }, { status: 400 });
+      }
+      const unsettled = await listUnsettledPayableSourcesForStaff(staffUserId);
+      autoPlan = planAutoWageAllocations(declaredTotalCents, unsettled);
+      allocations = autoPlan.allocations;
+    }
+
+    const externalReference = String(body.externalReference ?? "").trim();
+    if (!externalReference) {
       return NextResponse.json(
-        { success: false, error: "staffUserId, externalReference, and allocations are required." },
+        { success: false, error: "Reference or confirmation id is required." },
+        { status: 400 },
+      );
+    }
+
+    if (!allocations.length) {
+      return NextResponse.json(
+        { success: false, error: "No wage lines matched this payment amount." },
+        { status: 400 },
+      );
+    }
+
+    const needsExcessConfirm = autoPlan != null && autoPlan.unresolvedExcessCents > 0;
+
+    const acknowledgeExcess =
+      Boolean(body.founderConfirmedExcessPurpose) || Boolean(body.acknowledgeUnresolvedCash);
+    if (needsExcessConfirm && !acknowledgeExcess) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Acknowledge unresolved cash before recording.",
+        },
         { status: 400 },
       );
     }
 
     const result = await recordStaffWagePayment(gated.actor, {
-      staffUserId: Number(body.staffUserId),
+      staffUserId,
       paymentMethod: body.paymentMethod ?? "other",
       officialPayrollDate: String(body.officialPayrollDate ?? "").slice(0, 10),
       settledAt: String(body.settledAt ?? new Date().toISOString()),
-      externalReference: String(body.externalReference),
+      externalReference,
       ownerNote: body.ownerNote ?? null,
-      allocations: body.allocations,
+      declaredTotalCents,
+      founderConfirmedExcessPurpose:
+        Boolean(body.founderConfirmedExcessPurpose) || Boolean(body.acknowledgeUnresolvedCash),
+      allocations,
     });
 
     return NextResponse.json({
@@ -84,6 +134,7 @@ export async function POST(request: Request) {
       idempotent: result.idempotent,
       payment: result.payment,
       allocationCount: result.allocations,
+      plan: autoPlan,
       disclaimer: WAGE_PAYMENT_DISCLAIMER,
     });
   } catch (error) {

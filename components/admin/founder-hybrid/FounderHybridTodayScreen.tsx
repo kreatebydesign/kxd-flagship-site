@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 import { WhyThisDisclosure } from "@/components/admin/executive-intelligence/WhyThisDisclosure";
 import { OperatorNavLink } from "@/components/admin/operations/shared/OperatorNavLink";
 import type { ExecutiveTodayData } from "@/lib/executive-today";
+import type { TodayPayrollPulse } from "@/lib/staff-pay/today-payroll-pulse";
 import {
+  countUniquePriorityWork,
+  filterPrioritiesNotInWaiting,
   isUrgentCommercial,
   partitionWaitingForAttention,
   selectNotableClientActivity,
@@ -122,7 +125,13 @@ function EmptyRow({ message }: { message: string }) {
  * Founder Today — Batch 3C compact hierarchy.
  * Uses loadExecutiveToday + recomposeTodayExperience only (no parallel intelligence).
  */
-export function FounderHybridTodayScreen({ data }: { data: ExecutiveTodayData }) {
+export function FounderHybridTodayScreen({
+  data,
+  payrollPulse = null,
+}: {
+  data: ExecutiveTodayData;
+  payrollPulse?: TodayPayrollPulse | null;
+}) {
   const xp = data.experience;
   const brief = data.brief;
   const tz = brief?.bounds.timeZone ?? "America/Los_Angeles";
@@ -137,6 +146,8 @@ export function FounderHybridTodayScreen({ data }: { data: ExecutiveTodayData })
 
   const clientSignals = selectNotableClientActivity(data.activity, 3);
 
+  const priorityRows = filterPrioritiesNotInWaiting(waitingAttention, xp.priorities);
+
   const attentionRows = [
     ...waitingAttention.map((item) => ({
       id: item.id,
@@ -145,13 +156,24 @@ export function FounderHybridTodayScreen({ data }: { data: ExecutiveTodayData })
       href: item.href,
       notable: true,
     })),
-    ...xp.priorities.map((item) => ({
+    ...priorityRows.map((item) => ({
       id: `priority-${item.id}`,
       title: item.title,
       meta: item.meta,
       href: item.href,
       notable: false,
     })),
+    ...(payrollPulse?.requiresAttention
+      ? [
+          {
+            id: "payroll-attention",
+            title: payrollPulse.headline,
+            meta: payrollPulse.detail,
+            href: payrollPulse.href,
+            notable: true,
+          },
+        ]
+      : []),
     ...urgentCommercial.map((item) => ({
       id: item.id,
       title: item.title,
@@ -170,7 +192,7 @@ export function FounderHybridTodayScreen({ data }: { data: ExecutiveTodayData })
 
   const hasAttention = attentionRows.length > 0;
   const waitingCount = xp.waitingForYou.length;
-  const workOpen = data.focus.length + xp.priorities.length;
+  const workOpen = countUniquePriorityWork(data.focus, xp.priorities);
   const oppTotal = data.opportunities.qualified + data.opportunities.newOrReviewing;
 
   const scheduleItems = xp.flowPeriods.flatMap((group) =>
@@ -279,6 +301,14 @@ export function FounderHybridTodayScreen({ data }: { data: ExecutiveTodayData })
           }
           href={data.commercial.items.length > 0 ? data.commercial.href : undefined}
         />
+        {payrollPulse ? (
+          <MetricCard
+            label="Payroll"
+            value={payrollPulse.nextPayday ?? "—"}
+            detail={payrollPulse.headline}
+            href={payrollPulse.href}
+          />
+        ) : null}
       </div>
 
       <div className="kxd-founder-today__stack">

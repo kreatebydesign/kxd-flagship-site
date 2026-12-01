@@ -26,6 +26,7 @@ export type StaffTimeClockPageData = {
   payroll: {
     nextPayday: string | null;
     nextPeriodLabel: string | null;
+    accruingPeriodLabel: string | null;
     weeklyHoursLimit: number;
   };
   viewer: Pick<StaffActor, "userId" | "displayName" | "staffRole">;

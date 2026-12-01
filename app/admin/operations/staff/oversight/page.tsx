@@ -11,6 +11,7 @@ import {
   requireStaffAwarePage,
   staffActorFromUser,
 } from "@/lib/staff";
+import { loadPayrollFounderWorkspace } from "@/lib/staff-pay/payroll-founder-workspace";
 
 export const dynamic = "force-dynamic";
 
@@ -22,15 +23,20 @@ export default async function StaffOversightPage() {
     redirect(STAFF_HOME_PATH);
   }
 
-  const data = await loadStaffOversight();
   const canCorrectStaffTime = actorHasStaffCapability(actor, "admin.time.correct");
   const canReviewPayroll = actorHasStaffCapability(actor, "admin.payroll.review");
+
+  const [data, payrollWorkspace] = await Promise.all([
+    loadStaffOversight(),
+    canReviewPayroll ? loadPayrollFounderWorkspace() : Promise.resolve(null),
+  ]);
 
   return (
     <StaffOversightScreen
       data={data}
       canCorrectStaffTime={canCorrectStaffTime}
       canReviewPayroll={canReviewPayroll}
+      payrollWorkspace={payrollWorkspace}
     />
   );
 }

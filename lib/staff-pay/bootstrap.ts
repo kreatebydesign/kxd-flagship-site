@@ -4,7 +4,14 @@ import type { Payload } from "payload";
 import { sql } from "@payloadcms/db-postgres";
 import { getConnectPostgresExecutor } from "@/lib/connect/db";
 import { STAFF_PAYROLL_DEFAULTS } from "./constants";
+import {
+  ensureStaffPayPeriodHorizon,
+  staffPayrollFoundationPeriods,
+  resolvePayPeriodIdForDateKey as resolvePayPeriodIdForDateKeyImpl,
+} from "./pay-period-calendar";
+import { syncStaffShiftPayPeriodAssociations } from "./sync-shift-pay-periods";
 import { staffActorFromUser } from "@/lib/staff/actor";
+import { toDateKeyInTimezone } from "@/lib/staff-time/dates";
 
 type PayPeriodRow = {
   id: number;
@@ -36,6 +43,18 @@ export async function ensureStaffPayrollFoundation(payload: Payload): Promise<vo
 }
 
 async function runBootstrap(payload: Payload): Promise<void> {
+  try {
+    await runBootstrapBody(payload);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes("Staff payroll bootstrap requires Postgres")) {
+      throw error;
+    }
+    throw new Error(`STAFF_PAYROLL_BOOTSTRAP_FAILED:${message}`);
+  }
+}
+
+async function runBootstrapBody(payload: Payload): Promise<void> {
   await dbExecute(
     payload,
     sql`
@@ -51,42 +70,23 @@ async function runBootstrap(payload: Payload): Promise<void> {
     `,
   );
 
-  const periods = [
-    {
-      ...STAFF_PAYROLL_DEFAULTS.firstShortPeriod,
-      kind: "initial_short",
-      label: "Oct 15–25, 2026 (initial shortened period)",
-    },
-    {
-      start: STAFF_PAYROLL_DEFAULTS.firstRegularPeriod.start,
-      end: STAFF_PAYROLL_DEFAULTS.firstRegularPeriod.end,
-      payday: STAFF_PAYROLL_DEFAULTS.firstRegularPeriod.payday,
-      kind: "regular",
-      label: "Oct 26 – Nov 8, 2026",
-    },
-    {
-      start: "2026-11-09",
-      end: "2026-11-22",
-      payday: "2026-11-27",
-      kind: "regular",
-      label: "Nov 9 – Nov 22, 2026",
-    },
-  ];
-
-  for (const period of periods) {
+  for (const period of staffPayrollFoundationPeriods()) {
     await dbExecute(
       payload,
       sql`
         INSERT INTO staff_pay_periods (
           period_start, period_end, payday, period_kind, label
         ) VALUES (
-          ${period.start}, ${period.end}, ${period.payday},
-          ${period.kind}, ${period.label}
+          ${period.periodStart}, ${period.periodEnd}, ${period.payday},
+          ${period.periodKind}, ${period.label}
         )
         ON CONFLICT (period_start, period_end) DO NOTHING
       `,
     );
   }
+
+  await ensureStaffPayPeriodHorizon(payload);
+  await syncStaffShiftPayPeriodAssociations(payload);
 
   const users = await payload.find({
     collection: "users",
@@ -141,45 +141,46 @@ export async function resolvePayPeriodIdForDateKey(
   payload: Payload,
   dateKey: string,
 ): Promise<number | null> {
-  const db = getConnectPostgresExecutor(payload);
-  if (!db) return null;
-
-  const result = await db.execute(
-    sql`
-      SELECT id FROM staff_pay_periods
-      WHERE period_start <= ${dateKey}::date
-        AND period_end >= ${dateKey}::date
-      ORDER BY period_start ASC
-      LIMIT 1
-    `,
-  );
-
-  const row = (result as { rows?: PayPeriodRow[] }).rows?.[0];
-  return row ? Number(row.id) : null;
+  await ensureStaffPayrollFoundation(payload);
+  return resolvePayPeriodIdForDateKeyImpl(payload, dateKey);
 }
 
-export async function loadUpcomingPaydaySummary(payload: Payload): Promise<{
+export type StaffPayrollPaydaySummary = {
   nextPayday: string | null;
   nextPeriodLabel: string | null;
   weeklyHoursLimit: number;
-}> {
+  /** When no future payday exists, the open period still accruing wages. */
+  accruingPeriodLabel: string | null;
+  /** Paydays strictly before today with documented wages still outstanding (global). */
+  overduePayPeriodCount: number;
+};
+
+export async function loadUpcomingPaydaySummary(payload: Payload): Promise<StaffPayrollPaydaySummary> {
   const db = getConnectPostgresExecutor(payload);
   if (!db) {
-    return { nextPayday: null, nextPeriodLabel: null, weeklyHoursLimit: 40 };
+    return {
+      nextPayday: null,
+      nextPeriodLabel: null,
+      weeklyHoursLimit: 40,
+      accruingPeriodLabel: null,
+      overduePayPeriodCount: 0,
+    };
   }
 
-  const today = new Date().toISOString().slice(0, 10);
+  await ensureStaffPayrollFoundation(payload);
 
   const configResult = await db.execute(
-    sql`SELECT weekly_hours_limit FROM staff_payroll_config WHERE id = 1 LIMIT 1`,
+    sql`SELECT weekly_hours_limit, timezone FROM staff_payroll_config WHERE id = 1 LIMIT 1`,
   );
-  const configRow = (configResult as { rows?: { weekly_hours_limit?: number }[] })
+  const configRow = (configResult as { rows?: { weekly_hours_limit?: number; timezone?: string }[] })
     .rows?.[0];
   const weeklyHoursLimit = Number(configRow?.weekly_hours_limit ?? 40);
+  const timeZone = configRow?.timezone ?? STAFF_PAYROLL_DEFAULTS.timezone;
+  const today = toDateKeyInTimezone(new Date(), timeZone);
 
   const periodResult = await db.execute(
     sql`
-      SELECT payday, label FROM staff_pay_periods
+      SELECT payday, label, period_start, period_end FROM staff_pay_periods
       WHERE payday >= ${today}::date
       ORDER BY payday ASC
       LIMIT 1
@@ -187,9 +188,21 @@ export async function loadUpcomingPaydaySummary(payload: Payload): Promise<{
   );
   const periodRow = (periodResult as { rows?: PayPeriodRow[] }).rows?.[0];
 
+  const accruingResult = await db.execute(
+    sql`
+      SELECT label FROM staff_pay_periods
+      WHERE period_start <= ${today}::date AND period_end >= ${today}::date
+      ORDER BY period_start ASC
+      LIMIT 1
+    `,
+  );
+  const accruingRow = (accruingResult as { rows?: { label?: string }[] }).rows?.[0];
+
   return {
     nextPayday: periodRow?.payday ? String(periodRow.payday).slice(0, 10) : null,
     nextPeriodLabel: periodRow?.label ? String(periodRow.label) : null,
     weeklyHoursLimit,
+    accruingPeriodLabel: accruingRow?.label ? String(accruingRow.label) : null,
+    overduePayPeriodCount: 0,
   };
 }
