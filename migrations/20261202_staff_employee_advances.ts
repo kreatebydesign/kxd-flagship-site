@@ -48,7 +48,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
       ALTER TABLE "staff_employee_advances"
         ADD CONSTRAINT "staff_employee_advances_staff_user_id_users_id_fk"
         FOREIGN KEY ("staff_user_id") REFERENCES "public"."users"("id")
-        ON DELETE cascade ON UPDATE no action;
+        ON DELETE restrict ON UPDATE no action;
     EXCEPTION WHEN duplicate_object THEN NULL;
     END $$;
   `);
@@ -68,7 +68,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
       ALTER TABLE "staff_employee_advance_repayments"
         ADD CONSTRAINT "staff_employee_advance_repayments_advance_id_fk"
         FOREIGN KEY ("advance_id") REFERENCES "public"."staff_employee_advances"("id")
-        ON DELETE cascade ON UPDATE no action;
+        ON DELETE restrict ON UPDATE no action;
     EXCEPTION WHEN duplicate_object THEN NULL;
     END $$;
   `);

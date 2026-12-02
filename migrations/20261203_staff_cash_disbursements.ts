@@ -33,7 +33,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
       ALTER TABLE "staff_cash_disbursements"
         ADD CONSTRAINT "staff_cash_disbursements_staff_user_id_users_id_fk"
         FOREIGN KEY ("staff_user_id") REFERENCES "public"."users"("id")
-        ON DELETE cascade ON UPDATE no action;
+        ON DELETE restrict ON UPDATE no action;
     EXCEPTION WHEN duplicate_object THEN NULL;
     END $$;
   `);
