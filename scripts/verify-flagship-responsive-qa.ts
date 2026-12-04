@@ -88,7 +88,7 @@ async function main(): Promise<void> {
     { slug: "founder-sales", path: "/admin/sales" },
     { slug: "opportunity-radar", path: "/admin/sales/discover" },
     { slug: "lead-management", path: "/admin/sales/leads" },
-    { slug: "commercial-review-hub", path: "/admin/operations/staff/oversight/sales-review" },
+    { slug: "workspace-review", path: "/admin/operations/staff/oversight/workspace-review" },
     { slug: "design-cert", path: "/admin/operations/design-system/flagship-review" },
   ] as const;
 

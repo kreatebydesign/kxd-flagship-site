@@ -10,4 +10,3 @@ export { FlagshipAchievementRecognition } from "./FlagshipAchievementRecognition
 export type { FlagshipAchievement } from "./FlagshipAchievementRecognition";
 export { FlagshipPerformanceMomentum } from "./FlagshipPerformanceMomentum";
 export { FlagshipPreviewBootstrap } from "./FlagshipPreviewBootstrap";
-export { FlagshipPreviewBootScript } from "./FlagshipPreviewBootScript";

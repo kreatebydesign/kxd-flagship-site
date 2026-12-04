@@ -18,7 +18,7 @@ Sentence case for titles and actions. One lead sentence per hero when possible.
 
 Do not use military, tactical, or combat-inspired product language, including:
 
-- Command Center (as OS or feature marketing)
+- Command / Command Center (as OS or feature marketing)
 - Cockpit
 - Mission Control
 - War Room
@@ -27,6 +27,11 @@ Do not use military, tactical, or combat-inspired product language, including:
 - Tactical Operations
 - Deploy Troops
 - Conquer / Dominate
+- Control Hub, Executive Control
+- Opportunity Radar (use **Discover**)
+- Sales Engine (use **Sales**)
+- Activation Hub, Intelligence Hub (use **Review**, **Insights**, or the specific page name)
+- Target Acquisition, Operator, Personnel (as product labels)
 - Similar aggressive or “operations theater” framing
 
 **Exception:** Standard UX patterns such as a **command palette** (search shortcut) are fine; label them as **Search** or **Search KXD OS**, not “command search.”
@@ -49,6 +54,10 @@ Choose words that match the feature:
 | Insight | Insights, intelligence, analytics |
 | Execution | Work, Work Board, projects |
 | Planning | Strategy, planning, roadmap |
+| Discovery | Discover |
+| Pipeline records | Prospects, opportunities |
+| Staff home | Workspace, Overview |
+| Local review (dev) | Workspace Review |
 
 Avoid repeating the same generic label on every screen.
 

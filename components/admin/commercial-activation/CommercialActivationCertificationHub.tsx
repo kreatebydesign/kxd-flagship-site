@@ -28,11 +28,11 @@ export function CommercialActivationCertificationHub({
   return (
     <section className="kxd-flagship-review-hub kxd-commercial-cert-hub" aria-labelledby="commercial-cert-heading">
       <h2 id="commercial-cert-heading" className="kxd-flagship-review-hub__title">
-        Commercial activation certification
+        Review status
       </h2>
       <p className="kxd-flagship-review-hub__lede">
-        Engineering status for isolated preview. Enable Flagship preview first. Founder visual approval and
-        production authorization are separate gates.
+        Engineering readiness in the isolated environment. Your visual approval and production release are
+        separate decisions.
       </p>
       <div className="kxd-commercial-cert-table-wrap">
         <table className="kxd-commercial-cert-table">

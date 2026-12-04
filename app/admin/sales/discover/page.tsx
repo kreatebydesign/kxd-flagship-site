@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requirePayloadAdminPage } from "@/lib/admin/auth";
-import { RADAR_PIPELINE_STAGES } from "@/lib/sales-intelligence/radar/pipeline";
+import { RADAR_PIPELINE_STAGE_LABELS, RADAR_PIPELINE_STAGES } from "@/lib/sales-intelligence/radar/pipeline";
 import { listRadarReviewQueue } from "@/lib/sales-intelligence/radar/intake";
 
 export const dynamic = "force-dynamic";
@@ -16,14 +16,14 @@ export default async function SalesDiscoverPage() {
           Sales pipeline
         </Link>
       </p>
-      <h1 style={{ marginTop: "0.5rem" }}>Opportunity Radar</h1>
+      <h1 style={{ marginTop: "0.5rem" }}>Discover</h1>
       <p>
-        Progressive discovery and qualification. Staff can submit manual intake records; external
-        provider research stays off until Matt approves budget and providers.
+        Review opportunities with credible evidence before outreach. Team members can add manual
+        intake records. Automated research stays off until you approve budget and providers.
       </p>
-      <h2 style={{ marginTop: "1.5rem" }}>Review queue</h2>
+      <h2 style={{ marginTop: "1.5rem" }}>Awaiting review</h2>
       {queue.length === 0 ? (
-        <p className="kxd-os-meta">No radar reviews yet. Staff manual intake feeds this queue.</p>
+        <p className="kxd-os-meta">No opportunities awaiting review yet. Manual intake from the team appears here.</p>
       ) : (
         <table className="kxd-os-table" style={{ width: "100%", marginTop: "0.75rem" }}>
           <thead>
@@ -46,12 +46,10 @@ export default async function SalesDiscoverPage() {
           </tbody>
         </table>
       )}
-      <h2 style={{ marginTop: "1.5rem" }}>Pipeline stages</h2>
-      <ol>
+      <h2 style={{ marginTop: "1.5rem" }}>How records move forward</h2>
+      <ol className="kxd-os-meta">
         {RADAR_PIPELINE_STAGES.map((stage) => (
-          <li key={stage}>
-            <code>{stage}</code>
-          </li>
+          <li key={stage}>{RADAR_PIPELINE_STAGE_LABELS[stage]}</li>
         ))}
       </ol>
       <p className="kxd-os-meta" style={{ marginTop: "1.25rem" }}>

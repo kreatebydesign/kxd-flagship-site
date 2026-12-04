@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PipelineScreen } from "@/components/admin/sales/PipelineScreen";
 import { FounderSignatureCommandCenter } from "@/components/admin/sales/signature/FounderSignatureCommandCenter";
 import { FounderSignatureV2CommandCenter } from "@/components/admin/sales/signature-v2/FounderSignatureV2CommandCenter";
@@ -11,25 +10,8 @@ import {
   isSignatureExperienceRequested,
   isSignatureV2ExperienceRequested,
 } from "@/lib/sales-intelligence/dev/elite-exploration";
-import { isFlagshipPreviewCookieActive } from "@/lib/design-system/flagship-preview-server";
 
 export const dynamic = "force-dynamic";
-
-function ClassicModeBar() {
-  return (
-    <nav
-      className="kxd-signature-mode-bar kxd-signature-mode-bar--on-light"
-      style={{ margin: "0 0.25rem 1rem", maxWidth: "none" }}
-      aria-label="Experience mode"
-    >
-      <span style={{ fontWeight: 600 }}>Sales experience</span>
-      <Link href="/admin/sales" aria-current="page">
-        Classic (certified)
-      </Link>
-      <Link href="/admin/sales?experience=signature">Signature V1</Link>
-    </nav>
-  );
-}
 
 export default async function SalesPipelinePage({
   searchParams,
@@ -40,12 +22,12 @@ export default async function SalesPipelinePage({
   const focusRaw = params.focus?.trim();
   const focusId = focusRaw && /^\d+$/.test(focusRaw) ? Number(focusRaw) : null;
   const data = await getSalesWorkspace();
-  const flagshipCookie = await isFlagshipPreviewCookieActive();
 
+  const allowLegacySignature = process.env.KXD_FLAGSHIP_ALLOW_SIGNATURE === "1";
   const signatureV2 =
-    isSignatureV2ExperienceRequested(params.experience) ||
-    (isEliteExplorationEnabled() && flagshipCookie);
+    allowLegacySignature && isSignatureV2ExperienceRequested(params.experience);
   const signatureV1 =
+    allowLegacySignature &&
     !signatureV2 &&
     (isSignatureExperienceRequested(params.experience) ||
       isSignatureExperienceRequested(params.eliteConcept));
@@ -68,15 +50,6 @@ export default async function SalesPipelinePage({
       email: (user as { email?: string }).email,
     });
     return <FounderSignatureCommandCenter data={data} context={context} />;
-  }
-
-  if (isEliteExplorationEnabled()) {
-    return (
-      <>
-        <ClassicModeBar />
-        <PipelineScreen data={data} focusId={focusId} />
-      </>
-    );
   }
 
   return <PipelineScreen data={data} focusId={focusId} />;

@@ -12,6 +12,7 @@ import { headers } from "next/headers";
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
 import { ThemeBootScript } from "@/components/os/ThemeBootScript";
 import { FlagshipPreviewBootScript } from "@/components/os/flagship/FlagshipPreviewBootScript";
+import { flagshipExperienceHtmlClass } from "@/lib/design-system/flagship-experience-active";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
@@ -43,10 +44,14 @@ export default async function OperationsLayout({
   );
   const { requirePayloadAdminPage } = await import("@/lib/admin/auth");
   await requirePayloadAdminPage(returnPath);
+  const flagshipClass = await flagshipExperienceHtmlClass();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={flagshipClass} suppressHydrationWarning>
       <head>
+        {process.env.KXD_SALES_DEV_ISOLATED === "1" ? (
+          <meta name="kxd-isolated-dev" content="1" />
+        ) : null}
         <ThemeBootScript />
         <FlagshipPreviewBootScript />
       </head>
