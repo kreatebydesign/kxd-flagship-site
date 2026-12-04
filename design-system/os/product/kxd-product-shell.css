@@ -310,3 +310,49 @@ html.kxd-product-experience .kxd-product-topbar .kxd-os-sidebar__sign-out-btn:ho
   background: var(--kxd-product-surface-secondary);
   color: var(--kxd-product-text-primary);
 }
+
+html.kxd-product-experience .kxd-product-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--kxd-product-space-3);
+  margin-left: auto;
+}
+
+html.kxd-product-experience .kxd-product-header-actions__cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kxd-product-space-1);
+}
+
+html.kxd-product-experience .kxd-product-header-actions__account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kxd-product-space-1);
+  padding-left: var(--kxd-product-space-3);
+  border-left: 1px solid var(--kxd-product-border-subtle);
+}
+
+html.kxd-product-experience .kxd-product-header-actions__inbox button {
+  min-height: var(--kxd-product-control-height);
+}
+
+html.kxd-product-experience .kxd-product-rail__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kxd-product-space-1);
+}
+
+@media (max-width: 768px) {
+  html.kxd-product-experience .kxd-product-header-actions__account {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  html.kxd-product-experience .kxd-product-header-actions {
+    gap: var(--kxd-product-space-2);
+  }
+}

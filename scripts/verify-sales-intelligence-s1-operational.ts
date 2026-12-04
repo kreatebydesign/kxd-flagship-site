@@ -138,6 +138,7 @@ async function main(): Promise<void> {
   const radar = await createManualRadarReview({
     businessName: "Cert Radar Biz",
     evidenceSummary: "Manual intake certification record.",
+    fixtureScope: "operational-cert",
     staffUserId: bdsActor.userId,
     strongFit: true,
     contactVerificationStatus: "verified",

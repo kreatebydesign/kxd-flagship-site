@@ -1,5 +1,5 @@
 import { PipelineScreen } from "@/components/admin/sales/PipelineScreen";
-import { FounderSalesProductScreen } from "@/components/admin/product/FounderSalesProductScreen";
+import { SalesProductExperience } from "@/components/admin/product/SalesProductExperience";
 import { isProductExperienceActive } from "@/lib/design-system/product-experience-active";
 import { FounderSignatureCommandCenter } from "@/components/admin/sales/signature/FounderSignatureCommandCenter";
 import { FounderSignatureV2CommandCenter } from "@/components/admin/sales/signature-v2/FounderSignatureV2CommandCenter";
@@ -26,7 +26,7 @@ export default async function SalesPipelinePage({
   const data = await getSalesWorkspace();
 
   if (await isProductExperienceActive()) {
-    return <FounderSalesProductScreen data={data} />;
+    return <SalesProductExperience data={data} focusId={focusId} />;
   }
 
   const allowLegacySignature = process.env.KXD_FLAGSHIP_ALLOW_SIGNATURE === "1";

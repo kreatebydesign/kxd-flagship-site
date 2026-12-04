@@ -10,9 +10,9 @@ html.kxd-product-experience .kxd-product-page__header {
 }
 
 html.kxd-product-experience .kxd-product-page__title {
-  font-family: var(--kxd-product-font-display);
+  font-family: var(--kxd-product-font-ui);
   font-size: var(--kxd-product-text-page-title);
-  font-weight: 500;
+  font-weight: 600;
   line-height: var(--kxd-product-leading-tight);
   letter-spacing: var(--kxd-product-tracking-title);
   margin: 0;
@@ -23,6 +23,14 @@ html.kxd-product-experience .kxd-product-page__lede {
   margin: var(--kxd-product-space-2) 0 0;
   font-size: var(--kxd-product-text-meta);
   color: var(--kxd-product-text-muted);
+}
+
+html.kxd-product-experience .kxd-product-page__summary {
+  margin: var(--kxd-product-space-4) 0 0;
+  max-width: 40rem;
+  font-size: var(--kxd-product-text-body);
+  line-height: var(--kxd-product-leading-body);
+  color: var(--kxd-product-text-secondary);
 }
 
 html.kxd-product-experience .kxd-product-section-heading {

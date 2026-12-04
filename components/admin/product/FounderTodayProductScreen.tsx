@@ -115,6 +115,9 @@ export function FounderTodayProductScreen({
       <header className="kxd-product-page__header">
         <h1 className="kxd-product-page__title">Today</h1>
         <p className="kxd-product-page__lede">{data.dateDisplay}</p>
+        {xp.daySentence ? (
+          <p className="kxd-product-page__summary">{xp.daySentence}</p>
+        ) : null}
       </header>
 
       <div className="kxd-product-metrics">

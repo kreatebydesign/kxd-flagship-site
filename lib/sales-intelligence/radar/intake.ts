@@ -5,10 +5,17 @@ import config from "@payload-config";
 import { resolveSalesIntelligenceOrgContext } from "@/lib/sales-intelligence/org/context";
 import { classifyIntentFromEvidence } from "./pipeline";
 import type { RadarIntentClass } from "./pipeline";
+import {
+  isOperationalCertRadarFixture,
+  operationalCertRadarEvidence,
+  visualReviewRadarEvidence,
+} from "./fixture-scope";
 
 export type RadarIntakeInput = {
   businessName: string;
   evidenceSummary: string;
+  /** Marks synthetic rows for operational certification (excluded from founder Discover). */
+  fixtureScope?: "operational-cert" | "visual-review";
   sourceUrls?: string[];
   buyingSignals?: string;
   serviceFit?: string;
@@ -41,7 +48,7 @@ export async function createManualRadarReview(
       businessName: input.businessName.trim(),
       businessIdentityVerified: Boolean(input.businessIdentityVerified),
       contactVerificationStatus: input.contactVerificationStatus ?? "unverified",
-      evidenceSummary: input.evidenceSummary.trim(),
+      evidenceSummary: normalizeRadarEvidenceSummary(input),
       buyingSignals: input.buyingSignals,
       serviceFit: input.serviceFit,
       priority: intentClass === "HOT" ? "high" : "normal",
@@ -68,11 +75,18 @@ export async function listRadarReviewQueue(limit = 50) {
     overrideAccess: true,
   });
   return found.docs.filter((doc) => {
-    const businessName = (doc as unknown as { businessName?: string | null }).businessName;
-    const name = typeof businessName === "string" ? businessName.trim() : "";
-    return !OPERATIONAL_CERT_BUSINESS_NAMES.has(name);
+    const row = doc as unknown as { evidenceSummary?: string | null };
+    return !isOperationalCertRadarFixture(row.evidenceSummary);
   });
 }
 
-/** Automated certification rows — not founder review fixtures. */
-const OPERATIONAL_CERT_BUSINESS_NAMES = new Set(["Cert Radar Biz"]);
+function normalizeRadarEvidenceSummary(input: RadarIntakeInput): string {
+  const raw = input.evidenceSummary.trim();
+  if (input.fixtureScope === "operational-cert") {
+    return operationalCertRadarEvidence(raw);
+  }
+  if (input.fixtureScope === "visual-review") {
+    return visualReviewRadarEvidence(raw);
+  }
+  return raw;
+}

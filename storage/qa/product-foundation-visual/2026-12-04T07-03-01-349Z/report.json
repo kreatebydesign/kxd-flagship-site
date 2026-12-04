@@ -1,0 +1,65 @@
+{
+  "capturedAt": "2026-12-04T07:03:09.501Z",
+  "baseUrl": "http://localhost:3001",
+  "outDir": "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z",
+  "files": [
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/today__desktop-1920.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/today__laptop-1440.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/today__tablet-768.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/today__mobile-390.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/sales__desktop-1920.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/sales__laptop-1440.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/sales__tablet-768.png",
+    "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-foundation-visual/2026-12-04T07-03-01-349Z/sales__mobile-390.png"
+  ],
+  "probes": [
+    {
+      "page": "today",
+      "viewport": "desktop-1920",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "today",
+      "viewport": "laptop-1440",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "today",
+      "viewport": "tablet-768",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "today",
+      "viewport": "mobile-390",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "sales",
+      "viewport": "desktop-1920",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "sales",
+      "viewport": "laptop-1440",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "sales",
+      "viewport": "tablet-768",
+      "product": true,
+      "canvas": "#f3f2ee"
+    },
+    {
+      "page": "sales",
+      "viewport": "mobile-390",
+      "product": true,
+      "canvas": "#f3f2ee"
+    }
+  ]
+}

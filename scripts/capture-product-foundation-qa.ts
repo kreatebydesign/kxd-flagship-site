@@ -10,10 +10,10 @@ const BASE = (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replac
 const OUT_ROOT = path.join(process.cwd(), "storage/qa/product-foundation-visual");
 
 const VIEWPORTS = [
-  { label: "desktop-1920", width: 1920, height: 1080 },
   { label: "laptop-1440", width: 1440, height: 900 },
-  { label: "tablet-768", width: 768, height: 1024 },
   { label: "mobile-390", width: 390, height: 844 },
+  { label: "tablet-768", width: 768, height: 1024 },
+  { label: "desktop-1920", width: 1920, height: 1080 },
 ] as const;
 
 const PAGES = [
