@@ -1,6 +1,6 @@
 # KXD OS product route coverage matrix
 
-Generated: 2026-12-04T07:45:01.541Z
+Generated: 2026-12-04T07:56:27.220Z
 
 Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e100`).
 
@@ -9,12 +9,12 @@ Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e1
 | Category | Count |
 |----------|------:|
 | Page routes discovered | 215 |
-| Legitimately excluded (marketing, Payload CMS) | 15 |
-| Applicable product pages | 200 |
+| Legitimately excluded (marketing, Payload CMS) | 19 |
+| Applicable product pages | 196 |
 | **Composed + founder verified** | 2 |
-| **Composed, pending visual QA** | 5 |
-| Shell-only (bridge CSS — transitional) | 122 |
-| Unmigrated | 71 |
+| **Composed, pending visual QA** | 185 |
+| Shell-only (bridge CSS — transitional) | 0 |
+| Unmigrated | 9 |
 | API route handlers (non-visual) | 365 |
 
 Reconciliation: 215 classified rows = 215 pages.
@@ -31,223 +31,223 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 
 ## Matrix
 
-| Route | Zone | Roles | Status | Visual QA | Notes |
-|-------|------|-------|--------|-----------|-------|
-| `/` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/about` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/admin/[[...segments]]` | payload-cms | admin | excluded | no | Payload CMS admin UI (not KXD OS product chrome) |
-| `/admin/connect` | connect | staff | unmigrated | no | Product staff shell; connect module markup transitional |
-| `/admin/operations` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/accounts` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/audits` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/audits/[id]/report` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/audits/[id]/report/preview` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/automation` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/brain` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/brief` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-command` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-command/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-command/[clientId]/direct-agreement/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-command/backfill` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-import` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-launch` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-provisioning` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-success` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/client-success/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/clients` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/clients/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/clients/launch` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/clients/launch/[draftId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/clients/launch/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/command` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/commercial-agreements` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative/brand-kits/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative/campaigns/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative/flyers/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative/social/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/creative/videos/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/design-system/flagship-review` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/events` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/events/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/events/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/executive` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/focus` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/founder` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/founder-intelligence` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/genesis` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/genesis/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/growth` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/infrastructure` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/infrastructure/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/integrations` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/integrations/[provider]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/intelligence` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/junior-creators` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/launch-qa` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/launch-qa/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/money-moves` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/onboarding` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/platform` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/playbooks` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/playbooks/runs/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/portal-access` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reels` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reels/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reels/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reporting` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reporting/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reports` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reports/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reports/branded/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/reports/branded/[id]/preview` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/requests/new` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/research` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/review` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/review-inbox` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/review-inbox/[id]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/review-inbox/[id]/pin-replay` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/settings` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/staff` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/documents` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/documents/[documentId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/my-clients` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/my-clients/[clientId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/my-time-pay` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/my-work` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/documents` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/documents/[documentId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/documents/templates/[templateId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/documents/templates/new` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/sales-compensation` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/sales-review` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/oversight/workspace-review` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales` | staff-operations | staff | composed-pending-visual | no |  |
-| `/admin/operations/staff/sales/[leadId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/earnings` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/follow-ups` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/meetings` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/performance` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/relationships` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/sales/resources` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/time` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/welcome` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/work/[workId]` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/staff/wrap-up` | staff-operations | staff | shell-only | no |  |
-| `/admin/operations/strategy` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/timeline` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/timeline/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/today` | founder-operations | founder | composed-verified | yes |  |
-| `/admin/operations/tools/qr-generator` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/upgrade-requests` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/work` | founder-operations | founder | shell-only | no |  |
-| `/admin/operations/work/[clientId]` | founder-operations | founder | shell-only | no |  |
-| `/admin/sales` | commercial | founder | composed-verified | yes |  |
-| `/admin/sales/activities` | commercial | founder | shell-only | no |  |
-| `/admin/sales/contracts/[id]` | commercial | founder | shell-only | no |  |
-| `/admin/sales/conversion/[id]` | commercial | founder | shell-only | no |  |
-| `/admin/sales/discover` | commercial | founder | composed-pending-visual | no |  |
-| `/admin/sales/forecast` | commercial | founder | shell-only | no |  |
-| `/admin/sales/leads` | commercial | founder | composed-pending-visual | no |  |
-| `/admin/sales/lifecycle` | commercial | founder | shell-only | no |  |
-| `/admin/sales/meeting-prep/[leadId]` | commercial | founder | composed-pending-visual | no |  |
-| `/admin/sales/meeting-prep/[leadId]/cheat-sheet` | commercial | founder | shell-only | no |  |
-| `/admin/sales/partners` | commercial | founder | shell-only | no |  |
-| `/admin/sales/proposals` | commercial | founder | composed-pending-visual | no |  |
-| `/admin/sales/proposals/[id]` | commercial | founder | shell-only | no |  |
-| `/admin/sales/proposals/[id]/preview` | commercial | founder | shell-only | no |  |
-| `/admin/sales/proposals/new` | commercial | founder | shell-only | no |  |
-| `/admin/sales/templates` | commercial | founder | shell-only | no |  |
-| `/admin/training` | training | staff, founder | shell-only | no |  |
-| `/admin/training/[pathSlug]` | training | staff, founder | shell-only | no |  |
-| `/admin/training/[pathSlug]/[lessonSlug]` | training | staff, founder | shell-only | no |  |
-| `/admin/work` | work-engine | founder | shell-only | no |  |
-| `/admin/work/[workId]` | work-engine | founder | shell-only | no |  |
-| `/admin/work/scheduling` | work-engine | founder | shell-only | no |  |
-| `/contact` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/contract/[publicToken]` | transactional | client | unmigrated | no | Customer-facing document flow — product-family tokens, no OS rail |
-| `/industries/construction` | other | mixed | unmigrated | no |  |
-| `/industries/hospitality` | other | mixed | unmigrated | no |  |
-| `/industries/motorsports` | other | mixed | unmigrated | no |  |
-| `/insights` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/insights/[slug]` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/investment` | other | mixed | unmigrated | no |  |
-| `/junior-creators` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/junior-creators/leads` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/junior-creators/login` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/os` | other | mixed | unmigrated | no |  |
-| `/platforms` | other | mixed | unmigrated | no |  |
-| `/portal` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/[...slug]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/activate` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/advisor` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/agreement` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/analytics` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/assets` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/calendar` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/calendar/[eventKey]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/calendar/new` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/deliverables` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/executive-review` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/forgot-password` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/inventory` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/inventory/[id]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/inventory/new` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/invoices` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/leads` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/leads/[inquiryKey]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/login` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/meetings` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/onboarding` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/activate` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/book` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/earnings` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/leads` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/leads/[referralKey]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/network` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/playbook` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partner/submit-lead` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partnership` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/partnership/leadership-report` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/portfolio` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/projects` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/reports` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/reports/[id]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/requests` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/reset-password` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/resources` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/security/enroll` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/settings` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/settings/security` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/team` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-health` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-review` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-review/[requestId]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-review/request` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-review/session/[revisionId]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-workspace` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-workspace/[pageSlug]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/website-workspace/requests/[requestId]` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/welcome` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/your-space` | client-portal | client, partner | unmigrated | no |  |
-| `/portal/your-space/[slug]` | client-portal | client, partner | unmigrated | no |  |
-| `/pricing` | other | mixed | unmigrated | no |  |
-| `/primal-leadership-progress-print` | other | mixed | unmigrated | no |  |
-| `/privacy-policy` | other | mixed | unmigrated | no |  |
-| `/proposal/[publicToken]` | transactional | client | unmigrated | no | Customer-facing document flow — product-family tokens, no OS rail |
-| `/services` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/services/[slug]` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/showroom/[clientSlug]` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/showroom/[clientSlug]/[vehicleSlug]` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/start-project` | other | mixed | unmigrated | no |  |
-| `/terms-and-conditions` | other | mixed | unmigrated | no |  |
-| `/website-audit` | other | mixed | unmigrated | no |  |
-| `/website-audit/results/[id]` | other | mixed | unmigrated | no |  |
-| `/work` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/work/[slug]` | public-marketing | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| Route | Zone | Architecture | Roles | Status | Visual QA | Notes |
+|-------|------|--------------|-------|--------|-----------|-------|
+| `/` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/about` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/admin/[[...segments]]` | payload-cms | record-detail | admin | excluded | no | Payload CMS admin UI (not KXD OS product chrome) |
+| `/admin/connect` | connect | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations` | founder-operations | overview-dashboard | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/accounts` | founder-operations | financial-workspace | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/audits` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/audits/[id]/report` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/audits/[id]/report/preview` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/automation` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/brain` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/brief` | founder-operations | activity-scheduling | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-command` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-command/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-command/[clientId]/direct-agreement/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-command/backfill` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-import` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-launch` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-provisioning` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-success` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/client-success/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/clients` | founder-operations | record-directory | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/clients/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/clients/launch` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/clients/launch/[draftId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/clients/launch/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/command` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/commercial-agreements` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative/brand-kits/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative/campaigns/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative/flyers/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative/social/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/creative/videos/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/design-system/flagship-review` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/events` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/events/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/events/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/executive` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/focus` | founder-operations | activity-scheduling | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/founder` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/founder-intelligence` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/genesis` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/genesis/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/growth` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/infrastructure` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/infrastructure/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/integrations` | founder-operations | settings-preferences | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/integrations/[provider]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/intelligence` | founder-operations | overview-dashboard | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/junior-creators` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/launch-qa` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/launch-qa/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/money-moves` | founder-operations | financial-workspace | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/onboarding` | founder-operations | settings-preferences | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/platform` | founder-operations | overview-dashboard | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/playbooks` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/playbooks/runs/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/portal-access` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reels` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reels/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reels/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reporting` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reporting/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reports` | founder-operations | record-directory | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reports/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reports/branded/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/reports/branded/[id]/preview` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/requests/new` | founder-operations | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/research` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/review` | founder-operations | activity-scheduling | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/review-inbox` | founder-operations | activity-scheduling | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/review-inbox/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/review-inbox/[id]/pin-replay` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/settings` | founder-operations | settings-preferences | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff` | staff-operations | overview-dashboard | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/documents` | staff-operations | record-directory | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/documents/[documentId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/my-clients` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/my-clients/[clientId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/my-time-pay` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/my-work` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/documents` | staff-operations | record-directory | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/documents/[documentId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/documents/templates/[templateId]` | staff-operations | form-editor | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/documents/templates/new` | staff-operations | form-editor | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/sales-compensation` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/sales-review` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/oversight/workspace-review` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales` | staff-operations | overview-dashboard | staff | composed-pending-visual | no | Bespoke product screen |
+| `/admin/operations/staff/sales/[leadId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/earnings` | staff-operations | financial-workspace | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/follow-ups` | staff-operations | activity-scheduling | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/meetings` | staff-operations | activity-scheduling | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/performance` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/relationships` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/sales/resources` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/time` | staff-operations | activity-scheduling | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/welcome` | staff-operations | authentication | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/work/[workId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff/wrap-up` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/strategy` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/timeline` | founder-operations | activity-scheduling | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/timeline/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/today` | founder-operations | signature-screen | founder | composed-verified | yes | Bespoke product screen |
+| `/admin/operations/tools/qr-generator` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/upgrade-requests` | founder-operations | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/work` | founder-operations | record-directory | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/work/[clientId]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales` | commercial | signature-screen | founder | composed-verified | yes | Bespoke product screen |
+| `/admin/sales/activities` | commercial | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/contracts/[id]` | commercial | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/conversion/[id]` | commercial | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/discover` | commercial | other | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/forecast` | commercial | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/leads` | commercial | record-directory | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/lifecycle` | commercial | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/meeting-prep/[leadId]` | commercial | record-detail | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/meeting-prep/[leadId]/cheat-sheet` | commercial | record-detail | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/partners` | commercial | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/proposals` | commercial | record-directory | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/proposals/[id]` | commercial | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/proposals/[id]/preview` | commercial | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/proposals/new` | commercial | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/sales/templates` | commercial | form-editor | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/training` | training | other | staff, founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/training/[pathSlug]` | training | record-detail | staff, founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/training/[pathSlug]/[lessonSlug]` | training | record-detail | staff, founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/work` | work-engine | record-directory | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/work/[workId]` | work-engine | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/work/scheduling` | work-engine | other | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/contact` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/contract/[publicToken]` | transactional | transactional-document | client | composed-pending-visual | no | Customer-facing document flow — product-family tokens, no OS rail |
+| `/industries/construction` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/industries/hospitality` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/industries/motorsports` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/insights` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/insights/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/investment` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/junior-creators` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/junior-creators/leads` | public-marketing | record-directory | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/junior-creators/login` | public-marketing | authentication | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/os` | other | other | mixed | unmigrated | no |  |
+| `/platforms` | other | other | mixed | unmigrated | no |  |
+| `/portal` | client-portal | other | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/[...slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/activate` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/advisor` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/agreement` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/analytics` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/assets` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/calendar` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/calendar/[eventKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/calendar/new` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/deliverables` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/executive-review` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/forgot-password` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/inventory` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/inventory/[id]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/inventory/new` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/invoices` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/leads` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/leads/[inquiryKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/login` | client-portal | authentication | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/meetings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/onboarding` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/activate` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/book` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/earnings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/leads` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/leads/[referralKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/network` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/playbook` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partner/submit-lead` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partnership` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/partnership/leadership-report` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/portfolio` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/projects` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/reports` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/reports/[id]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/requests` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/reset-password` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/resources` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/security/enroll` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/settings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/settings/security` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/team` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-health` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-review` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-review/[requestId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-review/request` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-review/session/[revisionId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-workspace` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-workspace/[pageSlug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/website-workspace/requests/[requestId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/welcome` | client-portal | authentication | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/your-space` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal/your-space/[slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/pricing` | other | other | mixed | unmigrated | no |  |
+| `/primal-leadership-progress-print` | other | other | mixed | unmigrated | no |  |
+| `/privacy-policy` | other | other | mixed | unmigrated | no |  |
+| `/proposal/[publicToken]` | transactional | transactional-document | client | composed-pending-visual | no | Customer-facing document flow — product-family tokens, no OS rail |
+| `/services` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/services/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/showroom/[clientSlug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/showroom/[clientSlug]/[vehicleSlug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/start-project` | other | other | mixed | unmigrated | no |  |
+| `/terms-and-conditions` | other | other | mixed | unmigrated | no |  |
+| `/website-audit` | other | other | mixed | unmigrated | no |  |
+| `/website-audit/results/[id]` | other | record-detail | mixed | unmigrated | no |  |
+| `/work` | public-marketing | record-directory | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/work/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 
 ## Composed route registry
 

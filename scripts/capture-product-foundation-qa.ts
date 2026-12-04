@@ -43,6 +43,24 @@ const PAGES = [
     wait: ".kxd-product-sales",
     role: "staff-bd" as const,
   },
+  {
+    slug: "clients",
+    path: "/admin/operations/clients",
+    wait: ".kxd-product-page",
+    role: "founder" as const,
+  },
+  {
+    slug: "work",
+    path: "/admin/work",
+    wait: ".kxd-product-page",
+    role: "founder" as const,
+  },
+  {
+    slug: "settings",
+    path: "/admin/operations/settings",
+    wait: ".kxd-product-page",
+    role: "founder" as const,
+  },
 ] as const;
 
 async function main(): Promise<void> {
@@ -81,7 +99,11 @@ async function main(): Promise<void> {
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto(`${BASE}${pg.path}`, { waitUntil: "domcontentloaded" });
-      await page.locator(pg.wait).waitFor({ timeout: 90_000 });
+      await page.locator(pg.wait).first().waitFor({ timeout: 90_000, state: "visible" });
+      await page.waitForFunction(
+        () => document.documentElement.classList.contains("kxd-product-experience"),
+        { timeout: 30_000 },
+      );
 
       const probe = await page.evaluate(() => {
         const html = document.documentElement;

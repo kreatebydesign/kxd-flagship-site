@@ -193,10 +193,13 @@ Application-wide signature completion requires every route in `docs/KXD-PRODUCT-
 
 **Statuses:**
 
-- **verified** — Founder-approved signature screen + visual QA
-- **shell-only** — Product shell + bridge CSS; page markup still legacy
-- **unmigrated** — Not on canonical shell
-- **out-of-scope** — Public marketing, Payload CMS admin, etc.
+- **composed-verified** — Founder-approved signature screen + visual QA
+- **composed-pending-visual** — Canonical product composition; Playwright capture pending or under review
+- **shell-only** — Transitional; legacy markup without canonical primitives (should trend to zero)
+- **unmigrated** — Not on product shell or product-family tokens
+- **excluded** — Public marketing, Payload CMS admin, etc.
+
+**Scalable migration:** Shared operations primitives (`KxdPage`, `OperationsPageHero`, `OpsBriefing`) render signature product markup when the product shell is active. Bespoke screens live under `components/admin/product/`. Page architectures are tracked in `lib/design-system/product-page-architectures.ts`.
 
 Do not claim full product unification while unmigrated or unverified routes remain.
 

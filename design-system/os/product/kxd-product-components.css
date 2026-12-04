@@ -173,3 +173,49 @@ html.kxd-product-experience .kxd-product-staff-subnav a.is-active {
   box-shadow: inset 0 -2px 0 var(--kxd-product-gold);
   padding-bottom: 2px;
 }
+
+html.kxd-product-experience .kxd-product-row .kxd-os-ops-list-row__title,
+html.kxd-product-experience .kxd-product-card .kxd-os-ops-list-row__title {
+  font-size: var(--kxd-product-text-body);
+  font-weight: 500;
+  color: var(--kxd-product-text-primary);
+  margin: 0;
+}
+
+html.kxd-product-experience .kxd-product-row .kxd-os-meta,
+html.kxd-product-experience .kxd-product-card .kxd-os-meta {
+  font-size: var(--kxd-product-text-meta);
+  color: var(--kxd-product-text-muted);
+}
+
+html.kxd-product-experience .kxd-os-input,
+html.kxd-product-experience .kxd-os-select,
+html.kxd-product-experience textarea.kxd-os-input {
+  font-family: inherit;
+  font-size: var(--kxd-product-text-body);
+  border-radius: var(--kxd-product-radius-control);
+  border: 1px solid var(--kxd-product-border-strong);
+  min-height: var(--kxd-product-control-height);
+}
+
+html.kxd-product-experience .kxd-os-btn {
+  border-radius: var(--kxd-product-radius-control);
+  font-size: var(--kxd-product-text-meta);
+  font-weight: 500;
+}
+
+html.kxd-product-experience .kxd-os-btn--primary,
+html.kxd-product-experience .kxd-os-btn.kxd-os-btn--primary {
+  background: var(--kxd-product-action);
+  border-color: var(--kxd-product-action);
+  color: #fff;
+}
+
+html.kxd-product-experience .kxd-os-link-quiet {
+  color: var(--kxd-product-text-secondary);
+  text-decoration: none;
+}
+
+html.kxd-product-experience .kxd-os-link-quiet:hover {
+  color: var(--kxd-product-gold-text);
+}

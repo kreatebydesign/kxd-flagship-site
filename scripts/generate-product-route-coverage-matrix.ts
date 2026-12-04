@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
 import {
+  getRouteArchitecture,
   isProductComposedRoute,
   isProductVisualVerifiedRoute,
   PRODUCT_COMPOSED_EXACT,
@@ -23,6 +24,7 @@ type RouteRow = {
   path: string;
   kind: "page" | "excluded";
   zone: string;
+  architecture: string;
   roleHint: string;
   migrationStatus: MigrationStatus;
   visualVerified: boolean;
@@ -42,6 +44,11 @@ const PUBLIC_MARKETING_PREFIXES = [
   "/terms",
   "/junior-creators",
   "/showroom",
+  "/industries",
+  "/investment",
+  "/capabilities",
+  "/process",
+  "/studio",
 ] as const;
 
 function normalizeRouteFromPageFile(file: string): string {
@@ -88,11 +95,14 @@ function classifyPage(route: string): RouteRow {
   let visualVerified = false;
   let notes: string | undefined;
 
+  const architecture = getRouteArchitecture(route);
+
   if (route === "/admin/[[...segments]]") {
     return {
       path: route,
       kind: "excluded",
       zone: "payload-cms",
+      architecture,
       roleHint: "admin",
       migrationStatus: "excluded",
       visualVerified: false,
@@ -105,6 +115,7 @@ function classifyPage(route: string): RouteRow {
       path: route,
       kind: "excluded",
       zone: "public-marketing",
+      architecture,
       roleHint: "public",
       migrationStatus: "excluded",
       visualVerified: false,
@@ -130,8 +141,6 @@ function classifyPage(route: string): RouteRow {
   } else if (route.startsWith("/admin/connect")) {
     zone = "connect";
     roleHint = "staff";
-    migrationStatus = "shell-only";
-    notes = "Product staff shell; connect module markup transitional";
   } else if (route.startsWith("/portal")) {
     zone = "client-portal";
     roleHint = "client, partner";
@@ -155,13 +164,19 @@ function classifyPage(route: string): RouteRow {
     route.startsWith("/admin/work") ||
     route.startsWith("/admin/training");
 
-  if (isProductComposedRoute(route)) {
+  if (isProductComposedRoute(route, zone)) {
     migrationStatus = isProductVisualVerifiedRoute(route)
       ? "composed-verified"
       : "composed-pending-visual";
     visualVerified = isProductVisualVerifiedRoute(route);
+    if (!notes) {
+      notes = isBespokeRoute(route)
+        ? "Bespoke product screen"
+        : "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)";
+    }
   } else if (inProductShell) {
     migrationStatus = "shell-only";
+    notes = notes ?? "Legacy markup; not yet on canonical primitives";
   } else if (migrationStatus !== "excluded") {
     migrationStatus = "unmigrated";
   }
@@ -170,11 +185,16 @@ function classifyPage(route: string): RouteRow {
     path: route,
     kind: "page",
     zone,
+    architecture,
     roleHint,
     migrationStatus,
     visualVerified,
     notes,
   };
+}
+
+function isBespokeRoute(route: string): boolean {
+  return PRODUCT_COMPOSED_EXACT.has(route) || route.startsWith("/admin/sales/meeting-prep/");
 }
 
 function summarize(rows: RouteRow[]) {
@@ -234,13 +254,13 @@ function toMarkdown(rows: RouteRow[], apiCount: number, generatedAt: string): st
     "",
     "## Matrix",
     "",
-    "| Route | Zone | Roles | Status | Visual QA | Notes |",
-    "|-------|------|-------|--------|-----------|-------|",
+    "| Route | Zone | Architecture | Roles | Status | Visual QA | Notes |",
+    "|-------|------|--------------|-------|--------|-----------|-------|",
   ];
 
   for (const r of rows) {
     lines.push(
-      `| \`${r.path}\` | ${r.zone} | ${r.roleHint} | ${r.migrationStatus} | ${r.visualVerified ? "yes" : "no"} | ${r.notes ?? ""} |`,
+      `| \`${r.path}\` | ${r.zone} | ${r.architecture} | ${r.roleHint} | ${r.migrationStatus} | ${r.visualVerified ? "yes" : "no"} | ${r.notes ?? ""} |`,
     );
   }
 

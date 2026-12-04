@@ -1,3 +1,8 @@
+"use client";
+
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
+import { ProductPageHeader } from "@/components/os/product/compositions/ProductWorkspacePage";
+
 export interface OperationsPageHeroProps {
   eyebrow: string;
   title: string;
@@ -12,6 +17,12 @@ export function OperationsPageHero({
   lead,
   presence = false,
 }: OperationsPageHeroProps) {
+  const product = useProductShellActive();
+
+  if (product) {
+    return <ProductPageHeader eyebrow={eyebrow} title={title} lede={lead} />;
+  }
+
   return (
     <header className="kxd-os-ops-hero">
       <p className="kxd-os-eyebrow">{eyebrow}</p>

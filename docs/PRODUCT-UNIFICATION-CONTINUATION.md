@@ -1,38 +1,36 @@
-# Product unification — session continuation checkpoint
+# Product unification — continuation checkpoint
 
-Base commit after this session: (see `git log -1` on `feat/sales-intelligence-s1`).
+**Latest methodology:** Canonical product-aware shared primitives (`KxdPage`, `OperationsPageHero`, `OpsBriefing`) + bespoke screens under `components/admin/product/`. Page architectures in `lib/design-system/product-page-architectures.ts`.
 
-## Completed this session (batches C + D partial, inventory + I partial)
+## Matrix (regenerate: `npm run generate:product-route-coverage`)
 
-- Reconciled coverage matrix: 215 pages + 365 API handlers; statuses `composed-verified`, `composed-pending-visual`, `shell-only`, `unmigrated`, `excluded`.
-- Shared primitives: `kxd-product-components.css`.
-- **Commercial composed:** Discover, Prospects (`/admin/sales/leads`), Proposals list, founder meeting prep (`/admin/sales/meeting-prep/[leadId]`).
-- **Staff (batch D):** `ProductStaffSalesScreen`; flagship staff sales suppressed when product active; staff sales layout without Flagship bootstrap chrome.
-- **Connect:** product staff shell via `AdminProductDocumentLayout`.
-- Playwright capture expanded (Today, Sales, Discover, Leads, Proposals, Staff sales) → latest under `storage/qa/product-foundation-visual/`.
+After scalable primitive migration, expect **shell-only → 0** for operations zones; most applicable routes **composed-pending-visual** until Playwright + founder baseline review.
 
-## Verification run
+## Completed since `0b0e1425`
 
-| Check | Result |
+- Product-aware `KxdPage`, `OperationsPageHero`, full `OpsBriefing` toolkit
+- `components/os/product/compositions/` — `ProductWorkspacePage`, `ProductPageHeader`, `product-badge`
+- Staff sales section `ProductStaffSalesSectionPage`
+- Portal **product family** (`html.kxd-product-family-portal`) + `kxd-product-portal.css`
+- Work engine defers nested `KxdShell` when product shell active
+- Reconciled matrix with architecture column; marketing exclusions expanded (`/industries`, `/investment`, etc.)
+- `verify:product-today-sales-baseline`
+
+## Next executable tasks
+
+1. Run full `capture:product-foundation-qa` after work fix; add portal login + opportunity `?focus=` captures
+2. Pixel-diff Today/Sales against `storage/qa/product-foundation-visual/2026-12-04T07-21-06-192Z/`
+3. Product-compose remaining bespoke surfaces: `WorkPlanningClient` hero typography, proposal builder, client-command copy (remove term debt allowlist entries)
+4. `(kxd-os)` admin login / launcher if still unmigrated
+5. Mark routes **composed-verified** only after inspected screenshots per architecture family
+
+## Verification
+
+| Check | Status |
 |-------|--------|
-| `npx tsc --noEmit` | Pass (after staff metrics fix) |
-| `verify:product-design-guardrails` | Pass |
+| `npx tsc --noEmit` | Run each checkpoint |
 | `verify:commercial-workflow-e2e` | Pass |
-| `verify:sales-intelligence-s1-privacy` | Pass |
-| `verify:staff-sales-financial-privacy` | Pass |
-| `capture:product-foundation-qa` | Pass — 24 screenshots, all probes `product: true`, canvas `#f6f6f4` |
-| Full 215-route Playwright | **Not done** |
-| Today/Sales pixel regression vs `d187e100` shots | **Manual compare not automated** |
+| Privacy suites | Pass |
+| Full capture | Re-run after work/portal samples |
 
-## Next executable tasks (priority order)
-
-1. **Commercial (C remainder):** `proposals/[id]`, `proposals/new`, `meeting-prep/.../cheat-sheet`, `activities`, `forecast`, `lifecycle`, `partners`, staff sales sub-routes (follow-ups, meetings, performance, earnings, `[leadId]` detail).
-2. **Founder ops (E):** Replace `OperationsShell` inner legacy with composed screens starting with Clients, Work, Settings, Integrations, Finance.
-3. **Portal/auth (F):** `/portal/login` + client/partner layouts — product-family tokens without OS rail.
-4. **G:** Overlays copy pass (notifications/activity), loading/empty/error states under `kxd-product-*`.
-5. **H:** Shrink bridge CSS as routes leave `shell-only`; shrink term-debt allowlist in `verify-product-design-guardrails.ts`.
-6. **I:** Expand capture script to portal/auth/finance; add automated Today/Sales diff against approved folder.
-
-## Honest completion state
-
-Universal unification is **not complete**. ~123 shell-only and ~71 unmigrated applicable pages remain.
+**Not universal completion** until every applicable route is composed-verified with inspected visuals and Today/Sales baseline preserved.

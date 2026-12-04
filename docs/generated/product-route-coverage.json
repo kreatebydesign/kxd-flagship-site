@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-04T07:45:01.541Z",
+  "generatedAt": "2026-12-04T07:56:27.220Z",
   "approvedTag": "kxd-signature-design-approved-20261203",
   "approvedCommit": "d187e100",
   "summary": {
     "totalDiscovered": 215,
-    "applicablePages": 200,
+    "applicablePages": 196,
     "composedVerified": 2,
-    "composedPendingVisual": 5,
-    "shellOnly": 122,
-    "unmigrated": 71,
-    "excluded": 15,
+    "composedPendingVisual": 185,
+    "shellOnly": 0,
+    "unmigrated": 9,
+    "excluded": 19,
     "reconciled": 215,
     "apiRouteHandlers": 365
   },
@@ -26,6 +26,7 @@
       "path": "/",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -35,6 +36,7 @@
       "path": "/about",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -44,6 +46,7 @@
       "path": "/admin/[[...segments]]",
       "kind": "excluded",
       "zone": "payload-cms",
+      "architecture": "record-detail",
       "roleHint": "admin",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -53,1047 +56,1307 @@
       "path": "/admin/connect",
       "kind": "page",
       "zone": "connect",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "unmigrated",
+      "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
-      "notes": "Product staff shell; connect module markup transitional"
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/accounts",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "financial-workspace",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/audits",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/audits/[id]/report",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/audits/[id]/report/preview",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/automation",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/brain",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/brief",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-command",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]/direct-agreement/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-command/backfill",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-import",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-launch",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-provisioning",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-success",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/client-success/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/clients",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/clients/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/clients/launch",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/clients/launch/[draftId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/clients/launch/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/command",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/commercial-agreements",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative/brand-kits/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative/campaigns/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative/flyers/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative/social/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/creative/videos/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/design-system/flagship-review",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/events",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/events/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/events/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/executive",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/focus",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/founder",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/founder-intelligence",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/genesis",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/genesis/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/growth",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/infrastructure",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/infrastructure/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/integrations",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/integrations/[provider]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/intelligence",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/junior-creators",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/launch-qa",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/launch-qa/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/money-moves",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "financial-workspace",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/onboarding",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/platform",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/playbooks",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/playbooks/runs/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/portal-access",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reels",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reels/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reels/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reporting",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reporting/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reports",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reports/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reports/branded/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/reports/branded/[id]/preview",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/requests/new",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/research",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/review",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/review-inbox",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/review-inbox/[id]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/review-inbox/[id]/pin-replay",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/settings",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "overview-dashboard",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/documents",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-directory",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/documents/[documentId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/my-clients",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/my-clients/[clientId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/my-time-pay",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/my-work",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-directory",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/[documentId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/templates/[templateId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "form-editor",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/templates/new",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "form-editor",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/sales-compensation",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/sales-review",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/oversight/workspace-review",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "overview-dashboard",
       "roleHint": "staff",
       "migrationStatus": "composed-pending-visual",
-      "visualVerified": false
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/operations/staff/sales/[leadId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/earnings",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "financial-workspace",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/follow-ups",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/meetings",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/performance",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/relationships",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/sales/resources",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/time",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/welcome",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "authentication",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/work/[workId]",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/staff/wrap-up",
       "kind": "page",
       "zone": "staff-operations",
+      "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/strategy",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/timeline",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/timeline/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/today",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "signature-screen",
       "roleHint": "founder",
       "migrationStatus": "composed-verified",
-      "visualVerified": true
+      "visualVerified": true,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/operations/tools/qr-generator",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/upgrade-requests",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/work",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/operations/work/[clientId]",
       "kind": "page",
       "zone": "founder-operations",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "signature-screen",
       "roleHint": "founder",
       "migrationStatus": "composed-verified",
-      "visualVerified": true
+      "visualVerified": true,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/activities",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/contracts/[id]",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/conversion/[id]",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/discover",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "other",
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
-      "visualVerified": false
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/forecast",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/leads",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-directory",
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
-      "visualVerified": false
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/lifecycle",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/meeting-prep/[leadId]",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
-      "visualVerified": false
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/meeting-prep/[leadId]/cheat-sheet",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/partners",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/proposals",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-directory",
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
-      "visualVerified": false
+      "visualVerified": false,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/sales/proposals/[id]",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/proposals/[id]/preview",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/proposals/new",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/sales/templates",
       "kind": "page",
       "zone": "commercial",
+      "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/training",
       "kind": "page",
       "zone": "training",
+      "architecture": "other",
       "roleHint": "staff, founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/training/[pathSlug]",
       "kind": "page",
       "zone": "training",
+      "architecture": "record-detail",
       "roleHint": "staff, founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/training/[pathSlug]/[lessonSlug]",
       "kind": "page",
       "zone": "training",
+      "architecture": "record-detail",
       "roleHint": "staff, founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/work",
       "kind": "page",
       "zone": "work-engine",
+      "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/work/[workId]",
       "kind": "page",
       "zone": "work-engine",
+      "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/admin/work/scheduling",
       "kind": "page",
       "zone": "work-engine",
+      "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "shell-only",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/contact",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1103,39 +1366,47 @@
       "path": "/contract/[publicToken]",
       "kind": "page",
       "zone": "transactional",
+      "architecture": "transactional-document",
       "roleHint": "client",
-      "migrationStatus": "unmigrated",
+      "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
       "notes": "Customer-facing document flow — product-family tokens, no OS rail"
     },
     {
       "path": "/industries/construction",
-      "kind": "page",
-      "zone": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "kind": "excluded",
+      "zone": "public-marketing",
+      "architecture": "other",
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/industries/hospitality",
-      "kind": "page",
-      "zone": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "kind": "excluded",
+      "zone": "public-marketing",
+      "architecture": "other",
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/industries/motorsports",
-      "kind": "page",
-      "zone": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "kind": "excluded",
+      "zone": "public-marketing",
+      "architecture": "other",
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/insights",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1145,6 +1416,7 @@
       "path": "/insights/[slug]",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-detail",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1152,16 +1424,19 @@
     },
     {
       "path": "/investment",
-      "kind": "page",
-      "zone": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "kind": "excluded",
+      "zone": "public-marketing",
+      "architecture": "other",
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/junior-creators",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1171,6 +1446,7 @@
       "path": "/junior-creators/leads",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-directory",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1180,6 +1456,7 @@
       "path": "/junior-creators/login",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "authentication",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1189,6 +1466,7 @@
       "path": "/os",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1197,6 +1475,7 @@
       "path": "/platforms",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1205,446 +1484,557 @@
       "path": "/portal",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "other",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/[...slug]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/activate",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/advisor",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/agreement",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/analytics",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/assets",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/calendar",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/calendar/[eventKey]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/calendar/new",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/deliverables",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/executive-review",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/forgot-password",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/inventory",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/inventory/[id]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/inventory/new",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/invoices",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/leads",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/leads/[inquiryKey]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/login",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "authentication",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/meetings",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/onboarding",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/activate",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/book",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/earnings",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/leads",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/leads/[referralKey]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/network",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/playbook",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partner/submit-lead",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partnership",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/partnership/leadership-report",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/portfolio",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/projects",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/reports",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/reports/[id]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/requests",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/reset-password",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/resources",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/security/enroll",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/settings",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/settings/security",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/team",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-health",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-review",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-review/[requestId]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-review/request",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-review/session/[revisionId]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-workspace",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-workspace/[pageSlug]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/website-workspace/requests/[requestId]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/welcome",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "authentication",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/your-space",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/your-space/[slug]",
       "kind": "page",
       "zone": "client-portal",
+      "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/pricing",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1653,6 +2043,7 @@
       "path": "/primal-leadership-progress-print",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1661,6 +2052,7 @@
       "path": "/privacy-policy",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1669,8 +2061,9 @@
       "path": "/proposal/[publicToken]",
       "kind": "page",
       "zone": "transactional",
+      "architecture": "transactional-document",
       "roleHint": "client",
-      "migrationStatus": "unmigrated",
+      "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
       "notes": "Customer-facing document flow — product-family tokens, no OS rail"
     },
@@ -1678,6 +2071,7 @@
       "path": "/services",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "other",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1687,6 +2081,7 @@
       "path": "/services/[slug]",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-detail",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1696,6 +2091,7 @@
       "path": "/showroom/[clientSlug]",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-detail",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1705,6 +2101,7 @@
       "path": "/showroom/[clientSlug]/[vehicleSlug]",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-detail",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1714,6 +2111,7 @@
       "path": "/start-project",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1722,6 +2120,7 @@
       "path": "/terms-and-conditions",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1730,6 +2129,7 @@
       "path": "/website-audit",
       "kind": "page",
       "zone": "other",
+      "architecture": "other",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1738,6 +2138,7 @@
       "path": "/website-audit/results/[id]",
       "kind": "page",
       "zone": "other",
+      "architecture": "record-detail",
       "roleHint": "mixed",
       "migrationStatus": "unmigrated",
       "visualVerified": false
@@ -1746,6 +2147,7 @@
       "path": "/work",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-directory",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
@@ -1755,6 +2157,7 @@
       "path": "/work/[slug]",
       "kind": "excluded",
       "zone": "public-marketing",
+      "architecture": "record-detail",
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,

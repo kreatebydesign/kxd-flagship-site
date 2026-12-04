@@ -169,6 +169,7 @@
     "generate:admin-route-inventory": "tsx scripts/generate-admin-route-inventory.ts",
     "generate:product-route-coverage": "tsx scripts/generate-product-route-coverage-matrix.ts",
     "verify:product-design-guardrails": "tsx scripts/verify-product-design-guardrails.ts",
+    "verify:product-today-sales-baseline": "tsx scripts/verify-product-today-sales-baseline.ts",
     "verify:sales-intelligence-postgres-readiness": "tsx scripts/verify-sales-intelligence-postgres-readiness.ts",
     "verify:commercial-workflow-e2e": "tsx scripts/verify-commercial-workflow-e2e.ts",
     "verify:staff-time-foundation": "tsx scripts/verify-staff-time-foundation.ts",
