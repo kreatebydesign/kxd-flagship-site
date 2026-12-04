@@ -1,4 +1,4 @@
-import { ProductStaffSalesScreen } from "@/components/admin/product/staff/ProductStaffSalesScreen";
+import { ProductStaffSalesWorkspace } from "@/components/admin/product/staff/ProductStaffSalesWorkspace";
 import { StaffSalesScreen } from "@/components/admin/operations/staff/StaffSalesScreen";
 import { StaffSalesFlagshipWorkspace } from "@/components/admin/operations/staff/StaffSalesFlagshipWorkspace";
 import { isProductExperienceActive } from "@/lib/design-system/product-experience-active";
@@ -17,7 +17,7 @@ export default async function StaffSalesPage({
   const gate = await requireStaffSalesPage("/admin/operations/staff/sales");
   const data = await loadStaffSalesList(gate.actor);
   if (await isProductExperienceActive()) {
-    return <ProductStaffSalesScreen data={data} />;
+    return <ProductStaffSalesWorkspace data={data} />;
   }
   const flagshipOn = await shouldRenderStaffSalesFlagship(params.experience);
 

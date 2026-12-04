@@ -24,11 +24,9 @@ export function StaffSalesSectionPage({
 
   if (product) {
     return (
-      <OperationsShell activeId="staff-sales" variant="staff">
-        <ProductStaffSalesSectionPage title={title} lead={lead}>
-          {children}
-        </ProductStaffSalesSectionPage>
-      </OperationsShell>
+      <ProductStaffSalesSectionPage title={title} lead={lead}>
+        {children}
+      </ProductStaffSalesSectionPage>
     );
   }
 

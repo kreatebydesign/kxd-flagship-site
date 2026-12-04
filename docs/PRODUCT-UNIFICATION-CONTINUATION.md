@@ -8,6 +8,8 @@ After scalable primitive migration, expect **shell-only → 0** for operations z
 
 ## Completed since `0b0e1425`
 
+- **Staff signature pass (in progress):** shared `KxdProductShellLayout`; `StaffTodayProductScreen`; `ProductStaffSalesWorkspace`; staff section pages without nested `OperationsShell`; staff detail uses `ProductStaffSalesSectionPage`; QA scripts `capture:staff-visual-qa`, `verify:product-today-sales-regression`, `generate:product-review-gallery`
+- Staff visual batch **2026-12-04T08-05-00-255Z** — inspected 1440 Today/BD/follow-ups + mobile Today; layout matches founder shell; Today/Sales regression probes OK (hash diff = dynamic data)
 - Product-aware `KxdPage`, `OperationsPageHero`, full `OpsBriefing` toolkit
 - `components/os/product/compositions/` — `ProductWorkspacePage`, `ProductPageHeader`, `product-badge`
 - Staff sales section `ProductStaffSalesSectionPage`
@@ -18,9 +20,10 @@ After scalable primitive migration, expect **shell-only → 0** for operations z
 
 ## Next executable tasks
 
-1. Run full `capture:product-foundation-qa` after work fix; add portal login + opportunity `?focus=` captures
-2. Pixel-diff Today/Sales against `storage/qa/product-foundation-visual/2026-12-04T07-21-06-192Z/`
-3. Product-compose remaining bespoke surfaces: `WorkPlanningClient` hero typography, proposal builder, client-command copy (remove term debt allowlist entries)
+1. Staff acceptance: inspect **CDS** sales, performance, earnings, meetings, **390** mobile nav drawer; refine inner section rows where `OpsListRow` still reads flat
+2. Run full `capture:product-foundation-qa`; refresh review gallery
+3. Add true pixel diff (pixelmatch) for Today/Sales chrome regions vs approved baseline
+4. Product-compose remaining bespoke surfaces: `WorkPlanningClient` hero typography, proposal builder, client-command copy (remove term debt allowlist entries)
 4. `(kxd-os)` admin login / launcher if still unmigrated
 5. Mark routes **composed-verified** only after inspected screenshots per architecture family
 

@@ -6,6 +6,7 @@ import { staffActorFromUser } from "@/lib/staff/actor";
 import { actorHasStaffCapability, requireStaffAwarePage } from "@/lib/staff";
 import { resolveStaffSalesExperience } from "@/lib/staff/sales/experience";
 import { resolveStaffProductNavActiveId } from "@/lib/design-system/resolve-product-nav-active";
+import { formatDisplayDate, resolveRequestTimezone } from "@/lib/platform/timezone";
 
 export const dynamic = "force-dynamic";
 
@@ -45,8 +46,12 @@ export default async function StaffOperationsLayout({
   );
 
   if (product) {
+    const timeZone = await resolveRequestTimezone();
+    const dateDisplay = formatDisplayDate(new Date(), timeZone);
     return (
-      <KxdProductStaffAppShell activeId={activeId}>{body}</KxdProductStaffAppShell>
+      <KxdProductStaffAppShell activeId={activeId} dateDisplay={dateDisplay}>
+        {body}
+      </KxdProductStaffAppShell>
     );
   }
 

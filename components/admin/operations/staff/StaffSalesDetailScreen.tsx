@@ -16,6 +16,8 @@ import { StaffOpportunityIndicatorsCard } from "@/components/admin/operations/st
 import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSalesSubnav";
 import { StaffSalesFlagshipFrame } from "@/components/admin/operations/staff/StaffSalesFlagshipFrame";
+import { ProductStaffSalesSectionPage } from "@/components/admin/operations/staff/ProductStaffSalesSectionPage";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 import type { StaffSalesDetailData, StaffSalesListData } from "@/lib/staff/sales/types";
 
 const OUTREACH_ACTIONS: Array<{ kind: OutreachKind; label: string }> = [
@@ -44,6 +46,7 @@ export function StaffSalesDetailScreen({
   listData?: StaffSalesListData;
 }) {
   const experience = useStaffSalesExperience();
+  const product = useProductShellActive();
   const router = useRouter();
   const p = data.prospect;
   const [busy, setBusy] = useState(false);
@@ -288,6 +291,16 @@ export function StaffSalesDetailScreen({
           <section className="kxd-flagship-panel kxd-flagship-span-12">{prospectBody}</section>
         </div>
       </StaffSalesFlagshipFrame>
+    );
+  }
+
+  const detailLead = `${p.contactName}${p.email ? ` · ${p.email}` : ""}`;
+
+  if (product) {
+    return (
+      <ProductStaffSalesSectionPage title={p.companyName} lead={detailLead}>
+        {prospectBody}
+      </ProductStaffSalesSectionPage>
     );
   }
 
