@@ -12,6 +12,9 @@ import {
 } from "@/components/admin/operations/shared/OpsBriefing";
 import { KxdPage } from "@/components/os";
 import type { OutreachKind } from "@/lib/sales/follow-up-policy";
+import { StaffOpportunityIndicatorsCard } from "@/components/admin/operations/staff/StaffOpportunityIndicators";
+import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
+import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSalesSubnav";
 import type { StaffSalesDetailData } from "@/lib/staff/sales/types";
 
 const OUTREACH_ACTIONS: Array<{ kind: OutreachKind; label: string }> = [
@@ -31,6 +34,7 @@ function toLocalInput(iso: string | null): string {
 }
 
 export function StaffSalesDetailScreen({ data }: { data: StaffSalesDetailData }) {
+  const experience = useStaffSalesExperience();
   const router = useRouter();
   const p = data.prospect;
   const [busy, setBusy] = useState(false);
@@ -112,11 +116,24 @@ export function StaffSalesDetailScreen({ data }: { data: StaffSalesDetailData })
           lead={`${p.contactName}${p.email ? ` · ${p.email}` : ""}`}
         />
 
+        <StaffSalesSubnav items={experience.nav} />
+
         <p className="kxd-os-meta" style={{ marginBottom: "1.25rem" }}>
           <Link href="/admin/operations/staff/sales" className="kxd-os-link-quiet">
             All prospects
           </Link>
+          {" · "}
+          <Link
+            href={`/admin/operations/staff/sales/meetings?prospect=${p.id}`}
+            className="kxd-os-link-quiet"
+          >
+            Schedule founder meeting
+          </Link>
         </p>
+
+        <div style={{ marginBottom: "1.5rem" }}>
+          <StaffOpportunityIndicatorsCard indicators={p.indicators} />
+        </div>
 
         {readOnly ? (
           <div style={{ marginBottom: "1rem" }}>

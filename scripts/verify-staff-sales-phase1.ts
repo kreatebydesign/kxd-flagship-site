@@ -140,7 +140,7 @@ assert.equal(STAFF_SALES_OPERATOR_ONLY_STATUSES.has("won"), true);
 assert.match(read("migrations/20261022_staff_sales_development_phase1.ts"), /sourced_by_staff_user_id/);
 assert.match(read("payload/collections/SalesLeads.ts"), /sourcedByStaffUser/);
 assert.match(read("payload/collections/SalesLeads.ts"), /assignedStaffUser/);
-assert.match(read("components/admin/operations/shared/OperationsShell.tsx"), /Sales development/);
+assert.match(read("components/admin/operations/shared/OperationsShell.tsx"), /salesNavLabel/);
 assert.doesNotMatch(
   read("lib/staff/permissions.ts"),
   /OPERATIONS_COORDINATOR_CAPABILITIES[\s\S]*staff\.sales\.read/,

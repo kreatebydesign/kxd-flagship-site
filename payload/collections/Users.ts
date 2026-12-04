@@ -79,6 +79,10 @@ export const Users: CollectionConfig = {
           label: "Business Development & Digital Specialist",
           value: "business_development_specialist",
         },
+        {
+          label: "Client Development Specialist",
+          value: "client_development_specialist",
+        },
       ],
       admin: {
         position: "sidebar",

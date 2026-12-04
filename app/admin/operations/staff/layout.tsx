@@ -2,6 +2,7 @@ import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path"
 import { StaffNavProvider } from "@/components/admin/operations/staff/StaffNavContext";
 import { staffActorFromUser } from "@/lib/staff/actor";
 import { actorHasStaffCapability, requireStaffAwarePage } from "@/lib/staff";
+import { resolveStaffSalesExperience } from "@/lib/staff/sales/experience";
 
 export const dynamic = "force-dynamic";
 
@@ -24,9 +25,15 @@ export default async function StaffOperationsLayout({
   const showSalesDevelopmentNav = Boolean(
     actor && actorHasStaffCapability(actor, "staff.sales.read"),
   );
+  const salesNavLabel = actor
+    ? resolveStaffSalesExperience(actor).shellNavLabel
+    : "Sales";
 
   return (
-    <StaffNavProvider showSalesDevelopmentNav={showSalesDevelopmentNav}>
+    <StaffNavProvider
+      showSalesDevelopmentNav={showSalesDevelopmentNav}
+      salesNavLabel={salesNavLabel}
+    >
       {children}
     </StaffNavProvider>
   );

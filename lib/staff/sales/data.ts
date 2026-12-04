@@ -40,6 +40,8 @@ import {
   STAFF_SALES_OPERATOR_ONLY_STATUSES,
 } from "./policy";
 import type { LeadStatus } from "@/lib/sales/types";
+import { resolveStaffSalesExperience } from "./experience";
+import { deriveStaffOpportunityIndicators } from "./indicators";
 import type {
   StaffSalesDetailData,
   StaffSalesListData,
@@ -166,6 +168,7 @@ export async function loadStaffSalesList(
       p.attentionKind === "respond-today" ||
       isDueToday(p.nextFollowUp, now),
   );
+  const stalled = open.filter((p) => p.attentionKind === "stale");
 
   const attention = [...open]
     .filter((p) => p.attentionKind != null && p.attentionKind !== "scheduled")
@@ -184,6 +187,7 @@ export async function loadStaffSalesList(
     });
 
   return {
+    experience: resolveStaffSalesExperience(actor),
     prospects,
     attention,
     counts: {
@@ -191,6 +195,7 @@ export async function loadStaffSalesList(
       open: open.length,
       overdue: overdue.length,
       dueToday: dueToday.length,
+      stalled: stalled.length,
     },
     generatedAt: new Date().toISOString(),
   };
@@ -233,10 +238,7 @@ export async function loadStaffSalesDetail(
       industry: lead.industry ? String(lead.industry) : null,
       notes: staffVisibleLeadQualificationNotes(lead, actor),
       nextActionNote: lead.nextActionNote ? String(lead.nextActionNote) : null,
-      probability:
-        lead.probability != null && lead.probability !== ""
-          ? Number(lead.probability)
-          : null,
+      indicators: deriveStaffOpportunityIndicators(lead),
       createdAt: String(lead.createdAt ?? ""),
       isOperatorControlled: STAFF_SALES_OPERATOR_ONLY_STATUSES.has(
         status as LeadStatus,
@@ -367,7 +369,6 @@ export async function createStaffProspect(
       status: "new",
       nextAction: "respond-today",
       nextFollowUp: initialResponseDueAt().toISOString(),
-      probability: 25,
     },
     overrideAccess: true,
   });
@@ -468,11 +469,11 @@ export async function patchStaffProspect(
   if (body.notes !== undefined) data.notes = String(body.notes ?? "").trim() || null;
   if (body.tags !== undefined) data.tags = String(body.tags ?? "").trim() || null;
   if (body.probability !== undefined) {
-    const n = Number(body.probability);
-    if (!Number.isFinite(n) || n < 0 || n > 100) {
-      return { ok: false, status: 400, error: "Probability must be 0–100." };
-    }
-    data.probability = n;
+    return {
+      ok: false,
+      status: 403,
+      error: "Staff permission denied: close probability is operator-only.",
+    };
   }
 
   if (body.status != null) {

@@ -40,6 +40,28 @@ const FULL_ADMIN_CAPABILITIES: readonly StaffCapability[] = [
   "admin.payroll.review",
 ] as const;
 
+/** Client Development — relationship-focused sales; same sales surface gates as BDS. */
+const CLIENT_DEVELOPMENT_SPECIALIST_CAPABILITIES: readonly StaffCapability[] = [
+  "staff.home",
+  "staff.assigned-work.read",
+  "staff.assigned-work.update",
+  "staff.draft.prepare",
+  "staff.draft.submit-for-approval",
+  "staff.notes.internal",
+  "staff.inbox.triage",
+  "staff.training",
+  "staff.help.request",
+  "staff.guidance",
+  "staff.client-context.limited",
+  "staff.documents.read",
+  "staff.documents.acknowledge",
+  "staff.documents.sign",
+  "staff.sales.read",
+  "staff.sales.manage",
+  "staff.time.clock",
+  "staff.time.read.self",
+] as const;
+
 /** Business Development & Digital — client-scoped; no billing or company financials. */
 const BUSINESS_DEVELOPMENT_SPECIALIST_CAPABILITIES: readonly StaffCapability[] = [
   "staff.home",
@@ -141,6 +163,9 @@ export function normalizeStaffRole(value: unknown): StaffRoleId {
   if (value === "business_development_specialist") {
     return "business_development_specialist";
   }
+  if (value === "client_development_specialist") {
+    return "client_development_specialist";
+  }
   return "none";
 }
 
@@ -154,6 +179,8 @@ export function staffRoleTitle(role: StaffRoleId): string {
       return "KXD Operations Manager";
     case "business_development_specialist":
       return "Business Development & Digital Specialist";
+    case "client_development_specialist":
+      return "Client Development Specialist";
     default:
       return "Studio teammate";
   }
@@ -190,6 +217,9 @@ export function resolveStaffCapabilities(
   }
   if (actor.staffRole === "business_development_specialist") {
     return new Set(BUSINESS_DEVELOPMENT_SPECIALIST_CAPABILITIES);
+  }
+  if (actor.staffRole === "client_development_specialist") {
+    return new Set(CLIENT_DEVELOPMENT_SPECIALIST_CAPABILITIES);
   }
   if (
     actor.staffRole === "operations_coordinator" ||

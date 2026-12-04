@@ -77,6 +77,20 @@ export function isStaffVisibleSalesActivity(
   return true;
 }
 
+/** Strip operator commercial lines from activity text visible to staff. */
+export function sanitizeStaffVisibleActivitySummary(
+  summary: string | null | undefined,
+): string | null {
+  if (!summary?.trim()) return null;
+  const blocked = /^(Grade:|Commercial potential:)/i;
+  const lines = summary
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !blocked.test(line));
+  if (lines.length === 0) return null;
+  return lines.join("\n");
+}
+
 export function mapStaffVisibleSalesActivity(
   doc: SalesLeadDoc,
   actor: StaffActor,
@@ -86,10 +100,9 @@ export function mapStaffVisibleSalesActivity(
     id: Number(doc.id),
     activityType: String(doc.activityType ?? "note"),
     title: String(doc.title ?? "Activity"),
-    summary:
-      typeof doc.summary === "string" && doc.summary.trim()
-        ? doc.summary.trim()
-        : null,
+    summary: sanitizeStaffVisibleActivitySummary(
+      typeof doc.summary === "string" ? doc.summary : null,
+    ),
     occurredAt: String(doc.occurredAt ?? doc.createdAt ?? ""),
   };
 }
