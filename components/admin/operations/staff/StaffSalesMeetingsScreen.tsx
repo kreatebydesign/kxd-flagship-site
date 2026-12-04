@@ -15,12 +15,17 @@ export function StaffSalesMeetingsScreen({
   );
   const [selectedSlot, setSelectedSlot] = useState("");
   const [message, setMessage] = useState<string | null>(null);
+  const [availabilityMode, setAvailabilityMode] = useState<string | null>(null);
+  const [lastBookingStatus, setLastBookingStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     void fetch("/api/admin/staff/sales/meetings/availability")
       .then((r) => r.json())
-      .then((j: { slots?: StaffBookingSlot[] }) => setSlots(j.slots ?? []))
+      .then((j: { slots?: StaffBookingSlot[]; mode?: string }) => {
+        setSlots(j.slots ?? []);
+        setAvailabilityMode(j.mode ?? null);
+      })
       .catch(() => setSlots([]));
   }, []);
 
@@ -44,7 +49,10 @@ export function StaffSalesMeetingsScreen({
         message?: string;
         error?: string;
         mode?: string;
+        status?: string;
+        bookingId?: number;
       };
+      setLastBookingStatus(payload.status ?? null);
       setMessage(
         payload.message ??
           payload.error ??
@@ -85,8 +93,9 @@ export function StaffSalesMeetingsScreen({
         </select>
       </label>
       <p className="kxd-os-meta" style={{ marginTop: "0.75rem" }}>
-        Live Google Calendar booking is off unless Matt enables it. Simulation mode never creates a
-        real calendar event.
+        {availabilityMode === "live"
+          ? "Availability is derived from founder calendar busy time. Event titles stay private."
+          : "Practice slots are shown until live calendar booking is enabled. Simulation saves workflow state only."}
       </p>
       <button
         type="button"
@@ -100,6 +109,7 @@ export function StaffSalesMeetingsScreen({
       {message ? (
         <p className="kxd-os-body" style={{ marginTop: "1rem" }}>
           {message}
+          {lastBookingStatus ? ` Status: ${lastBookingStatus}.` : ""}
         </p>
       ) : null}
     </StaffSalesSectionPage>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireStaffCapabilityApi } from "@/lib/staff/guard";
 import { loadStaffSalesDetail } from "@/lib/staff/sales/data";
-import { bookFounderMeetingFromStaff } from "@/lib/sales-intelligence/scheduling/staff-booking";
+import { bookFounderMeetingFromStaff } from "@/lib/sales-intelligence/scheduling/booking-service";
 import { logSalesActivity } from "@/lib/sales/activities";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +39,7 @@ export async function POST(
 
   const result = await bookFounderMeetingFromStaff({
     leadId,
+    staffUserId: gated.actor.userId,
     prospectEmail: detail.prospect.email,
     prospectName: detail.prospect.contactName,
     companyName: detail.prospect.companyName,
@@ -56,10 +57,15 @@ export async function POST(
     );
   }
 
+  const activityTitle =
+    result.status === "confirmed"
+      ? "Founder meeting booking recorded"
+      : "Founder meeting requested";
+
   await logSalesActivity({
     activityType: "meeting",
-    title: "Founder meeting requested",
-    summary: `${result.message} Slot: ${slotStart}`,
+    title: activityTitle,
+    summary: `${result.message} Slot: ${slotStart}${result.bookingId ? ` · Booking #${result.bookingId}` : ""}`,
     leadId,
     recordedByStaffUserId: gated.actor.userId,
   });
@@ -69,5 +75,7 @@ export async function POST(
     mode: result.mode,
     message: result.message,
     meetLink: result.meetLink,
+    bookingId: result.bookingId,
+    status: result.status,
   });
 }

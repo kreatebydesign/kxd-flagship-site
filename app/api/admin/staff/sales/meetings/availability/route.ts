@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireStaffCapabilityApi } from "@/lib/staff/guard";
-import { fixtureFounderAvailabilitySlots } from "@/lib/sales-intelligence/scheduling/staff-booking";
+import { loadFounderAvailabilityForStaff } from "@/lib/sales-intelligence/scheduling/founder-availability";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -9,9 +9,10 @@ export async function GET() {
   const gated = await requireStaffCapabilityApi("staff.sales.read");
   if (gated instanceof NextResponse) return gated;
 
+  const { slots, mode } = await loadFounderAvailabilityForStaff();
   return NextResponse.json({
     success: true,
-    slots: fixtureFounderAvailabilitySlots(),
-    mode: process.env.KXD_SALES_BOOKING_LIVE === "1" ? "live" : "simulated",
+    slots,
+    mode: mode === "google" ? "live" : "practice",
   });
 }

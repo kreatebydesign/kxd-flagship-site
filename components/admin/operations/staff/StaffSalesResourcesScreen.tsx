@@ -1,38 +1,41 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { StaffSalesSectionPage } from "@/components/admin/operations/staff/StaffSalesSectionPage";
-
-const RESOURCES = [
-  {
-    title: "KXD services",
-    body: "Websites, brand systems, SEO, content, and custom software connected to KXD OS.",
-  },
-  {
-    title: "Qualification guidance",
-    body: "Pursue genuine fit, credible buying signals, and verified contact paths. Do not chase volume.",
-  },
-  {
-    title: "Conversation guidance",
-    body: "Listen first. Use verified context. Keep outreach natural, concise, and human.",
-  },
-  {
-    title: "Portfolio",
-    body: "Reference client work that matches the prospect industry and goals. Ask Matt before sharing confidential case details.",
-  },
-];
+import { APPROVED_SALES_RESOURCES } from "@/lib/staff/sales/resources-content";
 
 export function StaffSalesResourcesScreen() {
+  const [copied, setCopied] = useState<string | null>(null);
+
+  async function copyDraft(text: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      setCopied(null);
+    }
+  }
+
   return (
     <StaffSalesSectionPage
       title="Sales resources"
       lead="Approved positioning, qualification, and conversation guidance for the sales team."
     >
       <ul style={{ margin: 0, paddingLeft: "1.1rem" }}>
-        {RESOURCES.map((item) => (
-          <li key={item.title} style={{ marginBottom: "1rem" }}>
+        {APPROVED_SALES_RESOURCES.map((item) => (
+          <li key={item.title} style={{ marginBottom: "1.25rem" }}>
             <strong>{item.title}</strong>
             <p style={{ margin: "0.35rem 0 0" }}>{item.body}</p>
+            {item.drafts?.map((draft) => (
+              <DraftBlock
+                key={draft.label}
+                draft={draft}
+                copied={copied}
+                onCopy={copyDraft}
+              />
+            ))}
           </li>
         ))}
       </ul>
@@ -43,5 +46,27 @@ export function StaffSalesResourcesScreen() {
         </Link>
       </p>
     </StaffSalesSectionPage>
+  );
+}
+
+function DraftBlock({
+  draft,
+  copied,
+  onCopy,
+}: {
+  draft: { label: string; text: string };
+  copied: string | null;
+  onCopy: (text: string, label: string) => void;
+}) {
+  return (
+    <div style={{ marginTop: "0.65rem" }}>
+      <p className="kxd-os-meta" style={{ margin: 0 }}>
+        {draft.label}
+      </p>
+      <p style={{ margin: "0.35rem 0", whiteSpace: "pre-wrap" }}>{draft.text}</p>
+      <button type="button" className="kxd-os-btn kxd-os-btn--ghost" onClick={() => void onCopy(draft.text, draft.label)}>
+        {copied === draft.label ? "Copied" : "Copy draft"}
+      </button>
+    </div>
   );
 }

@@ -1,0 +1,177 @@
+import "server-only";
+
+import { getPayload } from "payload";
+import config from "@payload-config";
+import {
+  SCOREBOARD_POINT_CATALOG,
+  type ScoreboardEventKind,
+} from "./catalog";
+import type { SalesBookingProviderMode } from "../scheduling/booking-states";
+
+function weekKey(iso: string): string {
+  const d = new Date(iso);
+  const year = d.getUTCFullYear();
+  const start = new Date(Date.UTC(year, 0, 1));
+  const week = Math.ceil(((d.getTime() - start.getTime()) / 86400000 + start.getUTCDay() + 1) / 7);
+  return `${year}-W${String(week).padStart(2, "0")}`;
+}
+
+function monthKey(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+export async function awardAchievementEvent(input: {
+  eventKind: ScoreboardEventKind;
+  staffUserId: number;
+  sourceEventKey: string;
+  sourceType: "booking" | "activity" | "lead" | "manual" | "reversal";
+  sourceBookingId?: number;
+  sourceLeadId?: number;
+  auditNote?: string;
+}): Promise<{ awarded: boolean; points: number }> {
+  const payload = await getPayload({ config });
+  const existing = await payload.find({
+    collection: "sales-achievement-events",
+    where: { sourceEventKey: { equals: input.sourceEventKey } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) {
+    return { awarded: false, points: Number(existing.docs[0].points) };
+  }
+
+  const now = new Date().toISOString();
+  const points = SCOREBOARD_POINT_CATALOG[input.eventKind];
+  await payload.create({
+    collection: "sales-achievement-events",
+    data: {
+      eventKind: input.eventKind,
+      points,
+      staffUser: input.staffUserId,
+      sourceEventKey: input.sourceEventKey,
+      sourceType: input.sourceType,
+      sourceBooking: input.sourceBookingId,
+      sourceLead: input.sourceLeadId,
+      status: "active",
+      awardedAt: now,
+      weekKey: weekKey(now),
+      monthKey: monthKey(now),
+      auditNote: input.auditNote,
+    } as never,
+    overrideAccess: true,
+  });
+  return { awarded: true, points };
+}
+
+export async function tryAwardAchievementForBooking(input: {
+  bookingId: number;
+  staffUserId: number;
+  leadId: number;
+  providerMode: SalesBookingProviderMode;
+  attended?: boolean;
+}): Promise<void> {
+  if (input.providerMode === "simulated") return;
+
+  const kind: ScoreboardEventKind = input.attended
+    ? "qualifiedMeetingAttended"
+    : "qualifiedMeetingBooked";
+
+  await awardAchievementEvent({
+    eventKind: kind,
+    staffUserId: input.staffUserId,
+    sourceEventKey: `booking:${input.bookingId}:${kind}`,
+    sourceType: "booking",
+    sourceBookingId: input.bookingId,
+    sourceLeadId: input.leadId,
+    auditNote: input.attended ? "Verified attended meeting." : "Verified provider-confirmed booking.",
+  });
+}
+
+export type PerformanceRollup = {
+  totalPoints: number;
+  weekPoints: number;
+  monthPoints: number;
+  recent: Array<{ eventKind: string; points: number; awardedAt: string }>;
+};
+
+export async function loadStaffPerformanceRollup(staffUserId: number): Promise<PerformanceRollup> {
+  const payload = await getPayload({ config });
+  const now = new Date().toISOString();
+  const wk = weekKey(now);
+  const mo = monthKey(now);
+  const found = await payload.find({
+    collection: "sales-achievement-events",
+    where: {
+      and: [
+        { staffUser: { equals: staffUserId } },
+        { status: { equals: "active" } },
+      ],
+    },
+    sort: "-awardedAt",
+    limit: 100,
+    depth: 0,
+    overrideAccess: true,
+  });
+
+  let totalPoints = 0;
+  let weekPoints = 0;
+  let monthPoints = 0;
+  const recent: PerformanceRollup["recent"] = [];
+
+  for (const doc of found.docs) {
+    const pts = Number(doc.points);
+    totalPoints += pts;
+    if (doc.weekKey === wk) weekPoints += pts;
+    if (doc.monthKey === mo) monthPoints += pts;
+    if (recent.length < 8) {
+      recent.push({
+        eventKind: String(doc.eventKind),
+        points: pts,
+        awardedAt: String(doc.awardedAt),
+      });
+    }
+  }
+
+  return { totalPoints, weekPoints, monthPoints, recent };
+}
+
+export async function loadTeamLeaderboard(limit = 10): Promise<
+  Array<{ staffUserId: number; displayName: string; totalPoints: number }>
+> {
+  const payload = await getPayload({ config });
+  const found = await payload.find({
+    collection: "sales-achievement-events",
+    where: { status: { equals: "active" } },
+    limit: 500,
+    depth: 1,
+    overrideAccess: true,
+  });
+
+  const totals = new Map<number, { points: number; displayName: string }>();
+  for (const doc of found.docs) {
+    const user = doc.staffUser;
+    const staffUserId =
+      typeof user === "object" && user
+        ? Number((user as { id: number }).id)
+        : Number(user);
+    if (!staffUserId) continue;
+    const name =
+      typeof user === "object" && user && "displayName" in user
+        ? String((user as { displayName?: string }).displayName ?? "Team member")
+        : "Team member";
+    const prev = totals.get(staffUserId) ?? { points: 0, displayName: name };
+    prev.points += Number(doc.points);
+    totals.set(staffUserId, prev);
+  }
+
+  return [...totals.entries()]
+    .map(([staffUserId, v]) => ({
+      staffUserId,
+      displayName: v.displayName,
+      totalPoints: v.points,
+    }))
+    .sort((a, b) => b.totalPoints - a.totalPoints)
+    .slice(0, limit);
+}
