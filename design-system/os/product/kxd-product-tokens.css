@@ -1,0 +1,52 @@
+/**
+ * KXD Product — semantic tokens (refined light foundation).
+ * Scoped to html.kxd-product-experience only.
+ */
+
+html.kxd-product-experience {
+  --kxd-product-gold: #c2aa72;
+  --kxd-product-gold-soft: rgba(194, 170, 114, 0.18);
+  --kxd-product-canvas: #f3f2ee;
+  --kxd-product-surface: #ffffff;
+  --kxd-product-ink: #141518;
+  --kxd-product-ink-secondary: #4a4d55;
+  --kxd-product-ink-muted: #72757e;
+  --kxd-product-hairline: rgba(20, 21, 24, 0.08);
+  --kxd-product-hairline-strong: rgba(20, 21, 24, 0.14);
+  --kxd-product-rail: #ebeae6;
+  --kxd-product-font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --kxd-product-font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --kxd-product-content-max: 1080px;
+  --kxd-product-rail-width: 15.5rem;
+
+  --kxd-os-bg-canvas: var(--kxd-product-canvas);
+  --kxd-os-bg-page: var(--kxd-product-canvas);
+  --kxd-os-bg-surface: var(--kxd-product-surface);
+  --kxd-os-bg-elevated: var(--kxd-product-surface);
+  --kxd-os-bg-muted: rgba(20, 21, 24, 0.04);
+  --kxd-os-text-primary: var(--kxd-product-ink);
+  --kxd-os-text-secondary: var(--kxd-product-ink-secondary);
+  --kxd-os-text-muted: var(--kxd-product-ink-muted);
+  --kxd-os-border-divider: var(--kxd-product-hairline);
+  --kxd-os-border-default: var(--kxd-product-hairline-strong);
+  --kxd-os-accent: var(--kxd-product-gold);
+  --kxd-os-accent-hover: #b89a62;
+  --kxd-os-accent-subtle: var(--kxd-product-gold-soft);
+  --kxd-os-gold: var(--kxd-product-gold);
+}
+
+html.kxd-product-experience,
+html.kxd-product-experience body {
+  background: var(--kxd-product-canvas);
+  color: var(--kxd-product-ink);
+  font-family: var(--kxd-product-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+html.kxd-product-experience .kxd-os-metric,
+html.kxd-product-experience .kxd-os-card,
+html.kxd-product-experience .kxd-founder-metric {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}

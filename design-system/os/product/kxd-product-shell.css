@@ -1,0 +1,154 @@
+html.kxd-product-experience .kxd-product-app {
+  display: grid;
+  grid-template-columns: var(--kxd-product-rail-width) 1fr;
+  min-height: 100dvh;
+}
+
+html.kxd-product-experience .kxd-product-rail {
+  background: var(--kxd-product-rail);
+  border-right: 1px solid var(--kxd-product-hairline);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+html.kxd-product-experience .kxd-product-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+html.kxd-product-experience .kxd-product-brand__mark {
+  font-family: var(--kxd-product-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--kxd-product-ink);
+}
+
+html.kxd-product-experience .kxd-product-brand__sub {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kxd-product-ink-muted);
+}
+
+html.kxd-product-experience .kxd-product-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+html.kxd-product-experience .kxd-product-nav__link {
+  display: block;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--kxd-product-ink-secondary);
+  text-decoration: none;
+}
+
+html.kxd-product-experience .kxd-product-nav__link:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--kxd-product-ink);
+}
+
+html.kxd-product-experience .kxd-product-nav__link.is-active {
+  background: var(--kxd-product-surface);
+  color: var(--kxd-product-ink);
+  box-shadow: 0 1px 0 var(--kxd-product-hairline);
+}
+
+html.kxd-product-experience .kxd-product-rail__foot {
+  margin-top: auto;
+  font-size: 0.8125rem;
+}
+
+html.kxd-product-experience .kxd-product-rail__foot a {
+  color: var(--kxd-product-ink-muted);
+  text-decoration: none;
+}
+
+html.kxd-product-experience .kxd-product-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+html.kxd-product-experience .kxd-product-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem 0.75rem;
+  gap: 1rem;
+}
+
+html.kxd-product-experience .kxd-product-topbar__date {
+  font-size: 0.8125rem;
+  color: var(--kxd-product-ink-muted);
+}
+
+html.kxd-product-experience .kxd-product-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+html.kxd-product-experience .kxd-product-content {
+  flex: 1;
+  padding: 0 2rem 3rem;
+  max-width: calc(var(--kxd-product-content-max) + 4rem);
+}
+
+html.kxd-product-experience .kxd-product-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  color: var(--kxd-product-ink);
+}
+
+html.kxd-product-experience .kxd-product-btn--primary {
+  background: var(--kxd-product-ink);
+  color: #fff;
+}
+
+html.kxd-product-experience .kxd-product-btn--primary:hover {
+  background: #2a2b30;
+}
+
+html.kxd-product-experience .kxd-product-btn--ghost {
+  border-color: var(--kxd-product-hairline-strong);
+}
+
+html.kxd-product-experience .kxd-product-mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html.kxd-product-experience .kxd-product-app {
+    grid-template-columns: 1fr;
+  }
+  html.kxd-product-experience .kxd-product-rail {
+    display: none;
+  }
+  html.kxd-product-experience .kxd-product-mobile-toggle {
+    display: inline-flex;
+  }
+  html.kxd-product-experience .kxd-product-content {
+    padding: 0 1.25rem 2.5rem;
+  }
+}

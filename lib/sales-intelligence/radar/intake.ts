@@ -67,5 +67,12 @@ export async function listRadarReviewQueue(limit = 50) {
     depth: 1,
     overrideAccess: true,
   });
-  return found.docs;
+  return found.docs.filter((doc) => {
+    const businessName = (doc as unknown as { businessName?: string | null }).businessName;
+    const name = typeof businessName === "string" ? businessName.trim() : "";
+    return !OPERATIONAL_CERT_BUSINESS_NAMES.has(name);
+  });
 }
+
+/** Automated certification rows — not founder review fixtures. */
+const OPERATIONAL_CERT_BUSINESS_NAMES = new Set(["Cert Radar Biz"]);

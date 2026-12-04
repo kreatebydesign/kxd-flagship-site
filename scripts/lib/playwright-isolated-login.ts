@@ -43,18 +43,30 @@ export async function assertFlagshipRuntimeProbe(
   page: Page,
   path: string,
 ): Promise<void> {
+  return assertIsolatedStudioExperienceProbe(page, path);
+}
+
+/** Isolated dev must serve Product reset (preferred) or legacy Flagship — not Classic cream. */
+export async function assertIsolatedStudioExperienceProbe(
+  page: Page,
+  path: string,
+): Promise<void> {
   const probe = await page.evaluate(() => {
     const html = document.documentElement;
     const bg = getComputedStyle(html).getPropertyValue("--kxd-os-bg-canvas").trim();
     return {
+      product: html.classList.contains("kxd-product-experience"),
       flagship: html.classList.contains("kxd-flagship-experience"),
       bg,
       isolatedMeta:
         document.querySelector('meta[name="kxd-isolated-dev"]')?.getAttribute("content") ?? null,
     };
   });
-  assert.equal(probe.flagship, true, `${path}: missing kxd-flagship-experience`);
   assert.equal(probe.isolatedMeta, "1", `${path}: missing isolated-dev meta`);
+  assert.ok(
+    probe.product || probe.flagship,
+    `${path}: expected kxd-product-experience or kxd-flagship-experience`,
+  );
   assert.notEqual(probe.bg, "#f5f1e8", `${path}: classic cream canvas`);
   assert.notEqual(probe.bg, "", `${path}: empty canvas token`);
 }

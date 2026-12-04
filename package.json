@@ -165,6 +165,7 @@
     "clean:sales-intelligence-visual-cert-fixtures": "KXD_SALES_DEV_ISOLATED=1 KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --import tsx --env-file=.env.local scripts/clean-sales-intelligence-visual-cert-fixtures.ts",
     "verify:flagship-responsive-qa": "tsx scripts/verify-flagship-responsive-qa.ts",
     "verify:flagship-runtime-default": "tsx scripts/verify-flagship-runtime-default.ts",
+    "capture:product-foundation-qa": "tsx scripts/capture-product-foundation-qa.ts",
     "generate:admin-route-inventory": "tsx scripts/generate-admin-route-inventory.ts",
     "verify:sales-intelligence-postgres-readiness": "tsx scripts/verify-sales-intelligence-postgres-readiness.ts",
     "verify:commercial-workflow-e2e": "tsx scripts/verify-commercial-workflow-e2e.ts",

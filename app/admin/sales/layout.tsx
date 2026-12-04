@@ -5,11 +5,16 @@ import type { Metadata } from "next";
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
 import { ThemeBootScript } from "@/components/os/ThemeBootScript";
 import { FlagshipPreviewBootScript } from "@/components/os/flagship/FlagshipPreviewBootScript";
-import { flagshipExperienceHtmlClass } from "@/lib/design-system/flagship-experience-active";
+import {
+  isProductExperienceActive,
+  resolveStudioExperienceHtmlClass,
+} from "@/lib/design-system/product-experience-active";
+import { KxdProductAppShell } from "@/components/os/product/KxdProductAppShell";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
 import "../../../design-system/os/flagship/index.css";
+import "../../../design-system/os/product/index.css";
 import { StudioOperationsChrome } from "@/components/admin/operations/shared/StudioOperationsChrome";
 import { WorkspaceReviewDevNotice } from "@/components/admin/workspace-review/WorkspaceReviewDevNotice";
 
@@ -38,10 +43,11 @@ export default async function SalesLayout({
     SALES_LAYOUT_FALLBACK,
   );
   await requireStaffAwarePage(returnPath);
-  const flagshipClass = await flagshipExperienceHtmlClass();
+  const experienceClass = await resolveStudioExperienceHtmlClass();
+  const productShell = await isProductExperienceActive();
 
   return (
-    <html lang="en" className={flagshipClass} suppressHydrationWarning>
+    <html lang="en" className={experienceClass} suppressHydrationWarning>
       <head>
         {process.env.KXD_SALES_DEV_ISOLATED === "1" ? (
           <meta name="kxd-isolated-dev" content="1" />
@@ -50,10 +56,16 @@ export default async function SalesLayout({
         <FlagshipPreviewBootScript />
       </head>
       <body className="antialiased">
-        <StudioOperationsChrome>
-          <WorkspaceReviewDevNotice />
-          {children}
-        </StudioOperationsChrome>
+        {productShell ? (
+          <KxdProductAppShell activeId="sales-pipeline">
+            {children}
+          </KxdProductAppShell>
+        ) : (
+          <StudioOperationsChrome>
+            <WorkspaceReviewDevNotice />
+            {children}
+          </StudioOperationsChrome>
+        )}
       </body>
     </html>
   );
