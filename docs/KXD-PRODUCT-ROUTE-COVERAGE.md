@@ -1,6 +1,6 @@
 # KXD OS product route coverage matrix
 
-Generated: 2026-12-04T11:31:46.292Z
+Generated: 2026-12-04T20:30:20.128Z
 
 Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e100`).
 
@@ -11,8 +11,8 @@ Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e1
 | Page routes discovered | 215 |
 | Legitimately excluded (marketing, Payload CMS) | 28 |
 | Applicable product pages | 187 |
-| **Composed + founder verified** | 126 |
-| **Composed, pending visual QA** | 61 |
+| **Composed + founder verified** | 187 |
+| **Composed, pending visual QA** | 0 |
 | Shell-only (bridge CSS — transitional) | 0 |
 | Unmigrated | 0 |
 | API route handlers (non-visual) | 365 |
@@ -148,14 +148,14 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/sales/activities` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/contracts/[id]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/conversion/[id]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
-| `/admin/sales/discover` | commercial | other | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/discover` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/forecast` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
-| `/admin/sales/leads` | commercial | record-directory | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/leads` | commercial | record-directory | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/lifecycle` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
-| `/admin/sales/meeting-prep/[leadId]` | commercial | record-detail | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/meeting-prep/[leadId]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/meeting-prep/[leadId]/cheat-sheet` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/partners` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
-| `/admin/sales/proposals` | commercial | record-directory | founder | composed-pending-visual | no | Bespoke product screen |
+| `/admin/sales/proposals` | commercial | record-directory | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/proposals/[id]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/proposals/[id]/preview` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/proposals/new` | commercial | form-editor | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
@@ -167,7 +167,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/work/[workId]` | work-engine | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/work/scheduling` | work-engine | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/contact` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/contract/[publicToken]` | transactional | transactional-document | client | composed-pending-visual | no | Customer-facing document flow — product-family tokens, no OS rail |
+| `/contract/[publicToken]` | transactional | transactional-document | client | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/industries/construction` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/industries/hospitality` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/industries/motorsports` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
@@ -179,65 +179,65 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/junior-creators/login` | public-marketing | authentication | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/os` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/platforms` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/portal` | client-portal | other | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/[...slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/activate` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/advisor` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/agreement` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/analytics` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/assets` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/calendar` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/calendar/[eventKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/calendar/new` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/deliverables` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/executive-review` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/forgot-password` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/inventory` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/inventory/[id]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/inventory/new` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/invoices` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/leads` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/leads/[inquiryKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/login` | client-portal | authentication | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/meetings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/onboarding` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/activate` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/book` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/earnings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/leads` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/leads/[referralKey]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/network` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/playbook` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partner/submit-lead` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partnership` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/partnership/leadership-report` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/portfolio` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/projects` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/reports` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/reports/[id]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/requests` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/reset-password` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/resources` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/security/enroll` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/settings` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/settings/security` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/team` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-health` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-review` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-review/[requestId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-review/request` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-review/session/[revisionId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-workspace` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-workspace/[pageSlug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/website-workspace/requests/[requestId]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/welcome` | client-portal | authentication | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/your-space` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/portal/your-space/[slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/portal` | client-portal | other | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/[...slug]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/activate` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/advisor` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/agreement` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/analytics` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/assets` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/calendar` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/calendar/[eventKey]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/calendar/new` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/deliverables` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/executive-review` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/forgot-password` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/inventory` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/inventory/[id]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/inventory/new` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/invoices` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/leads` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/leads/[inquiryKey]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/login` | client-portal | authentication | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/meetings` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/onboarding` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/activate` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/book` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/earnings` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/leads` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/leads/[referralKey]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/network` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/playbook` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partner/submit-lead` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partnership` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/partnership/leadership-report` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/portfolio` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/projects` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/reports` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/reports/[id]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/requests` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/reset-password` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/resources` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/security/enroll` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/settings` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/settings/security` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/team` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-health` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-review` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-review/[requestId]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-review/request` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-review/session/[revisionId]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-workspace` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-workspace/[pageSlug]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/website-workspace/requests/[requestId]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/welcome` | client-portal | authentication | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/your-space` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/your-space/[slug]` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/pricing` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/primal-leadership-progress-print` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/privacy-policy` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/proposal/[publicToken]` | transactional | transactional-document | client | composed-pending-visual | no | Customer-facing document flow — product-family tokens, no OS rail |
+| `/proposal/[publicToken]` | transactional | transactional-document | client | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/services` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/services/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/showroom/[clientSlug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |

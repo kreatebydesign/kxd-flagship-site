@@ -69,6 +69,12 @@ function resolveRoute(template: string): ResolveOutcome {
   }
 
   const d = cert?.dynamic;
+  if (template.startsWith("/contract/") && !d?.contractPublicToken) {
+    return { resolved: null, skipReason: "missing_fixture_contract_public_token" };
+  }
+  if (template.startsWith("/proposal/") && !d?.proposalPublicToken) {
+    return { resolved: null, skipReason: "missing_fixture_proposal_public_token" };
+  }
   let dynamicId: string | null = null;
   if (template.includes("/audits/")) dynamicId = d?.auditId ? String(d.auditId) : null;
   else if (template.includes("/genesis/")) dynamicId = d?.genesisId ? String(d.genesisId) : null;
@@ -93,12 +99,11 @@ function resolveRoute(template: string): ResolveOutcome {
   else if (template.includes("[id]"))
     dynamicId = cert?.clients.primaryClientId ? String(cert.clients.primaryClientId) : null;
 
-  const publicToken =
-    template.startsWith("/contract/")
-      ? d?.contractPublicToken ?? d?.publicToken
-      : template.startsWith("/proposal/")
-        ? d?.proposalPublicToken ?? d?.publicToken
-        : d?.publicToken;
+  const publicToken = template.startsWith("/contract/")
+    ? d?.contractPublicToken
+    : template.startsWith("/proposal/")
+      ? d?.proposalPublicToken
+      : d?.publicToken;
 
   const requestId = template.includes("/website-workspace/requests/")
     ? d?.websiteWorkspaceRequestId
@@ -151,6 +156,7 @@ function isPortalPartnerRoute(path: string): boolean {
 
 function roleForRoute(row: RouteRow): CertRole | "excluded" {
   if (row.zone === "payload-cms" || row.zone === "public-marketing") return "excluded";
+  if (row.zone === "transactional") return "portal_public";
   if (row.path === "/admin/login" || row.path.startsWith("/admin/login/")) return "admin_login";
   if (row.zone === "client-portal") {
     if (
@@ -351,16 +357,18 @@ async function main(): Promise<void> {
         code < 400;
       if (probeOk && process.env.KXD_SALES_DEV_ISOLATED === "1") {
         await page.waitForLoadState("domcontentloaded", { timeout: 15_000 }).catch(() => undefined);
-        await page
-          .waitForFunction(
-            () =>
-              document.documentElement instanceof Element &&
-              (document.documentElement.classList.contains("kxd-product-experience") ||
-                document.documentElement.classList.contains("kxd-flagship-experience") ||
-                document.documentElement.classList.contains("kxd-product-family-portal")),
-            { timeout: 8_000 },
-          )
-          .catch(() => undefined);
+        if (role === "founder" || role === "bds" || role === "cds") {
+          await page
+            .waitForFunction(
+              () =>
+                document.documentElement instanceof Element &&
+                (document.documentElement.classList.contains("kxd-product-experience") ||
+                  document.documentElement.classList.contains("kxd-flagship-experience") ||
+                  document.documentElement.classList.contains("kxd-product-family-portal")),
+              { timeout: 8_000 },
+            )
+            .catch(() => undefined);
+        }
         try {
           if (row.zone === "client-portal") {
             await assertPortalFamilyProbe(page, row.resolved);

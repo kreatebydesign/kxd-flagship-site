@@ -56,6 +56,10 @@ for (const step of steps) {
       env: {
         ...process.env,
         KXD_SALES_DEV_ISOLATED: process.env.KXD_SALES_DEV_ISOLATED ?? "1",
+        KXD_SERVER_ONLY_SHIM: process.env.KXD_SERVER_ONLY_SHIM ?? "1",
+        KXD_SALES_STAGING_POSTGRES_CERTIFY:
+          process.env.KXD_SALES_STAGING_POSTGRES_CERTIFY ?? "",
+        KXD_SALES_STAGING_DATABASE_URL: process.env.KXD_SALES_STAGING_DATABASE_URL ?? "",
       },
     });
     results.push({ name: step.name, ok: true });

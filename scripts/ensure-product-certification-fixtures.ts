@@ -18,6 +18,25 @@ import { generateProposalNumber } from "../lib/sales/proposals.ts";
 import { createGenesisSession } from "../lib/genesis/engine.ts";
 import { seedTrainingCatalog } from "../lib/training/seed.ts";
 import { createWorkItem } from "../lib/work/services.ts";
+import type { CesModuleId } from "../lib/ces/types.ts";
+import { buildDefaultCesProfileData } from "../lib/client-launch/defaults.ts";
+import { WEBSITE_REVIEW_EXPERIENCE_MODULE } from "../lib/ces/modules/website-review/constants.ts";
+import {
+  WEBSITE_WORKSPACE_EXPERIENCE_MODULE,
+  WEBSITE_WORKSPACE_REQUEST_TYPE,
+} from "../lib/ces/modules/website-workspace/constants.ts";
+import { createCalendarEvent } from "../lib/calendar/server.ts";
+import {
+  ensurePlaybooksSeeded,
+  launchPlaybookRun,
+  QUICK_LAUNCH_SLUGS,
+} from "../lib/playbooks/index.ts";
+import { staffActorFromUser } from "../lib/staff/actor.ts";
+import {
+  assignStaffDocumentFromTemplate,
+  updateStaffDocumentTemplateStatus,
+} from "../lib/staff-documents/data.ts";
+import { createRealStaffDocumentTemplate } from "../lib/staff-documents/template-operator.ts";
 
 const PORTAL_CERT_EMAIL = "product-cert+portal@kxd-sales-intelligence-verify.local";
 const PORTAL_CERT_PASSWORD = "CertPortal1!";
@@ -59,6 +78,7 @@ async function upsertDevClient(
     name: spec.name,
     slug: spec.slug,
     status: "active",
+    companyWebsite: CERT_CLIENT_WEBSITE,
   };
   if (existing.docs[0]) {
     await payload.update({
@@ -411,6 +431,404 @@ async function ensurePartnerReferral(
 
 const CERT_PROPOSAL_PUBLIC_TOKEN = "kxd-dev-cert-proposal-public-token";
 const CERT_CONTRACT_PUBLIC_TOKEN = "kxd-dev-cert-contract-public-token";
+const CERT_INQUIRY_KEY = "dev-cert-inquiry-001";
+const CERT_CLIENT_WEBSITE = "https://dev-cert-harbor-wellness.example";
+
+const CERT_CES_MODULES: CesModuleId[] = [
+  "website-review",
+  "website-workspace",
+  "calendar",
+  "leads",
+  "inventory",
+];
+
+async function devUserId(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  tag: string,
+): Promise<number> {
+  const email = salesIntelligenceVerifyEmail(tag);
+  const found = await payload.find({
+    collection: "users",
+    where: { email: { equals: email } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (!found.docs[0]) throw new Error(`Missing dev user ${email}`);
+  return Number(found.docs[0].id);
+}
+
+async function ensureStaffClientAssignment(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  staffUserId: number,
+  clientId: number,
+): Promise<void> {
+  const existing = await payload.find({
+    collection: "staff-client-assignments",
+    where: {
+      and: [{ staffUser: { equals: staffUserId } }, { client: { equals: clientId } }],
+    },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) {
+    await payload.update({
+      collection: "staff-client-assignments",
+      id: existing.docs[0].id,
+      data: { active: true } as never,
+      overrideAccess: true,
+    });
+    return;
+  }
+  await payload.create({
+    collection: "staff-client-assignments",
+    data: {
+      staffUser: staffUserId,
+      client: clientId,
+      active: true,
+    } as never,
+    overrideAccess: true,
+  });
+}
+
+async function ensureCertExperienceProfile(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+  clientName: string,
+  clientSlug: string,
+): Promise<void> {
+  const existing = await payload.find({
+    collection: "client-experience-profiles",
+    where: { client: { equals: clientId } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  const base = buildDefaultCesProfileData({
+    clientName,
+    clientSlug,
+    enabledModules: CERT_CES_MODULES,
+  });
+  const data = {
+    ...base,
+    profileName: `[DEV-CERT] ${clientName}`,
+    client: clientId,
+    status: "active",
+    enabledModules: CERT_CES_MODULES,
+  };
+  if (existing.docs[0]) {
+    await payload.update({
+      collection: "client-experience-profiles",
+      id: existing.docs[0].id,
+      data: data as never,
+      overrideAccess: true,
+    });
+  } else {
+    await payload.create({
+      collection: "client-experience-profiles",
+      data: data as never,
+      overrideAccess: true,
+    });
+  }
+}
+
+async function ensureCertContract(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+  proposalId: number | null,
+): Promise<{ contractId: number; contractPublicToken: string } | null> {
+  const marker = "[DEV-CERT] Service agreement";
+  const existing = await payload.find({
+    collection: "contracts",
+    where: { title: { equals: marker } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  let contractId: number;
+  if (existing.docs[0]) {
+    contractId = Number(existing.docs[0].id);
+  } else {
+    try {
+      const created = await payload.create({
+        collection: "contracts",
+        data: {
+          title: marker,
+          client: clientId,
+          proposal: proposalId ?? undefined,
+          status: "draft",
+          contractType: "service-agreement",
+        } as never,
+        overrideAccess: true,
+      });
+      contractId = Number(created.id);
+    } catch {
+      return null;
+    }
+  }
+  try {
+    await payload.update({
+      collection: "contracts",
+      id: contractId,
+      data: { publicToken: CERT_CONTRACT_PUBLIC_TOKEN } as never,
+      overrideAccess: true,
+    });
+  } catch {
+    return null;
+  }
+  return { contractId, contractPublicToken: CERT_CONTRACT_PUBLIC_TOKEN };
+}
+
+async function ensureCertProposalConversion(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+  proposalId: number | null,
+): Promise<number | null> {
+  if (!proposalId) return null;
+  const marker = "[DEV-CERT] Proposal conversion";
+  const existing = await payload.find({
+    collection: "proposal-conversions",
+    where: { title: { equals: marker } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return Number(existing.docs[0].id);
+  try {
+    const created = await payload.create({
+      collection: "proposal-conversions",
+      data: {
+        title: marker,
+        proposal: proposalId,
+        client: clientId,
+        status: "completed",
+        conversionMode: "hybrid",
+        convertedAt: new Date().toISOString(),
+      } as never,
+      overrideAccess: true,
+    });
+    return Number(created.id);
+  } catch {
+    return await firstDocId(payload, "proposal-conversions");
+  }
+}
+
+async function ensureCertPlaybookRun(clientId: number): Promise<number | null> {
+  try {
+    await ensurePlaybooksSeeded();
+    const result = await launchPlaybookRun({
+      playbookSlug: QUICK_LAUNCH_SLUGS.onboarding,
+      clientId,
+    });
+    if (!result.success || !result.runId) return null;
+    return result.runId;
+  } catch {
+    return null;
+  }
+}
+
+async function ensureCertStaffDocument(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  staffUserId: number,
+): Promise<number | null> {
+  const founderId = await devUserId(payload, "founder");
+  const founder = await payload.findByID({
+    collection: "users",
+    id: founderId,
+    depth: 0,
+    overrideAccess: true,
+  });
+  const actor = staffActorFromUser(founder);
+  if (!actor) return null;
+
+  const marker = "[DEV-CERT] Staff policy acknowledgment";
+  const existing = await payload.find({
+    collection: "staff-documents",
+    where: { title: { equals: marker } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return Number(existing.docs[0].id);
+
+  try {
+    const { id: templateId } = await createRealStaffDocumentTemplate({
+      actor,
+      title: marker,
+      body: "Certification fixture policy body for isolated route smoke only.",
+      kind: "policy-acknowledgment",
+    });
+    await updateStaffDocumentTemplateStatus({
+      actor,
+      templateId,
+      status: "legal-review",
+    });
+    await updateStaffDocumentTemplateStatus({
+      actor,
+      templateId,
+      status: "approved-for-use",
+    });
+    const { documentId } = await assignStaffDocumentFromTemplate({
+      actor,
+      templateId,
+      staffUserId,
+    });
+    return documentId;
+  } catch {
+    return null;
+  }
+}
+
+async function ensureCertCalendarEvent(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+): Promise<string | null> {
+  const existing = await payload.find({
+    collection: "client-calendar-events",
+    where: { sourceTitle: { equals: "[DEV-CERT] Track day" } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) {
+    const key = (existing.docs[0] as { eventKey?: string }).eventKey;
+    return key ? String(key) : null;
+  }
+  const result = await createCalendarEvent(payload, {
+    clientId,
+    actor: "product-cert@kxd-sales-intelligence-verify.local",
+    data: {
+      sourceTitle: "[DEV-CERT] Track day",
+      eventType: "track_day",
+      startsOn: "2026-12-10",
+      status: "scheduled",
+      allDay: true,
+    },
+  });
+  if (!result.ok) return null;
+  return result.event.eventKey;
+}
+
+async function ensureCertClientInquiry(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+  clientSlug: string,
+): Promise<string | null> {
+  const existing = await payload.find({
+    collection: "client-inquiries",
+    where: { inquiryKey: { equals: CERT_INQUIRY_KEY } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return CERT_INQUIRY_KEY;
+  try {
+    await payload.create({
+      collection: "client-inquiries",
+      data: {
+        inquiryKey: CERT_INQUIRY_KEY,
+        client: clientId,
+        clientKey: clientSlug,
+        channel: "form",
+        receivedAt: new Date().toISOString(),
+        contactName: "Cert Lead",
+        contactEmail: "cert-lead@kxd-sales-intelligence-verify.local",
+        messageSummary: "[DEV-CERT] Portal leads smoke inquiry.",
+        operationalStatus: "new",
+        verificationState: "unverified",
+        qualificationState: "unreviewed",
+        outcomeState: "open",
+        reconciliationState: "not_applicable",
+        leadQuality: "medium",
+        disposition: "none",
+      } as never,
+      overrideAccess: true,
+    });
+    return CERT_INQUIRY_KEY;
+  } catch {
+    return null;
+  }
+}
+
+async function ensureCertWebsiteReviewRequest(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+): Promise<number | null> {
+  const marker = "[DEV-CERT] Website review request";
+  const existing = await payload.find({
+    collection: "client-requests",
+    where: { requestTitle: { equals: marker } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return Number(existing.docs[0].id);
+  try {
+    const created = await payload.create({
+      collection: "client-requests",
+      data: {
+        requestTitle: marker,
+        client: clientId,
+        requestType: "update",
+        status: "new",
+        experienceModule: WEBSITE_REVIEW_EXPERIENCE_MODULE,
+        requestDetails: "Certification fixture for portal website review detail.",
+        reviewContext: {
+          pagePath: "/",
+          pageUrl: `${CERT_CLIENT_WEBSITE}/`,
+        },
+      } as never,
+      overrideAccess: true,
+    });
+    return Number(created.id);
+  } catch {
+    return null;
+  }
+}
+
+async function ensureCertWebsiteWorkspaceRequest(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+): Promise<number | null> {
+  const marker = "[DEV-CERT] Website workspace request";
+  const existing = await payload.find({
+    collection: "client-requests",
+    where: { requestTitle: { equals: marker } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return Number(existing.docs[0].id);
+  try {
+    const created = await payload.create({
+      collection: "client-requests",
+      data: {
+        requestTitle: marker,
+        client: clientId,
+        requestType: WEBSITE_WORKSPACE_REQUEST_TYPE,
+        status: "new",
+        experienceModule: WEBSITE_WORKSPACE_EXPERIENCE_MODULE,
+        requestDetails: "Certification fixture for website workspace request detail.",
+        reviewContext: {
+          source: "website-workspace",
+          pageSlug: "home",
+          pageTitle: "Home",
+          pagePath: "/",
+          sectionId: "hero",
+          sectionTitle: "Hero",
+          current: { heading: "Before", body: "Before body" },
+          requested: { heading: "After", body: "After body" },
+          notes: "Cert smoke",
+        },
+      } as never,
+      overrideAccess: true,
+    });
+    return Number(created.id);
+  } catch {
+    return null;
+  }
+}
 
 async function ensureCertWorkItem(clientId: number): Promise<number | null> {
   try {
@@ -461,11 +879,14 @@ async function ensureCertInventoryVehicle(
       collection: "client-inventory-vehicles",
       data: {
         client: clientId,
+        title: "[DEV-CERT] Fixture vehicle",
+        slug: "dev-cert-fixture-vehicle",
         year: 2024,
         make: "Cert",
         model: "Fixture",
         vin: "DEVCERTVIN0000001",
-        status: "available",
+        condition: "used",
+        listingStatus: "available",
       } as never,
       overrideAccess: true,
     });
@@ -506,6 +927,15 @@ async function main(): Promise<void> {
 
   const proposalId = await ensureProposal(payload, review.leads.bdsPrimaryLeadId);
 
+  const bdsUserId = await devUserId(payload, "bds");
+  await ensureStaffClientAssignment(payload, bdsUserId, primaryClientId);
+  await ensureCertExperienceProfile(
+    payload,
+    primaryClientId,
+    "[DEV-CERT] Harbor Wellness Studio",
+    "dev-cert-harbor-wellness",
+  );
+
   const portalCreds = await ensurePortalUser(payload, primaryClientId, "dev-cert-harbor-wellness");
   const partnerBundle = await ensurePartnerCertUser(payload);
   const partnerReferralId =
@@ -522,10 +952,26 @@ async function main(): Promise<void> {
   const workId = await ensureCertWorkItem(primaryClientId);
   const proposalPublicToken = await ensureProposalPublicToken(payload, proposalId);
   const inventoryVehicleId = await ensureCertInventoryVehicle(payload, primaryClientId);
-  const contractId = await firstDocId(payload, "contracts");
-  const conversionId = await firstDocId(payload, "proposal-conversions");
-  const documentId = await firstDocId(payload, "staff-documents");
-  const playbookRunId = await firstDocId(payload, "playbook-runs");
+  const contractBundle = await ensureCertContract(payload, primaryClientId, proposalId);
+  const contractId = contractBundle?.contractId ?? null;
+  const conversionId = await ensureCertProposalConversion(
+    payload,
+    primaryClientId,
+    proposalId,
+  );
+  const documentId = await ensureCertStaffDocument(payload, bdsUserId);
+  const playbookRunId = await ensureCertPlaybookRun(primaryClientId);
+  const calendarEventKey = await ensureCertCalendarEvent(payload, primaryClientId);
+  const inquiryKey = await ensureCertClientInquiry(
+    payload,
+    primaryClientId,
+    "dev-cert-harbor-wellness",
+  );
+  const websiteReviewRequestId = await ensureCertWebsiteReviewRequest(payload, primaryClientId);
+  const websiteWorkspaceRequestId = await ensureCertWebsiteWorkspaceRequest(
+    payload,
+    primaryClientId,
+  );
 
   const manifest: ProductCertManifest = {
     version: 1,
@@ -553,13 +999,16 @@ async function main(): Promise<void> {
       trainingPathSlug: "business-development-foundation",
       trainingLessonSlug: "bds-welcome-standards",
       proposalPublicToken,
-      contractPublicToken: contractId ? CERT_CONTRACT_PUBLIC_TOKEN : null,
-      calendarEventKey: null,
-      inquiryKey: null,
-      websiteReviewRequestId: null,
-      websiteRevisionId: null,
+      contractPublicToken: contractBundle?.contractPublicToken ?? null,
+      calendarEventKey,
+      inquiryKey,
+      websiteReviewRequestId:
+        websiteReviewRequestId != null ? String(websiteReviewRequestId) : null,
+      websiteRevisionId:
+        websiteReviewRequestId != null ? String(websiteReviewRequestId) : null,
       websitePageSlug: "home",
-      websiteWorkspaceRequestId: null,
+      websiteWorkspaceRequestId:
+        websiteWorkspaceRequestId != null ? String(websiteWorkspaceRequestId) : null,
       clientSlug: "dev-cert-harbor-wellness",
       publicToken: proposalPublicToken,
     },

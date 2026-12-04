@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-04T11:31:46.292Z",
+  "generatedAt": "2026-12-04T20:30:20.128Z",
   "approvedTag": "kxd-signature-design-approved-20261203",
   "approvedCommit": "d187e100",
   "summary": {
     "totalDiscovered": 215,
     "applicablePages": 187,
-    "composedVerified": 126,
-    "composedPendingVisual": 61,
+    "composedVerified": 187,
+    "composedPendingVisual": 0,
     "shellOnly": 0,
     "unmigrated": 0,
     "excluded": 28,
@@ -1294,10 +1294,10 @@
       "zone": "commercial",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Bespoke product screen"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/forecast",
@@ -1316,10 +1316,10 @@
       "zone": "commercial",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Bespoke product screen"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/lifecycle",
@@ -1338,10 +1338,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Bespoke product screen"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/meeting-prep/[leadId]/cheat-sheet",
@@ -1371,10 +1371,10 @@
       "zone": "commercial",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Bespoke product screen"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/proposals/[id]",
@@ -1503,10 +1503,10 @@
       "zone": "transactional",
       "architecture": "transactional-document",
       "roleHint": "client",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Customer-facing document flow — product-family tokens, no OS rail"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/industries/construction",
@@ -1635,10 +1635,10 @@
       "zone": "client-portal",
       "architecture": "other",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/[...slug]",
@@ -1646,10 +1646,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/activate",
@@ -1657,10 +1657,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/advisor",
@@ -1668,10 +1668,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/agreement",
@@ -1679,10 +1679,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/analytics",
@@ -1690,10 +1690,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/assets",
@@ -1701,10 +1701,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/calendar",
@@ -1712,10 +1712,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/calendar/[eventKey]",
@@ -1723,10 +1723,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/calendar/new",
@@ -1734,10 +1734,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/deliverables",
@@ -1745,10 +1745,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/executive-review",
@@ -1756,10 +1756,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/forgot-password",
@@ -1767,10 +1767,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/inventory",
@@ -1778,10 +1778,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/inventory/[id]",
@@ -1789,10 +1789,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/inventory/new",
@@ -1800,10 +1800,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/invoices",
@@ -1811,10 +1811,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/leads",
@@ -1822,10 +1822,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/leads/[inquiryKey]",
@@ -1833,10 +1833,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/login",
@@ -1844,10 +1844,10 @@
       "zone": "client-portal",
       "architecture": "authentication",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/meetings",
@@ -1855,10 +1855,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/onboarding",
@@ -1866,10 +1866,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner",
@@ -1877,10 +1877,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/activate",
@@ -1888,10 +1888,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/book",
@@ -1899,10 +1899,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/earnings",
@@ -1910,10 +1910,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/leads",
@@ -1921,10 +1921,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/leads/[referralKey]",
@@ -1932,10 +1932,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/network",
@@ -1943,10 +1943,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/playbook",
@@ -1954,10 +1954,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partner/submit-lead",
@@ -1965,10 +1965,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partnership",
@@ -1976,10 +1976,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/partnership/leadership-report",
@@ -1987,10 +1987,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/portfolio",
@@ -1998,10 +1998,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/projects",
@@ -2009,10 +2009,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/reports",
@@ -2020,10 +2020,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/reports/[id]",
@@ -2031,10 +2031,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/requests",
@@ -2042,10 +2042,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/reset-password",
@@ -2053,10 +2053,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/resources",
@@ -2064,10 +2064,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/security/enroll",
@@ -2075,10 +2075,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/settings",
@@ -2086,10 +2086,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/settings/security",
@@ -2097,10 +2097,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/team",
@@ -2108,10 +2108,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-health",
@@ -2119,10 +2119,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-review",
@@ -2130,10 +2130,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-review/[requestId]",
@@ -2141,10 +2141,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-review/request",
@@ -2152,10 +2152,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-review/session/[revisionId]",
@@ -2163,10 +2163,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-workspace",
@@ -2174,10 +2174,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-workspace/[pageSlug]",
@@ -2185,10 +2185,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/website-workspace/requests/[requestId]",
@@ -2196,10 +2196,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/welcome",
@@ -2207,10 +2207,10 @@
       "zone": "client-portal",
       "architecture": "authentication",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/your-space",
@@ -2218,10 +2218,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/portal/your-space/[slug]",
@@ -2229,10 +2229,10 @@
       "zone": "client-portal",
       "architecture": "portal-experience",
       "roleHint": "client, partner",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/pricing",
@@ -2273,10 +2273,10 @@
       "zone": "transactional",
       "architecture": "transactional-document",
       "roleHint": "client",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "visualVerificationKind": "pending",
-      "notes": "Customer-facing document flow — product-family tokens, no OS rail"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/services",

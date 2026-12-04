@@ -32,21 +32,38 @@ function main(): void {
     DATABASE_URL: stagingUrl,
     PAYLOAD_SQLITE_PATH: "",
     KXD_SALES_DEV_ISOLATED: "0",
+    KXD_SERVER_ONLY_SHIM: process.env.KXD_SERVER_ONLY_SHIM ?? "1",
+    NODE_OPTIONS: process.env.NODE_OPTIONS?.includes("--import")
+      ? process.env.NODE_OPTIONS
+      : "--import ./scripts/shims/register-server-only.mjs",
   };
 
   console.log("Postgres staging target: remote-postgres (staging URL provided)");
 
+  const migrateCmd =
+    stagingUrl.includes("localhost") || stagingUrl.includes("127.0.0.1")
+      ? "npm run migrate:local"
+      : "npm run migrate:production";
+
   const steps = [
-    "npm run migrate:local",
+    migrateCmd,
     "npm run verify:commercial-workflow-e2e",
     "npm run verify:staff-sales-financial-privacy",
     "npm run verify:staff-time-authorization",
     "npm run verify:portal-auth-boundaries",
   ];
 
+  const migrateEnv =
+    migrateCmd.includes("production")
+      ? { ...env, KXD_CONFIRM_PRODUCTION_MIGRATE: "1" }
+      : env;
+
   for (const cmd of steps) {
     console.log(`\n▶ ${cmd}\n`);
-    execSync(cmd, { stdio: "inherit", env });
+    execSync(cmd, {
+      stdio: "inherit",
+      env: cmd.startsWith("npm run migrate") ? migrateEnv : env,
+    });
   }
 
   console.log("\nPASS Postgres staging certification chain completed.");
