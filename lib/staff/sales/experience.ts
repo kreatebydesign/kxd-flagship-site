@@ -33,12 +33,6 @@ const BASE_NAV: StaffSalesNavItem[] = [
     enabled: true,
   },
   {
-    id: "opportunities",
-    label: "Opportunities",
-    href: "/admin/operations/staff/sales",
-    enabled: true,
-  },
-  {
     id: "follow-ups",
     label: "Follow-ups",
     href: "/admin/operations/staff/sales/follow-ups",
@@ -87,17 +81,11 @@ export function resolveStaffSalesExperience(actor: StaffActor): StaffSalesExperi
       nav: [
         {
           id: "relationships",
-          label: "My relationships",
+          label: "Relationships",
           href: "/admin/operations/staff/sales/relationships",
           enabled: true,
         },
-        ...BASE_NAV.filter((item) => item.id !== "opportunities"),
-        {
-          id: "opportunities",
-          label: "Opportunities",
-          href: "/admin/operations/staff/sales",
-          enabled: true,
-        },
+        ...BASE_NAV,
       ],
     };
   }

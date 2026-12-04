@@ -11,8 +11,18 @@ const OUT_ROOT = path.join(process.cwd(), "storage/qa/product-staff-visual");
 
 const PAGES = [
   { slug: "staff-today", path: "/admin/operations/staff", role: "bds" as const, wait: ".kxd-product-staff-today" },
-  { slug: "staff-bd-sales", path: "/admin/operations/staff/sales", role: "bds" as const, wait: ".kxd-product-staff-sales" },
-  { slug: "staff-cds-sales", path: "/admin/operations/staff/sales", role: "cds" as const, wait: ".kxd-product-staff-sales" },
+  {
+    slug: "staff-bd-sales",
+    path: "/admin/operations/staff/sales",
+    role: "bds" as const,
+    wait: ".kxd-product-sales__layout",
+  },
+  {
+    slug: "staff-cds-sales",
+    path: "/admin/operations/staff/sales",
+    role: "cds" as const,
+    wait: ".kxd-product-sales__layout",
+  },
   { slug: "staff-follow-ups", path: "/admin/operations/staff/sales/follow-ups", role: "bds" as const, wait: ".kxd-product-page" },
   { slug: "staff-meetings", path: "/admin/operations/staff/sales/meetings", role: "bds" as const, wait: ".kxd-product-page" },
   { slug: "staff-performance", path: "/admin/operations/staff/sales/performance", role: "bds" as const, wait: ".kxd-product-page" },

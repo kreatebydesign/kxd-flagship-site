@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
+const BEFORE_DIR = path.join(ROOT, "storage/qa/product-staff-sales-before");
 const QA_DIRS = [
   path.join(ROOT, "storage/qa/product-foundation-visual"),
   path.join(ROOT, "storage/qa/product-staff-visual"),
@@ -22,6 +23,16 @@ function latestDir(parent: string): string | null {
 
 function main(): void {
   const sections: { title: string; dir: string; files: string[] }[] = [];
+  if (fs.existsSync(BEFORE_DIR)) {
+    const beforeFiles = fs.readdirSync(BEFORE_DIR).filter((f) => f.endsWith(".png")).sort();
+    if (beforeFiles.length) {
+      sections.push({
+        title: "Staff Sales — before redesign (rejected)",
+        dir: BEFORE_DIR,
+        files: beforeFiles,
+      });
+    }
+  }
   for (const parent of QA_DIRS) {
     const dir = latestDir(parent);
     if (!dir) continue;

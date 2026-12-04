@@ -428,6 +428,49 @@ html.kxd-product-experience .kxd-product-opp-detail-card input[type="datetime-lo
   color: var(--kxd-product-text-primary);
 }
 
+html.kxd-product-experience .kxd-product-staff-create-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--kxd-product-space-4);
+  margin-bottom: var(--kxd-product-space-8);
+  padding-bottom: var(--kxd-product-space-6);
+  border-bottom: 1px solid var(--kxd-product-border-subtle);
+}
+
+html.kxd-product-experience .kxd-product-staff-create-bar__field {
+  flex: 1 1 10rem;
+  min-width: 8rem;
+  margin: 0;
+}
+
+html.kxd-product-experience .kxd-product-staff-create-bar__error {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+html.kxd-product-experience .kxd-product-staff-prospect__meta {
+  font-size: var(--kxd-product-text-body);
+  color: var(--kxd-product-text-secondary);
+  line-height: var(--kxd-product-leading-body);
+  margin-bottom: var(--kxd-product-space-5);
+}
+
+html.kxd-product-experience .kxd-product-staff-prospect__meta p {
+  margin: 0 0 var(--kxd-product-space-2);
+}
+
+html.kxd-product-experience .kxd-product-staff-prospect__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kxd-product-space-4);
+  max-width: 28rem;
+}
+
+html.kxd-product-experience .kxd-product-staff-section-body {
+  max-width: none;
+}
+
 html.kxd-product-experience .kxd-product-sr-only {
   position: absolute;
   width: 1px;

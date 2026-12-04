@@ -17,6 +17,7 @@ import { useStaffSalesExperience } from "@/components/admin/operations/staff/Sta
 import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSalesSubnav";
 import { StaffSalesFlagshipFrame } from "@/components/admin/operations/staff/StaffSalesFlagshipFrame";
 import { ProductStaffSalesSectionPage } from "@/components/admin/operations/staff/ProductStaffSalesSectionPage";
+import { ProductStaffProspectWorkSurface } from "@/components/admin/product/staff/ProductStaffProspectWorkSurface";
 import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 import type { StaffSalesDetailData, StaffSalesListData } from "@/lib/staff/sales/types";
 
@@ -299,7 +300,7 @@ export function StaffSalesDetailScreen({
   if (product) {
     return (
       <ProductStaffSalesSectionPage title={p.companyName} lead={detailLead}>
-        {prospectBody}
+        <ProductStaffProspectWorkSurface data={data} />
       </ProductStaffSalesSectionPage>
     );
   }

@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 
-function navActive(pathname: string, href: string): boolean {
+function navActive(pathname: string, href: string, id: string): boolean {
+  if (id === "overview" || id === "opportunities") {
+    return pathname === "/admin/operations/staff/sales";
+  }
   if (pathname === href) return true;
   if (href !== "/admin/operations/staff/sales" && pathname.startsWith(`${href}/`)) {
     return true;
@@ -23,36 +26,30 @@ export function ProductStaffSalesSectionPage({
 }) {
   const experience = useStaffSalesExperience();
   const pathname = usePathname() ?? "";
+  const navItems = experience.nav.filter((item) => item.enabled);
 
   return (
     <div className="kxd-product-page kxd-product-sales kxd-product-staff-sales">
       <header className="kxd-product-page__header kxd-product-sales__header">
         <div className="kxd-product-sales__header-row">
           <div>
-            <p className="kxd-product-page__summary">{experience.workspaceTitle}</p>
             <h1 className="kxd-product-page__title">{title}</h1>
             <p className="kxd-product-page__lede">{lead}</p>
           </div>
-          <Link href="/admin/operations/staff/sales" className="kxd-product-btn kxd-product-btn--text">
-            Back to overview
-          </Link>
         </div>
         <nav className="kxd-product-sales__subnav" aria-label="Commercial workspace">
-          {experience.nav
-            .filter((item) => item.enabled)
-            .map((item) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={navActive(pathname, item.href) ? "is-active" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
+          {navItems.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className={navActive(pathname, item.href, item.id) ? "is-active" : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </header>
-
-      <div className="kxd-product-staff-section-body">{children}</div>
+      <div className="kxd-product-sales__main kxd-product-staff-section-body">{children}</div>
     </div>
   );
 }

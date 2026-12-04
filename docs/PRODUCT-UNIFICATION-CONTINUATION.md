@@ -8,8 +8,9 @@ After scalable primitive migration, expect **shell-only → 0** for operations z
 
 ## Completed since `0b0e1425`
 
-- **Staff signature pass (in progress):** shared `KxdProductShellLayout`; `StaffTodayProductScreen`; `ProductStaffSalesWorkspace`; staff section pages without nested `OperationsShell`; staff detail uses `ProductStaffSalesSectionPage`; QA scripts `capture:staff-visual-qa`, `verify:product-today-sales-regression`, `generate:product-review-gallery`
-- Staff visual batch **2026-12-04T08-05-00-255Z** — inspected 1440 Today/BD/follow-ups + mobile Today; layout matches founder shell; Today/Sales regression probes OK (hash diff = dynamic data)
+- **Staff Sales reconstruction:** `ProductStaffSalesWorkspace` mirrors founder `SalesProductExperience` (metrics, pipeline aside, search, opp tables, no revenue column); `ProductStaffProspectPanel` + `ProductStaffProspectWorkSurface`; `lib/staff/sales/product-derivations.ts`; removed `ProductStaffSalesScreen.tsx`
+- **Approved screens protected:** founder Today/Sales + staff Today baselines (`product-foundation-visual/2026-12-04T07-21-06-192Z`, `product-staff-today-approved/`)
+- Staff visual **after** `2026-12-04T08-15-07-398Z` — BD/CDS 1440+390 inspected vs founder Sales; before shots in `product-staff-sales-before/`
 - Product-aware `KxdPage`, `OperationsPageHero`, full `OpsBriefing` toolkit
 - `components/os/product/compositions/` — `ProductWorkspacePage`, `ProductPageHeader`, `product-badge`
 - Staff sales section `ProductStaffSalesSectionPage`
