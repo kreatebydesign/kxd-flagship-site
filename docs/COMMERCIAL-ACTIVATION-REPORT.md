@@ -4,9 +4,9 @@ Engineering checkpoint for `feat/sales-intelligence-s1`. **Not** final visual si
 
 ## Latest local commit
 
-Update after commit: run `git log -1 --oneline` in the worktree.
+`1af85b43` — `feat(sales-intelligence): commercial activation hub and certification`
 
-Parent checkpoint: `781d9b45` (staff Flagship surfaces + QA). This batch adds commercial activation hub, certification docs, verifier scripts, and expanded responsive QA.
+Builds on `781d9b45` (staff Flagship surfaces + QA).
 
 ## Working preview URLs (local, `PORT=3001`)
 
