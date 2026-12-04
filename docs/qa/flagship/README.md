@@ -14,4 +14,11 @@ Local isolated dev (`PORT=3001`, `KXD_SALES_DEV_ISOLATED=1`). Enable **Flagship 
 
 Staff Cathy/Tyler: review hub → **Cathy/Tyler — flagship workspace preview**, then navigate follow-ups, earnings, and relationships with preview cookie active.
 
-Additional viewports (390, 768, 1920): re-run browser QA with `Emulation.setDeviceMetricsOverride` using the same routes.
+Responsive captures (Playwright):
+
+```bash
+PORT=3001 npm run dev   # separate terminal
+npm run verify:flagship-responsive-qa
+```
+
+Output: `docs/qa/flagship/responsive/` (founder Today, Sales, design cert at 390/768/1440/1920; Cathy/Tyler staff sales, meetings, performance at 1440).

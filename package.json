@@ -161,6 +161,8 @@
     "print:sales-intelligence-local-login": "KXD_SALES_DEV_ISOLATED=1 node --import tsx --env-file=.env.local scripts/print-sales-intelligence-local-login.ts",
     "verify:sales-intelligence-s1-operational": "KXD_SALES_DEV_ISOLATED=1 KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --import tsx --env-file=.env.local scripts/verify-sales-intelligence-s1-operational.ts",
     "verify:sales-intelligence-s1-operational:cert": "KXD_SALES_DEV_ISOLATED=1 KXD_SERVER_ONLY_SHIM=1 DATABASE_URI= DATABASE_URL= PAYLOAD_SQLITE_PATH=file:./storage/qa/sales-intelligence-cert.sqlite node --import ./scripts/shims/register-server-only.mjs --import tsx scripts/verify-sales-intelligence-s1-operational.ts",
+    "clean:sales-intelligence-visual-cert-fixtures": "KXD_SALES_DEV_ISOLATED=1 KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --import tsx --env-file=.env.local scripts/clean-sales-intelligence-visual-cert-fixtures.ts",
+    "verify:flagship-responsive-qa": "tsx scripts/verify-flagship-responsive-qa.ts",
     "verify:staff-time-foundation": "tsx scripts/verify-staff-time-foundation.ts",
     "verify:staff-time-authorization": "tsx scripts/verify-staff-time-authorization.ts",
     "verify:staff-time-operator-corrections": "KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --import tsx scripts/verify-staff-time-operator-corrections.ts",

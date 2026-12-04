@@ -50,10 +50,25 @@ npm run seed:sales-intelligence-dev
 
 Credentials are written to `/tmp/kxd-sales-intelligence-dev-credentials.json` (not committed).
 
+## Visual database hygiene
+
+Remove stray operational certification leads from the visual-review SQLite (keeps founder Today/Sales queues clean):
+
+```bash
+npm run clean:sales-intelligence-visual-cert-fixtures
+npm run seed:sales-intelligence-visual-review
+```
+
+Operational checks that create fixtures should use:
+
+```bash
+npm run verify:sales-intelligence-s1-operational:cert
+```
+
 ## Operational certification
 
 ```bash
-npm run verify:sales-intelligence-s1-operational
+npm run verify:sales-intelligence-s1-operational:cert
 ```
 
 ## Booking modes

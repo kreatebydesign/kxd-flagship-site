@@ -15,7 +15,8 @@ import type { OutreachKind } from "@/lib/sales/follow-up-policy";
 import { StaffOpportunityIndicatorsCard } from "@/components/admin/operations/staff/StaffOpportunityIndicators";
 import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSalesSubnav";
-import type { StaffSalesDetailData } from "@/lib/staff/sales/types";
+import { StaffSalesFlagshipFrame } from "@/components/admin/operations/staff/StaffSalesFlagshipFrame";
+import type { StaffSalesDetailData, StaffSalesListData } from "@/lib/staff/sales/types";
 
 const OUTREACH_ACTIONS: Array<{ kind: OutreachKind; label: string }> = [
   { kind: "email", label: "Email" },
@@ -33,7 +34,15 @@ function toLocalInput(iso: string | null): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-export function StaffSalesDetailScreen({ data }: { data: StaffSalesDetailData }) {
+export function StaffSalesDetailScreen({
+  data,
+  presentation = "classic",
+  listData,
+}: {
+  data: StaffSalesDetailData;
+  presentation?: "classic" | "flagship";
+  listData?: StaffSalesListData;
+}) {
   const experience = useStaffSalesExperience();
   const router = useRouter();
   const p = data.prospect;
@@ -107,18 +116,9 @@ export function StaffSalesDetailScreen({ data }: { data: StaffSalesDetailData })
 
   const readOnly = p.isOperatorControlled;
 
-  return (
-    <OperationsShell activeId="staff-sales" variant="staff">
-      <KxdPage className="kxd-os-page--ops kxd-os-page--staff">
-        <OperationsPageHero
-          eyebrow="Prospect"
-          title={p.companyName}
-          lead={`${p.contactName}${p.email ? ` · ${p.email}` : ""}`}
-        />
-
-        <StaffSalesSubnav items={experience.nav} />
-
-        <p className="kxd-os-meta" style={{ marginBottom: "1.25rem" }}>
+  const prospectBody = (
+    <>
+        <p className={presentation === "flagship" ? "kxd-flagship-secondary-line" : "kxd-os-meta"} style={{ marginBottom: "1.25rem" }}>
           <Link href="/admin/operations/staff/sales" className="kxd-os-link-quiet">
             All prospects
           </Link>
@@ -274,6 +274,33 @@ export function StaffSalesDetailScreen({ data }: { data: StaffSalesDetailData })
             )}
           </OpsCard>
         </section>
+    </>
+  );
+
+  if (presentation === "flagship" && listData) {
+    return (
+      <StaffSalesFlagshipFrame
+        data={listData}
+        title={p.companyName}
+        lead={`${p.contactName}${p.email ? ` · ${p.email}` : ""}`}
+      >
+        <div className="kxd-flagship-grid">
+          <section className="kxd-flagship-panel kxd-flagship-span-12">{prospectBody}</section>
+        </div>
+      </StaffSalesFlagshipFrame>
+    );
+  }
+
+  return (
+    <OperationsShell activeId="staff-sales" variant="staff">
+      <KxdPage className="kxd-os-page--ops kxd-os-page--staff">
+        <OperationsPageHero
+          eyebrow="Prospect"
+          title={p.companyName}
+          lead={`${p.contactName}${p.email ? ` · ${p.email}` : ""}`}
+        />
+        <StaffSalesSubnav items={experience.nav} />
+        {prospectBody}
       </KxdPage>
     </OperationsShell>
   );
