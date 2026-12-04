@@ -2,3 +2,5 @@
 @import "./kxd-product-layout.css";
 @import "./kxd-product-shell.css";
 @import "./kxd-product-screens.css";
+@import "./kxd-product-legacy-bridge.css";
+@import "./kxd-product-overlays.css";

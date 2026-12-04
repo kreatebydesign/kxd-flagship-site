@@ -8,6 +8,7 @@ import { FOUNDER_PRIMARY_NAV } from "@/lib/admin/founder-hybrid/nav";
 import type { OperationsNavId } from "@/components/admin/operations/shared/operations-nav";
 import { KxdProductHeaderActions } from "./KxdProductHeaderActions";
 import { KxdProductWorkspaceHost } from "./KxdProductWorkspaceHost";
+import { ProductShellProvider } from "./ProductShellContext";
 
 const FOUNDER_HOME = "/admin/operations/today";
 const RAIL_ID = "kxd-product-rail";
@@ -59,7 +60,8 @@ export function KxdProductAppShell({
   }, [navOpen, closeNav]);
 
   return (
-    <KxdProductWorkspaceHost>
+    <ProductShellProvider>
+      <KxdProductWorkspaceHost>
       <div className="kxd-product-app">
         <button
           type="button"
@@ -145,5 +147,6 @@ export function KxdProductAppShell({
         </div>
       </div>
     </KxdProductWorkspaceHost>
+    </ProductShellProvider>
   );
 }

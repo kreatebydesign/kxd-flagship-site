@@ -1,0 +1,1736 @@
+{
+  "generatedAt": "2026-12-04T07:27:58.611Z",
+  "approvedTag": "kxd-signature-design-approved-20261203",
+  "approvedCommit": "d187e100",
+  "count": 215,
+  "summary": {
+    "visualVerified": 2,
+    "shellOnly": 127,
+    "unmigrated": 59
+  },
+  "routes": [
+    {
+      "path": "/",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/about",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/[[...segments]]",
+      "shellTier": "payload-admin",
+      "roleHint": "admin",
+      "pageTier": "n/a",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false,
+      "notes": "Payload CMS admin"
+    },
+    {
+      "path": "/admin/connect",
+      "shellTier": "other",
+      "roleHint": "staff",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false,
+      "notes": "Standalone connect chrome; not yet on product tokens"
+    },
+    {
+      "path": "/admin/operations",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/accounts",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/audits",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/audits/[id]/report",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/audits/[id]/report/preview",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/automation",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/brain",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/brief",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-command",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-command/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-command/[clientId]/direct-agreement/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-command/backfill",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-import",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-launch",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-provisioning",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-success",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/client-success/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/clients",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/clients/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/clients/launch",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/clients/launch/[draftId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/clients/launch/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/command",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/commercial-agreements",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative/brand-kits/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative/campaigns/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative/flyers/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative/social/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/creative/videos/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/design-system/flagship-review",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/events",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/events/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/events/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/executive",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/focus",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/founder",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/founder-intelligence",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/genesis",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/genesis/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/growth",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/infrastructure",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/infrastructure/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/integrations",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/integrations/[provider]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/intelligence",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/junior-creators",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/launch-qa",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/launch-qa/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/money-moves",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/onboarding",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/platform",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/playbooks",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/playbooks/runs/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/portal-access",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reels",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reels/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reels/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reporting",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reporting/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reports",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reports/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reports/branded/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/reports/branded/[id]/preview",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/requests/new",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/research",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/review",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/review-inbox",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/review-inbox/[id]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/review-inbox/[id]/pin-replay",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/settings",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/documents",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/documents/[documentId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/my-clients",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/my-clients/[clientId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/my-time-pay",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/my-work",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/documents",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/documents/[documentId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/documents/templates/[templateId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/documents/templates/new",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/sales-compensation",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/sales-review",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/oversight/workspace-review",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/[leadId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/earnings",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/follow-ups",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/meetings",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/performance",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/relationships",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/sales/resources",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/time",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/welcome",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/work/[workId]",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/staff/wrap-up",
+      "shellTier": "product-staff",
+      "roleHint": "staff",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/strategy",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/timeline",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/timeline/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/today",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-screen",
+      "migrationStatus": "verified",
+      "visualVerified": true
+    },
+    {
+      "path": "/admin/operations/tools/qr-generator",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/upgrade-requests",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/work",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/operations/work/[clientId]",
+      "shellTier": "product-founder-operations",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-screen",
+      "migrationStatus": "verified",
+      "visualVerified": true
+    },
+    {
+      "path": "/admin/sales/activities",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/contracts/[id]",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/conversion/[id]",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/discover",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false,
+      "notes": "ProductSalesPageShell; table uses signature tokens"
+    },
+    {
+      "path": "/admin/sales/forecast",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/leads",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/lifecycle",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/meeting-prep/[leadId]",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/meeting-prep/[leadId]/cheat-sheet",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/partners",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/proposals",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/proposals/[id]",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/proposals/[id]/preview",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/proposals/new",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/sales/templates",
+      "shellTier": "product-sales",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/training",
+      "shellTier": "product-training",
+      "roleHint": "staff, founder",
+      "pageTier": "legacy",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/training/[pathSlug]",
+      "shellTier": "product-training",
+      "roleHint": "staff, founder",
+      "pageTier": "legacy",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/training/[pathSlug]/[lessonSlug]",
+      "shellTier": "product-training",
+      "roleHint": "staff, founder",
+      "pageTier": "legacy",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/work",
+      "shellTier": "product-work",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/work/[workId]",
+      "shellTier": "product-work",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/admin/work/scheduling",
+      "shellTier": "product-work",
+      "roleHint": "founder",
+      "pageTier": "signature-bridge",
+      "migrationStatus": "shell-only",
+      "visualVerified": false
+    },
+    {
+      "path": "/contact",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/contract/[publicToken]",
+      "shellTier": "transactional",
+      "roleHint": "client",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/industries/construction",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/industries/hospitality",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/industries/motorsports",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/insights",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/insights/[slug]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/investment",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/junior-creators",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/junior-creators/leads",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/junior-creators/login",
+      "shellTier": "auth",
+      "roleHint": "unauthenticated",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/os",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/platforms",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/[...slug]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/activate",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/advisor",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/agreement",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/analytics",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/assets",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/calendar",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/calendar/[eventKey]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/calendar/new",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/deliverables",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/executive-review",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/forgot-password",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/inventory",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/inventory/[id]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/inventory/new",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/invoices",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/leads",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/leads/[inquiryKey]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/login",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/meetings",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/onboarding",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/activate",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/book",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/earnings",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/leads",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/leads/[referralKey]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/network",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/playbook",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partner/submit-lead",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partnership",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/partnership/leadership-report",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/portfolio",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/projects",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/reports",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/reports/[id]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/requests",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/reset-password",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/resources",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/security/enroll",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/settings",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/settings/security",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/team",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-health",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-review",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-review/[requestId]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-review/request",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-review/session/[revisionId]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-workspace",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-workspace/[pageSlug]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/website-workspace/requests/[requestId]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/welcome",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/your-space",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/portal/your-space/[slug]",
+      "shellTier": "portal",
+      "roleHint": "client, partner",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/pricing",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/primal-leadership-progress-print",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/privacy-policy",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/proposal/[publicToken]",
+      "shellTier": "transactional",
+      "roleHint": "client",
+      "pageTier": "legacy",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false
+    },
+    {
+      "path": "/services",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/services/[slug]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/showroom/[clientSlug]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/showroom/[clientSlug]/[vehicleSlug]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/start-project",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/terms-and-conditions",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/website-audit",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/website-audit/results/[id]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/work",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    },
+    {
+      "path": "/work/[slug]",
+      "shellTier": "public-site",
+      "roleHint": "public",
+      "pageTier": "legacy",
+      "migrationStatus": "out-of-scope",
+      "visualVerified": false
+    }
+  ]
+}

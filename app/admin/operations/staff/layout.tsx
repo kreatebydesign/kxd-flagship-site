@@ -1,8 +1,11 @@
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
 import { StaffNavProvider } from "@/components/admin/operations/staff/StaffNavContext";
+import { KxdProductStaffAppShell } from "@/components/os/product/KxdProductStaffAppShell";
+import { isProductExperienceActive } from "@/lib/design-system/product-experience-active";
 import { staffActorFromUser } from "@/lib/staff/actor";
 import { actorHasStaffCapability, requireStaffAwarePage } from "@/lib/staff";
 import { resolveStaffSalesExperience } from "@/lib/staff/sales/experience";
+import { resolveStaffProductNavActiveId } from "@/lib/design-system/resolve-product-nav-active";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +32,10 @@ export default async function StaffOperationsLayout({
     ? resolveStaffSalesExperience(actor).shellNavLabel
     : "Sales";
 
-  return (
+  const product = await isProductExperienceActive();
+  const activeId = resolveStaffProductNavActiveId(pathname);
+
+  const body = (
     <StaffNavProvider
       showSalesDevelopmentNav={showSalesDevelopmentNav}
       salesNavLabel={salesNavLabel}
@@ -37,4 +43,12 @@ export default async function StaffOperationsLayout({
       {children}
     </StaffNavProvider>
   );
+
+  if (product) {
+    return (
+      <KxdProductStaffAppShell activeId={activeId}>{body}</KxdProductStaffAppShell>
+    );
+  }
+
+  return body;
 }

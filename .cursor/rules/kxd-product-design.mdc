@@ -1,0 +1,37 @@
+---
+description: KXD OS signature product design — mandatory before UI work
+globs:
+  - app/**/*
+  - components/**/*
+  - design-system/os/product/**/*
+alwaysApply: false
+---
+
+# KXD OS product design (mandatory)
+
+Read **`docs/KXD-PRODUCT-DESIGN-STANDARD.md`** before implementing or modifying KXD OS interfaces.
+
+## Non-negotiables
+
+- Approved reference: tag `kxd-signature-design-approved-20261203` (`d187e100`). **Do not redesign Today or Sales** except shared consolidation, a11y, responsiveness, or verified defects.
+- Canonical CSS: `design-system/os/product/` scoped to `html.kxd-product-experience`.
+- Canonical shells: `KxdProductAppShell`, `KxdProductStaffAppShell`, `AdminProductDocumentLayout`.
+- Brand: neutral light canvas `#F6F6F4`, gold `#C2AA72`, official KXD logo asset in rail.
+- No militaristic product language (Command Center, Mission Control, Opportunity Radar, etc.). See `docs/KXD-OS-PRODUCT-LANGUAGE.md`.
+
+## Architecture
+
+- Do not import `StudioOperationsChrome` or legacy Flagship-only shells into `components/os/product/` or `components/admin/product/`.
+- New admin route groups with their own document root must use `AdminProductDocumentLayout` and import `design-system/os/product/index.css`.
+- Pages inside product shell may use legacy markup temporarily; extend `kxd-product-legacy-bridge.css` instead of inventing parallel themes.
+- `OperationsShell` must respect `ProductShellContext` to avoid double chrome.
+
+## Verification
+
+- Update route matrix: `npm run generate:product-route-coverage`
+- Guardrails: `npm run verify:product-design-guardrails`
+- After shared token/shell changes: `capture:product-foundation-qa` and compare to approved screenshots.
+
+## Honesty
+
+Do not claim application-wide design completion unless `docs/KXD-PRODUCT-ROUTE-COVERAGE.md` shows migrated and verified routes. Passing TypeScript alone does not establish visual quality.

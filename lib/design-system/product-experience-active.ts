@@ -4,8 +4,9 @@ import { cookies } from "next/headers";
 import { isFlagshipDevPreviewEnabled } from "./flagship-preview";
 
 /**
- * Product design reset (Edition 1 isolated preview).
- * Replaces rejected Flagship-dark presentation on founder Today + Sales.
+ * KXD signature product experience (Edition 1).
+ * Canonical presentation for isolated dev and future rollout.
+ * See docs/KXD-PRODUCT-DESIGN-STANDARD.md.
  */
 export async function isProductExperienceActive(): Promise<boolean> {
   if (!isFlagshipDevPreviewEnabled()) return false;

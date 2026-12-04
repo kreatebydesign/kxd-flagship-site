@@ -20,6 +20,7 @@ import { getEditionOperationsNavGroups } from "@/lib/editions/navigation";
 import { StaffSignOutButton } from "@/components/admin/operations/staff/StaffSignOutButton";
 import { useStaffNavContext } from "@/components/admin/operations/staff/StaffNavContext";
 import { useOperationsChromeContext } from "./OperationsChromeContext";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 
 /**
  * Restricted-staff chrome — Portfolio, Relationship Events, and Timeline stay out.
@@ -220,7 +221,12 @@ export function OperationsShellFrame({
  * page props and renders children only so navigation does not remount the sidebar.
  */
 export function OperationsShell(props: OperationsShellProps) {
+  const inProductShell = useProductShellActive();
   const chrome = useOperationsChromeContext();
+
+  if (inProductShell) {
+    return <>{props.children}</>;
+  }
 
   useLayoutEffect(() => {
     if (chrome?.mode !== "layout") return;
