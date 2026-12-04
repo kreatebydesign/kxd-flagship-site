@@ -1,13 +1,19 @@
 import { NextResponse } from "next/server";
-import { requireStaffCapabilityApi } from "@/lib/staff/guard";
+import { requirePayloadAdminApi } from "@/lib/admin/auth";
+import { staffActorFromUser } from "@/lib/staff/actor";
+import { actorHasStaffCapability } from "@/lib/staff/permissions";
 import { clearStaffPreviewCookie } from "@/lib/staff/preview";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST() {
-  const gated = await requireStaffCapabilityApi("admin.preview-staff");
-  if (gated instanceof NextResponse) return gated;
+  const auth = await requirePayloadAdminApi();
+  if (auth instanceof NextResponse) return auth;
+  const operator = staffActorFromUser(auth);
+  if (!operator || !actorHasStaffCapability(operator, "admin.preview-staff")) {
+    return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 403 });
+  }
 
   await clearStaffPreviewCookie();
 

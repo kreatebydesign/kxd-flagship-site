@@ -1,0 +1,85 @@
+import "server-only";
+
+import { redirect } from "next/navigation";
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { staffActorFromUser } from "../actor";
+import {
+  actorHasStaffCapability,
+  isRestrictedStaff,
+  STAFF_HOME_PATH,
+} from "../permissions";
+import { requireStaffAwarePage } from "../guard";
+import { getStaffPreviewSession } from "../preview";
+import type { StaffPreviewSession } from "../types";
+import type { StaffActor } from "../types";
+
+export type StaffSalesPageGate = {
+  user: object;
+  actor: StaffActor;
+  preview: StaffPreviewSession | null;
+  isPreviewReadOnly: boolean;
+};
+
+export const STAFF_SALES_REVIEW_HUB_PATH =
+  "/admin/operations/staff/oversight/sales-review";
+
+/**
+ * Resolves the effective staff actor for sales workspace pages.
+ * Restricted staff use their session. Operators with an active preview cookie
+ * view the previewed teammate's scoped data (read-only APIs).
+ */
+export async function requireStaffSalesPage(
+  returnPath: string,
+): Promise<StaffSalesPageGate> {
+  const user = await requireStaffAwarePage(returnPath);
+  const operator = staffActorFromUser(user);
+  if (!operator) {
+    redirect(STAFF_HOME_PATH);
+  }
+
+  const preview = await getStaffPreviewSession();
+
+  if (isRestrictedStaff(operator)) {
+    if (!actorHasStaffCapability(operator, "staff.sales.read")) {
+      redirect(STAFF_HOME_PATH);
+    }
+    return { user, actor: operator, preview: null, isPreviewReadOnly: false };
+  }
+
+  if (!actorHasStaffCapability(operator, "admin.preview-staff")) {
+    redirect("/admin/sales");
+  }
+
+  if (!preview) {
+    redirect(STAFF_SALES_REVIEW_HUB_PATH);
+  }
+
+  const payload = await getPayload({ config });
+  let staffDoc: object;
+  try {
+    staffDoc = await payload.findByID({
+      collection: "users",
+      id: preview.staffUserId,
+      depth: 0,
+      overrideAccess: true,
+    });
+  } catch {
+    redirect(STAFF_SALES_REVIEW_HUB_PATH);
+  }
+
+  const actor = staffActorFromUser(staffDoc);
+  if (!actor || actor.staffRole === "none") {
+    redirect(STAFF_SALES_REVIEW_HUB_PATH);
+  }
+  if (!actorHasStaffCapability(actor, "staff.sales.read")) {
+    redirect(STAFF_SALES_REVIEW_HUB_PATH);
+  }
+
+  return {
+    user,
+    actor,
+    preview,
+    isPreviewReadOnly: true,
+  };
+}

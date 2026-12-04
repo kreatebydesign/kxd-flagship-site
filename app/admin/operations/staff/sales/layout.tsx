@@ -1,13 +1,7 @@
 import { StaffSalesExperienceProvider } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
-import { staffActorFromUser } from "@/lib/staff/actor";
-import {
-  actorHasStaffCapability,
-  requireStaffAwarePage,
-  STAFF_HOME_PATH,
-} from "@/lib/staff";
-import { redirect } from "next/navigation";
+import { StaffSalesReviewChrome } from "@/components/admin/operations/staff/StaffSalesReviewChrome";
 import { resolveStaffSalesExperience } from "@/lib/staff/sales/experience";
-import { isRestrictedStaff } from "@/lib/staff/permissions";
+import { requireStaffSalesPage } from "@/lib/staff/sales/page-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -16,18 +10,17 @@ export default async function StaffSalesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const user = await requireStaffAwarePage("/admin/operations/staff/sales");
-  const actor = staffActorFromUser(user);
-  if (!actor || !isRestrictedStaff(actor)) {
-    redirect("/admin/sales");
-  }
-  if (!actorHasStaffCapability(actor, "staff.sales.read")) {
-    redirect(STAFF_HOME_PATH);
-  }
-
-  const experience = resolveStaffSalesExperience(actor);
+  const gate = await requireStaffSalesPage("/admin/operations/staff/sales");
+  const experience = resolveStaffSalesExperience(gate.actor);
 
   return (
-    <StaffSalesExperienceProvider experience={experience}>{children}</StaffSalesExperienceProvider>
+    <StaffSalesExperienceProvider experience={experience}>
+      <StaffSalesReviewChrome
+        devReviewMode={process.env.KXD_SALES_DEV_ISOLATED === "1"}
+        isPreviewReadOnly={gate.isPreviewReadOnly}
+        previewLabel={gate.preview?.staffLabel ?? null}
+      />
+      {children}
+    </StaffSalesExperienceProvider>
   );
 }

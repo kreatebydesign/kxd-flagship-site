@@ -1,18 +1,15 @@
 import { redirect } from "next/navigation";
-import { staffActorFromUser } from "@/lib/staff/actor";
-import { requireStaffAwarePage } from "@/lib/staff/guard";
 import { StaffSalesRelationshipsScreen } from "@/components/admin/operations/staff/StaffSalesRelationshipsScreen";
 import { loadStaffSalesList } from "@/lib/staff/sales";
+import { requireStaffSalesPage } from "@/lib/staff/sales/page-gate";
 
 export const dynamic = "force-dynamic";
 
 export default async function StaffSalesRelationshipsPage() {
-  const user = await requireStaffAwarePage("/admin/operations/staff/sales/relationships");
-  const actor = staffActorFromUser(user);
-  if (!actor) redirect("/admin/operations/staff");
-  if (actor.staffRole !== "client_development_specialist") {
+  const gate = await requireStaffSalesPage("/admin/operations/staff/sales/relationships");
+  if (gate.actor.staffRole !== "client_development_specialist") {
     redirect("/admin/operations/staff/sales");
   }
-  const data = await loadStaffSalesList(actor);
+  const data = await loadStaffSalesList(gate.actor);
   return <StaffSalesRelationshipsScreen data={data} />;
 }
