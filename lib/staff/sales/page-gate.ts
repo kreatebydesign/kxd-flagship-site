@@ -13,6 +13,7 @@ import { requireStaffAwarePage } from "../guard";
 import { getStaffPreviewSession } from "../preview";
 import type { StaffPreviewSession } from "../types";
 import type { StaffActor } from "../types";
+import { SALES_VISUAL_REVIEW_HUB_PATH } from "@/lib/sales-intelligence/dev/review-hub";
 
 export type StaffSalesPageGate = {
   user: object;
@@ -21,8 +22,7 @@ export type StaffSalesPageGate = {
   isPreviewReadOnly: boolean;
 };
 
-export const STAFF_SALES_REVIEW_HUB_PATH =
-  "/admin/operations/staff/oversight/sales-review";
+export const STAFF_SALES_REVIEW_HUB_PATH = SALES_VISUAL_REVIEW_HUB_PATH;
 
 /**
  * Resolves the effective staff actor for sales workspace pages.

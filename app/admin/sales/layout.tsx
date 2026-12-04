@@ -4,10 +4,15 @@
 import type { Metadata } from "next";
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
 import { ThemeBootScript } from "@/components/os/ThemeBootScript";
+import { FlagshipPreviewBootScript } from "@/components/os/flagship/FlagshipPreviewBootScript";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
+import "../../../design-system/os/styles/kxd-signature-experience.css";
+import "../../../design-system/os/flagship/index.css";
+import "../../../design-system/os/styles/kxd-signature-v2.css";
 import { StudioOperationsChrome } from "@/components/admin/operations/shared/StudioOperationsChrome";
+import { SalesVisualReviewDevSwitcher } from "@/components/admin/sales/SalesVisualReviewDevSwitcher";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -39,9 +44,13 @@ export default async function SalesLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeBootScript />
+        <FlagshipPreviewBootScript />
       </head>
       <body className="antialiased">
-        <StudioOperationsChrome>{children}</StudioOperationsChrome>
+        <StudioOperationsChrome>
+          <SalesVisualReviewDevSwitcher />
+          {children}
+        </StudioOperationsChrome>
       </body>
     </html>
   );

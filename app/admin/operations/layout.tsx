@@ -11,9 +11,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
 import { ThemeBootScript } from "@/components/os/ThemeBootScript";
+import { FlagshipPreviewBootScript } from "@/components/os/flagship/FlagshipPreviewBootScript";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
+import "../../../design-system/os/flagship/index.css";
 import "../../../design-system/agreement/kxd-agreement-document.css";
 
 export const dynamic = "force-dynamic";
@@ -46,6 +48,7 @@ export default async function OperationsLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeBootScript />
+        <FlagshipPreviewBootScript />
       </head>
       <body className="antialiased">
         {children}

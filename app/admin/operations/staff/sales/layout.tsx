@@ -1,3 +1,5 @@
+import "../../../../../design-system/os/flagship/index.css";
+import { FlagshipPreviewBootstrap } from "@/components/os/flagship/FlagshipPreviewBootstrap";
 import { StaffSalesExperienceProvider } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 import { StaffSalesReviewChrome } from "@/components/admin/operations/staff/StaffSalesReviewChrome";
 import { resolveStaffSalesExperience } from "@/lib/staff/sales/experience";
@@ -15,6 +17,7 @@ export default async function StaffSalesLayout({
 
   return (
     <StaffSalesExperienceProvider experience={experience}>
+      <FlagshipPreviewBootstrap />
       <StaffSalesReviewChrome
         devReviewMode={process.env.KXD_SALES_DEV_ISOLATED === "1"}
         isPreviewReadOnly={gate.isPreviewReadOnly}

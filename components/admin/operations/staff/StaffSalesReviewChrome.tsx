@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SALES_VISUAL_REVIEW_HUB_PATH } from "@/lib/sales-intelligence/dev/review-hub";
 
 export function StaffSalesReviewChrome({
   previewLabel,
@@ -36,8 +37,8 @@ export function StaffSalesReviewChrome({
       {isPreviewReadOnly && previewLabel ? (
         <p className="kxd-os-body" style={{ margin: showDev ? "0.5rem 0 0" : 0 }}>
           Previewing <strong>{previewLabel}</strong> (read-only).{" "}
-          <Link href="/admin/operations/staff/oversight/sales-review" className="kxd-os-link-quiet">
-            Switch role or exit preview
+          <Link href={SALES_VISUAL_REVIEW_HUB_PATH} className="kxd-os-link-quiet">
+            Switch experience (Cathy · Tyler · Founder)
           </Link>
         </p>
       ) : null}

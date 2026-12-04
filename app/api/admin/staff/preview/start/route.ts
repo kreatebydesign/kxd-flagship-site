@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { requirePayloadAdminApi } from "@/lib/admin/auth";
 import { staffActorFromUser } from "@/lib/staff/actor";
-import { requireStaffCapabilityApi } from "@/lib/staff/guard";
+import { actorHasStaffCapability } from "@/lib/staff/permissions";
 import {
   buildStaffPreviewSession,
   setStaffPreviewCookie,
@@ -13,8 +14,13 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const gated = await requireStaffCapabilityApi("admin.preview-staff");
-  if (gated instanceof NextResponse) return gated;
+  const auth = await requirePayloadAdminApi(request);
+  if (auth instanceof NextResponse) return auth;
+  const operator = staffActorFromUser(auth);
+  if (!operator || !actorHasStaffCapability(operator, "admin.preview-staff")) {
+    return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 403 });
+  }
+  const adminUserId = Number(auth.id);
 
   let body: { staffUserId?: number };
   try {
@@ -69,7 +75,7 @@ export async function POST(request: Request) {
   const session = buildStaffPreviewSession({
     staffUserId,
     staffLabel: displayName,
-    adminUserId: gated.actor.userId,
+    adminUserId,
   });
   await setStaffPreviewCookie(session);
 
@@ -83,7 +89,7 @@ export async function POST(request: Request) {
       occurredAt: new Date().toISOString(),
       metadata: {
         staffUserId,
-        adminUserId: gated.actor.userId,
+        adminUserId,
         readOnly: true,
       },
     });

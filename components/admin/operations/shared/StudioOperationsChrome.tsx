@@ -13,6 +13,7 @@ import {
   type OperationsChromeState,
 } from "./OperationsChromeContext";
 import { OperationsShellFrame } from "./OperationsShell";
+import { FlagshipPreviewBootstrap } from "@/components/os/flagship/FlagshipPreviewBootstrap";
 
 function defaultChromeState(pathname: string): OperationsChromeState {
   return {
@@ -45,6 +46,7 @@ export function StudioOperationsChrome({ children }: { children: ReactNode }) {
 
   return (
     <OperationsChromeContext.Provider value={contextValue}>
+      <FlagshipPreviewBootstrap />
       {persistent ? (
         <OperationsShellFrame {...state}>{children}</OperationsShellFrame>
       ) : (

@@ -27,8 +27,7 @@ export function StaffSalesReviewLauncher({ manifest }: { manifest: Manifest | nu
         setError(body.error ?? "Preview could not start.");
         return;
       }
-      router.push(redirectTo);
-      router.refresh();
+      window.location.assign(redirectTo);
     } catch {
       setError("Preview could not start.");
     } finally {
@@ -77,10 +76,30 @@ export function StaffSalesReviewLauncher({ manifest }: { manifest: Manifest | nu
       <button
         type="button"
         className="kxd-os-btn kxd-os-btn--ghost"
+        disabled={!cdsId || busy != null}
+        onClick={() =>
+          cdsId && void startPreview(cdsId, "/admin/operations/staff/sales?experience=flagship")
+        }
+      >
+        Cathy — flagship workspace preview
+      </button>
+      <button
+        type="button"
+        className="kxd-os-btn kxd-os-btn--ghost"
         disabled={!bdsId || busy != null}
         onClick={() => bdsId && void startPreview(bdsId, "/admin/operations/staff/sales")}
       >
         {busy === String(bdsId) ? "Starting…" : "Preview Tyler — Business Development"}
+      </button>
+      <button
+        type="button"
+        className="kxd-os-btn kxd-os-btn--ghost"
+        disabled={!bdsId || busy != null}
+        onClick={() =>
+          bdsId && void startPreview(bdsId, "/admin/operations/staff/sales?experience=flagship")
+        }
+      >
+        Tyler — flagship workspace preview
       </button>
       <button
         type="button"

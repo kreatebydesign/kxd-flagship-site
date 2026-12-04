@@ -10,6 +10,7 @@ import {
   getFounderAdvancedNavGroups,
   isFounderPrimaryNavActive,
 } from "@/lib/admin/founder-hybrid/nav";
+import { FounderNavIcon, useFlagshipExperienceActive } from "@/components/os/flagship";
 
 export interface FounderHybridSidebarNavProps {
   activeId: OperationsNavId;
@@ -18,6 +19,7 @@ export interface FounderHybridSidebarNavProps {
 export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavProps) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const advancedGroups = getFounderAdvancedNavGroups();
+  const flagshipIcons = useFlagshipExperienceActive();
 
   return (
     <div className="kxd-founder-sidebar">
@@ -40,6 +42,7 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
                     .join(" ")}
                   aria-current={isActive ? "page" : undefined}
                 >
+                  {flagshipIcons ? <FounderNavIcon navId={item.id} /> : null}
                   {item.label}
                 </OperatorNavLink>
               </li>

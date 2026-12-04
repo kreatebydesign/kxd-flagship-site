@@ -1,0 +1,18 @@
+/**
+ * Sales flagship preview — consumes shared KXD Flagship foundations.
+ * @see design-system/os/flagship/
+ */
+@import "../flagship/index.css";
+
+html.kxd-signature-v2-experience .kxd-os-page {
+  padding: 0 !important;
+}
+
+html.kxd-signature-v2-experience .kxd-os-shell.kxd-founder-hybrid .kxd-os-app__main {
+  padding: 0 !important;
+}
+
+html.kxd-signature-v2-experience .kxd-os-app__main > div[style*="border: 1px solid rgba(201, 162, 39"] {
+  margin-bottom: 0.5rem !important;
+  padding: 0.45rem 0.75rem !important;
+}
