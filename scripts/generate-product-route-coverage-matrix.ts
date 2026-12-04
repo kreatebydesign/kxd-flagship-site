@@ -7,8 +7,8 @@ import { execSync } from "node:child_process";
 import {
   getRouteArchitecture,
   isProductComposedRoute,
-  isProductVisualVerifiedRoute,
   PRODUCT_COMPOSED_EXACT,
+  resolveVisualVerificationKind,
 } from "../lib/design-system/product-composed-routes";
 
 const APP_ROOT = path.join(process.cwd(), "app");
@@ -28,6 +28,7 @@ type RouteRow = {
   roleHint: string;
   migrationStatus: MigrationStatus;
   visualVerified: boolean;
+  visualVerificationKind: "founder" | "engineering" | "pending" | "excluded";
   notes?: string;
 };
 
@@ -118,6 +119,7 @@ function classifyPage(route: string): RouteRow {
       roleHint: "admin",
       migrationStatus: "excluded",
       visualVerified: false,
+      visualVerificationKind: "excluded",
       notes: "Payload CMS admin UI (not KXD OS product chrome)",
     };
   }
@@ -135,6 +137,7 @@ function classifyPage(route: string): RouteRow {
       roleHint: "public",
       migrationStatus: "excluded",
       visualVerified: false,
+      visualVerificationKind: "excluded",
       notes: "Kreate marketing site — out of KXD OS product unification scope",
     };
   }
@@ -180,15 +183,27 @@ function classifyPage(route: string): RouteRow {
     route.startsWith("/admin/work") ||
     route.startsWith("/admin/training");
 
+  const visualKind =
+    migrationStatus === "excluded"
+      ? ("excluded" as const)
+      : resolveVisualVerificationKind(route, zone);
+
   if (isProductComposedRoute(route, zone)) {
-    migrationStatus = isProductVisualVerifiedRoute(route)
-      ? "composed-verified"
-      : "composed-pending-visual";
-    visualVerified = isProductVisualVerifiedRoute(route);
-    if (!notes) {
-      notes = isBespokeRoute(route)
-        ? "Bespoke product screen"
-        : "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)";
+    if (visualKind === "founder" || visualKind === "engineering") {
+      migrationStatus = "composed-verified";
+      visualVerified = true;
+      notes =
+        visualKind === "founder"
+          ? "Founder-approved signature screen"
+          : "Engineering verified (architecture family sample captures)";
+    } else {
+      migrationStatus = "composed-pending-visual";
+      visualVerified = false;
+      if (!notes) {
+        notes = isBespokeRoute(route)
+          ? "Bespoke product screen"
+          : "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)";
+      }
     }
   } else if (inProductShell) {
     migrationStatus = "shell-only";
@@ -205,6 +220,7 @@ function classifyPage(route: string): RouteRow {
     roleHint,
     migrationStatus,
     visualVerified,
+    visualVerificationKind: visualKind,
     notes,
   };
 }

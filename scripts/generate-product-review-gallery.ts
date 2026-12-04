@@ -9,6 +9,7 @@ const BEFORE_DIR = path.join(ROOT, "storage/qa/product-staff-sales-before");
 const QA_DIRS = [
   path.join(ROOT, "storage/qa/product-foundation-visual"),
   path.join(ROOT, "storage/qa/product-staff-visual"),
+  path.join(ROOT, "storage/qa/product-client-portfolio-cert"),
 ];
 
 function latestDir(parent: string): string | null {

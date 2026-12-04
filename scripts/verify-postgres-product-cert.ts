@@ -1,0 +1,55 @@
+/**
+ * Production Postgres compatibility gate (staging only — never production main).
+ */
+import { execSync } from "node:child_process";
+
+function main(): void {
+  const certify = process.env.KXD_SALES_STAGING_POSTGRES_CERTIFY === "1";
+  const stagingUrl =
+    process.env.KXD_SALES_STAGING_DATABASE_URL?.trim() ||
+    process.env.DATABASE_URI?.trim() ||
+    "";
+
+  if (!certify) {
+    console.log("BLOCKER: Postgres production compatibility not certified in this environment.");
+    console.log("Set KXD_SALES_STAGING_POSTGRES_CERTIFY=1 and KXD_SALES_STAGING_DATABASE_URL to a dedicated staging Neon branch.");
+    process.exit(2);
+  }
+
+  if (!stagingUrl) {
+    console.error("FAIL: KXD_SALES_STAGING_POSTGRES_CERTIFY=1 but no KXD_SALES_STAGING_DATABASE_URL");
+    process.exit(1);
+  }
+
+  if (/br-[a-z0-9-]+-main/i.test(stagingUrl)) {
+    console.error("FAIL: refusing production main branch URL for fixture certification.");
+    process.exit(1);
+  }
+
+  const env = {
+    ...process.env,
+    DATABASE_URI: stagingUrl,
+    DATABASE_URL: stagingUrl,
+    PAYLOAD_SQLITE_PATH: "",
+    KXD_SALES_DEV_ISOLATED: "0",
+  };
+
+  console.log("Postgres staging target: remote-postgres (staging URL provided)");
+
+  const steps = [
+    "npm run migrate:local",
+    "npm run verify:commercial-workflow-e2e",
+    "npm run verify:staff-sales-financial-privacy",
+    "npm run verify:staff-time-authorization",
+    "npm run verify:portal-auth-boundaries",
+  ];
+
+  for (const cmd of steps) {
+    console.log(`\n▶ ${cmd}\n`);
+    execSync(cmd, { stdio: "inherit", env });
+  }
+
+  console.log("\nPASS Postgres staging certification chain completed.");
+}
+
+main();

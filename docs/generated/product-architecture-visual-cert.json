@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-04T11:31:44.824Z",
+  "shotDir": "/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary/.worktrees/feat-sales-intelligence-s1/storage/qa/product-route-certification/2026-12-04T11-21-31-693Z",
+  "engineeringVerifiedArchitectures": [
+    "activity-scheduling",
+    "authentication",
+    "financial-workspace",
+    "form-editor",
+    "other",
+    "overview-dashboard",
+    "portal-experience",
+    "record-detail",
+    "record-directory",
+    "settings-preferences",
+    "signature-screen"
+  ],
+  "note": "Engineering visual verification by architecture family sample — not founder sign-off per route."
+}

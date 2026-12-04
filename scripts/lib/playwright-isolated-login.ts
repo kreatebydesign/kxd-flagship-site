@@ -53,10 +53,14 @@ export async function assertIsolatedStudioExperienceProbe(
 ): Promise<void> {
   const probe = await page.evaluate(() => {
     const html = document.documentElement;
-    const bg = getComputedStyle(html).getPropertyValue("--kxd-os-bg-canvas").trim();
+    const bgTarget = html instanceof Element ? html : document.body;
+    const bg = bgTarget
+      ? getComputedStyle(bgTarget).getPropertyValue("--kxd-os-bg-canvas").trim()
+      : "";
+    const root = html instanceof Element ? html : document.body;
     return {
-      product: html.classList.contains("kxd-product-experience"),
-      flagship: html.classList.contains("kxd-flagship-experience"),
+      product: Boolean(root?.classList.contains("kxd-product-experience")),
+      flagship: Boolean(root?.classList.contains("kxd-flagship-experience")),
       bg,
       isolatedMeta:
         document.querySelector('meta[name="kxd-isolated-dev"]')?.getAttribute("content") ?? null,

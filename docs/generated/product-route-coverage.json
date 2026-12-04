@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-04T09:11:34.094Z",
+  "generatedAt": "2026-12-04T11:31:46.292Z",
   "approvedTag": "kxd-signature-design-approved-20261203",
   "approvedCommit": "d187e100",
   "summary": {
     "totalDiscovered": 215,
     "applicablePages": 187,
-    "composedVerified": 5,
-    "composedPendingVisual": 182,
+    "composedVerified": 126,
+    "composedPendingVisual": 61,
     "shellOnly": 0,
     "unmigrated": 0,
     "excluded": 28,
@@ -31,6 +31,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -41,6 +42,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -51,6 +53,7 @@
       "roleHint": "admin",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Payload CMS admin UI (not KXD OS product chrome)"
     },
     {
@@ -59,9 +62,10 @@
       "zone": "connect",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations",
@@ -69,9 +73,10 @@
       "zone": "founder-operations",
       "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/accounts",
@@ -79,9 +84,10 @@
       "zone": "founder-operations",
       "architecture": "financial-workspace",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/audits",
@@ -89,9 +95,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/audits/[id]/report",
@@ -99,9 +106,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/audits/[id]/report/preview",
@@ -109,9 +117,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/automation",
@@ -119,9 +128,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/brain",
@@ -129,9 +139,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/brief",
@@ -139,9 +150,10 @@
       "zone": "founder-operations",
       "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-command",
@@ -149,9 +161,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]",
@@ -159,9 +172,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]",
@@ -169,9 +183,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-command/[clientId]/direct-agreement/new",
@@ -179,9 +194,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-command/backfill",
@@ -189,9 +205,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-import",
@@ -199,9 +216,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-launch",
@@ -209,9 +227,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-provisioning",
@@ -219,9 +238,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-success",
@@ -229,9 +249,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/client-success/[clientId]",
@@ -239,9 +260,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/clients",
@@ -249,9 +271,10 @@
       "zone": "founder-operations",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/operations/clients/[id]",
@@ -259,9 +282,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/clients/launch",
@@ -269,9 +293,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/clients/launch/[draftId]",
@@ -279,9 +304,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/clients/launch/new",
@@ -289,9 +315,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/command",
@@ -299,9 +326,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/commercial-agreements",
@@ -309,9 +337,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative",
@@ -319,9 +348,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative/brand-kits/new",
@@ -329,9 +359,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative/campaigns/new",
@@ -339,9 +370,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative/flyers/new",
@@ -349,9 +381,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative/social/new",
@@ -359,9 +392,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/creative/videos/new",
@@ -369,9 +403,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/design-system/flagship-review",
@@ -379,9 +414,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/events",
@@ -389,9 +425,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/events/[id]",
@@ -399,9 +436,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/events/new",
@@ -409,9 +447,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/executive",
@@ -419,9 +458,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/focus",
@@ -429,9 +469,10 @@
       "zone": "founder-operations",
       "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/founder",
@@ -439,9 +480,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/founder-intelligence",
@@ -449,9 +491,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/genesis",
@@ -459,9 +502,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/genesis/[id]",
@@ -469,9 +513,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/growth",
@@ -479,9 +524,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/infrastructure",
@@ -489,9 +535,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/infrastructure/[clientId]",
@@ -499,9 +546,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/integrations",
@@ -509,9 +557,10 @@
       "zone": "founder-operations",
       "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/integrations/[provider]",
@@ -519,9 +568,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/intelligence",
@@ -529,9 +579,10 @@
       "zone": "founder-operations",
       "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/junior-creators",
@@ -539,9 +590,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/launch-qa",
@@ -549,9 +601,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/launch-qa/[clientId]",
@@ -559,9 +612,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/money-moves",
@@ -569,9 +623,10 @@
       "zone": "founder-operations",
       "architecture": "financial-workspace",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/onboarding",
@@ -579,9 +634,10 @@
       "zone": "founder-operations",
       "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/platform",
@@ -589,9 +645,10 @@
       "zone": "founder-operations",
       "architecture": "overview-dashboard",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/playbooks",
@@ -599,9 +656,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/playbooks/runs/[id]",
@@ -609,9 +667,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/portal-access",
@@ -619,9 +678,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reels",
@@ -629,9 +689,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reels/[id]",
@@ -639,9 +700,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reels/new",
@@ -649,9 +711,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reporting",
@@ -659,9 +722,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reporting/[clientId]",
@@ -669,9 +733,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reports",
@@ -679,9 +744,10 @@
       "zone": "founder-operations",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reports/[id]",
@@ -689,9 +755,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reports/branded/[id]",
@@ -699,9 +766,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/reports/branded/[id]/preview",
@@ -709,9 +777,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/requests/new",
@@ -719,9 +788,10 @@
       "zone": "founder-operations",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/research",
@@ -729,9 +799,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/review",
@@ -739,9 +810,10 @@
       "zone": "founder-operations",
       "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/review-inbox",
@@ -749,9 +821,10 @@
       "zone": "founder-operations",
       "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/review-inbox/[id]",
@@ -759,9 +832,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/review-inbox/[id]/pin-replay",
@@ -769,9 +843,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/settings",
@@ -779,9 +854,10 @@
       "zone": "founder-operations",
       "architecture": "settings-preferences",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff",
@@ -791,7 +867,8 @@
       "roleHint": "staff",
       "migrationStatus": "composed-verified",
       "visualVerified": true,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/operations/staff/documents",
@@ -799,9 +876,10 @@
       "zone": "staff-operations",
       "architecture": "record-directory",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/documents/[documentId]",
@@ -809,9 +887,10 @@
       "zone": "staff-operations",
       "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/my-clients",
@@ -819,9 +898,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/my-clients/[clientId]",
@@ -829,9 +909,10 @@
       "zone": "staff-operations",
       "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/my-time-pay",
@@ -839,9 +920,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/my-work",
@@ -849,9 +931,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight",
@@ -859,9 +942,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents",
@@ -869,9 +953,10 @@
       "zone": "staff-operations",
       "architecture": "record-directory",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/[documentId]",
@@ -879,9 +964,10 @@
       "zone": "staff-operations",
       "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/templates/[templateId]",
@@ -889,9 +975,10 @@
       "zone": "staff-operations",
       "architecture": "form-editor",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/documents/templates/new",
@@ -899,9 +986,10 @@
       "zone": "staff-operations",
       "architecture": "form-editor",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/sales-compensation",
@@ -909,9 +997,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/sales-review",
@@ -919,9 +1008,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/oversight/workspace-review",
@@ -931,7 +1021,8 @@
       "roleHint": "staff",
       "migrationStatus": "composed-verified",
       "visualVerified": true,
-      "notes": "Bespoke product screen"
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/operations/staff/sales",
@@ -941,7 +1032,8 @@
       "roleHint": "staff",
       "migrationStatus": "composed-verified",
       "visualVerified": true,
-      "notes": "Bespoke product screen"
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/operations/staff/sales/[leadId]",
@@ -949,9 +1041,10 @@
       "zone": "staff-operations",
       "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/earnings",
@@ -959,9 +1052,10 @@
       "zone": "staff-operations",
       "architecture": "financial-workspace",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/follow-ups",
@@ -969,9 +1063,10 @@
       "zone": "staff-operations",
       "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/meetings",
@@ -979,9 +1074,10 @@
       "zone": "staff-operations",
       "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/performance",
@@ -989,9 +1085,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/relationships",
@@ -999,9 +1096,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/sales/resources",
@@ -1009,9 +1107,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/time",
@@ -1019,9 +1118,10 @@
       "zone": "staff-operations",
       "architecture": "activity-scheduling",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/welcome",
@@ -1029,9 +1129,10 @@
       "zone": "staff-operations",
       "architecture": "authentication",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/work/[workId]",
@@ -1039,9 +1140,10 @@
       "zone": "staff-operations",
       "architecture": "record-detail",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/staff/wrap-up",
@@ -1049,9 +1151,10 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/strategy",
@@ -1059,9 +1162,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/timeline",
@@ -1069,9 +1173,10 @@
       "zone": "founder-operations",
       "architecture": "activity-scheduling",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/timeline/[clientId]",
@@ -1079,9 +1184,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/today",
@@ -1091,7 +1197,8 @@
       "roleHint": "founder",
       "migrationStatus": "composed-verified",
       "visualVerified": true,
-      "notes": "Bespoke product screen"
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/operations/tools/qr-generator",
@@ -1099,9 +1206,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/upgrade-requests",
@@ -1109,9 +1217,10 @@
       "zone": "founder-operations",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/work",
@@ -1119,9 +1228,10 @@
       "zone": "founder-operations",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/operations/work/[clientId]",
@@ -1129,9 +1239,10 @@
       "zone": "founder-operations",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales",
@@ -1141,7 +1252,8 @@
       "roleHint": "founder",
       "migrationStatus": "composed-verified",
       "visualVerified": true,
-      "notes": "Bespoke product screen"
+      "visualVerificationKind": "founder",
+      "notes": "Founder-approved signature screen"
     },
     {
       "path": "/admin/sales/activities",
@@ -1149,9 +1261,10 @@
       "zone": "commercial",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/contracts/[id]",
@@ -1159,9 +1272,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/conversion/[id]",
@@ -1169,9 +1283,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/discover",
@@ -1181,6 +1296,7 @@
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Bespoke product screen"
     },
     {
@@ -1189,9 +1305,10 @@
       "zone": "commercial",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/leads",
@@ -1201,6 +1318,7 @@
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Bespoke product screen"
     },
     {
@@ -1209,9 +1327,10 @@
       "zone": "commercial",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/meeting-prep/[leadId]",
@@ -1221,6 +1340,7 @@
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Bespoke product screen"
     },
     {
@@ -1229,9 +1349,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Bespoke product screen"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/partners",
@@ -1239,9 +1360,10 @@
       "zone": "commercial",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/proposals",
@@ -1251,6 +1373,7 @@
       "roleHint": "founder",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Bespoke product screen"
     },
     {
@@ -1259,9 +1382,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/proposals/[id]/preview",
@@ -1269,9 +1393,10 @@
       "zone": "commercial",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/proposals/new",
@@ -1279,9 +1404,10 @@
       "zone": "commercial",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/sales/templates",
@@ -1289,9 +1415,10 @@
       "zone": "commercial",
       "architecture": "form-editor",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/training",
@@ -1299,9 +1426,10 @@
       "zone": "training",
       "architecture": "other",
       "roleHint": "staff, founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/training/[pathSlug]",
@@ -1309,9 +1437,10 @@
       "zone": "training",
       "architecture": "record-detail",
       "roleHint": "staff, founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/training/[pathSlug]/[lessonSlug]",
@@ -1319,9 +1448,10 @@
       "zone": "training",
       "architecture": "record-detail",
       "roleHint": "staff, founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/work",
@@ -1329,9 +1459,10 @@
       "zone": "work-engine",
       "architecture": "record-directory",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/work/[workId]",
@@ -1339,9 +1470,10 @@
       "zone": "work-engine",
       "architecture": "record-detail",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/admin/work/scheduling",
@@ -1349,9 +1481,10 @@
       "zone": "work-engine",
       "architecture": "other",
       "roleHint": "founder",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
     },
     {
       "path": "/contact",
@@ -1361,6 +1494,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1371,6 +1505,7 @@
       "roleHint": "client",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Customer-facing document flow — product-family tokens, no OS rail"
     },
     {
@@ -1381,6 +1516,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1391,6 +1527,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1401,6 +1538,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1411,6 +1549,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1421,6 +1560,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1431,6 +1571,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1441,6 +1582,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1451,6 +1593,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1461,6 +1604,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1471,6 +1615,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1481,6 +1626,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -1491,6 +1637,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1501,6 +1648,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1511,6 +1659,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1521,6 +1670,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1531,6 +1681,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1541,6 +1692,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1551,6 +1703,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1561,6 +1714,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1571,6 +1725,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1581,6 +1736,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1591,6 +1747,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1601,6 +1758,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1611,6 +1769,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1621,6 +1780,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1631,6 +1791,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1641,6 +1802,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1651,6 +1813,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1661,6 +1824,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1671,6 +1835,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1681,6 +1846,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1691,6 +1857,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1701,6 +1868,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1711,6 +1879,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1721,6 +1890,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1731,6 +1901,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1741,6 +1912,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1751,6 +1923,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1761,6 +1934,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1771,6 +1945,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1781,6 +1956,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1791,6 +1967,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1801,6 +1978,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1811,6 +1989,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1821,6 +2000,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1831,6 +2011,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1841,6 +2022,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1851,6 +2033,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1861,6 +2044,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1871,6 +2055,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1881,6 +2066,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1891,6 +2077,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1901,6 +2088,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1911,6 +2099,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1921,6 +2110,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1931,6 +2121,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1941,6 +2132,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1951,6 +2143,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1961,6 +2154,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1971,6 +2165,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1981,6 +2176,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -1991,6 +2187,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -2001,6 +2198,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -2011,6 +2209,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -2021,6 +2220,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -2031,6 +2231,7 @@
       "roleHint": "client, partner",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -2041,6 +2242,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2051,6 +2253,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2061,6 +2264,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2071,6 +2275,7 @@
       "roleHint": "client",
       "migrationStatus": "composed-pending-visual",
       "visualVerified": false,
+      "visualVerificationKind": "pending",
       "notes": "Customer-facing document flow — product-family tokens, no OS rail"
     },
     {
@@ -2081,6 +2286,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2091,6 +2297,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2101,6 +2308,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2111,6 +2319,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2121,6 +2330,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2131,6 +2341,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2141,6 +2352,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2151,6 +2363,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2161,6 +2374,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
@@ -2171,6 +2385,7 @@
       "roleHint": "public",
       "migrationStatus": "excluded",
       "visualVerified": false,
+      "visualVerificationKind": "excluded",
       "notes": "Kreate marketing site — out of KXD OS product unification scope"
     }
   ]

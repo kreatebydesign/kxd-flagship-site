@@ -10,6 +10,7 @@ const OUT = path.join(ROOT, "storage/qa/product-route-certification");
 fs.mkdirSync(OUT, { recursive: true });
 
 const steps: { name: string; cmd: string }[] = [
+  { name: "ensure-product-certification-fixtures", cmd: "npm run ensure:product-certification-fixtures" },
   { name: "generate-product-route-coverage", cmd: "npm run generate:product-route-coverage" },
   { name: "tsc", cmd: "npx tsc --noEmit" },
   { name: "product-design-guardrails", cmd: "npm run verify:product-design-guardrails" },
@@ -27,9 +28,20 @@ const steps: { name: string; cmd: string }[] = [
   { name: "portal-auth-boundaries", cmd: "npm run verify:portal-auth-boundaries" },
   { name: "staff-time-authorization", cmd: "npm run verify:staff-time-authorization" },
   { name: "product-applicable-routes", cmd: "npm run verify:product-applicable-routes" },
+  {
+    name: "generate-product-architecture-visual-cert",
+    cmd: "npm run generate:product-architecture-visual-cert",
+  },
+  { name: "generate-product-route-coverage-final", cmd: "npm run generate:product-route-coverage" },
+  { name: "postgres-product-cert", cmd: "npm run verify:postgres-product-cert" },
 ];
 
-const results: Array<{ name: string; ok: boolean; error?: string }> = [];
+const results: Array<{
+  name: string;
+  ok: boolean;
+  error?: string;
+  externalBlocker?: boolean;
+}> = [];
 
 for (const step of steps) {
   process.stdout.write(`\n▶ ${step.name}\n`);
@@ -45,6 +57,17 @@ for (const step of steps) {
     results.push({ name: step.name, ok: true });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
+    const status =
+      e && typeof e === "object" && "status" in e ? Number((e as { status: number }).status) : 1;
+    if (step.name === "postgres-product-cert" && status === 2) {
+      results.push({
+        name: step.name,
+        ok: false,
+        error: "Staging Postgres not configured (production compatibility blocker)",
+        externalBlocker: true,
+      });
+      continue;
+    }
     results.push({ name: step.name, ok: false, error: msg });
   }
 }
@@ -54,9 +77,15 @@ const payload = {
   commit: execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(),
   results,
   pass: results.every((r) => r.ok),
+  externalBlockers: results.filter(
+    (r) => "externalBlocker" in r && (r as { externalBlocker?: boolean }).externalBlocker,
+  ),
 };
 
 fs.writeFileSync(path.join(OUT, "cert-run.json"), JSON.stringify(payload, null, 2));
 console.log("\n", JSON.stringify(payload, null, 2));
 
-if (!payload.pass) process.exit(1);
+const hardFail = results.some(
+  (r) => !r.ok && !("externalBlocker" in r && (r as { externalBlocker?: boolean }).externalBlocker),
+);
+if (hardFail) process.exit(1);

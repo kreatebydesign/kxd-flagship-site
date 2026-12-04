@@ -1,6 +1,8 @@
 /**
  * Composed route registry — bespoke screens + canonical primitive coverage.
  */
+import fs from "node:fs";
+import path from "node:path";
 import {
   CANONICAL_PRIMITIVE_ZONES,
   resolveProductPageArchitecture,
@@ -25,7 +27,33 @@ export const PRODUCT_VISUAL_VERIFIED = new Set([
   "/admin/operations/staff",
   "/admin/operations/staff/sales",
   "/admin/operations/staff/oversight/workspace-review",
+  "/admin/operations/clients",
 ]);
+
+/** Architecture families with engineering visual verification (sample captures + smoke). */
+export function loadEngineeringVerifiedArchitectures(): Set<ProductPageArchitecture> {
+  try {
+    const file = path.join(process.cwd(), "docs/generated/product-architecture-visual-cert.json");
+    if (!fs.existsSync(file)) return new Set();
+    const data = JSON.parse(fs.readFileSync(file, "utf8")) as {
+      engineeringVerifiedArchitectures?: ProductPageArchitecture[];
+    };
+    return new Set(data.engineeringVerifiedArchitectures ?? []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function isFounderVisualVerifiedRoute(path: string): boolean {
+  return PRODUCT_VISUAL_VERIFIED.has(path);
+}
+
+export function isEngineeringArchitectureVerifiedRoute(path: string, zone?: string): boolean {
+  if (!zone || !CANONICAL_PRIMITIVE_ZONES.has(zone)) return false;
+  if (isBespokeComposedRoute(path)) return false;
+  const arch = getRouteArchitecture(path);
+  return loadEngineeringVerifiedArchitectures().has(arch);
+}
 
 export function isBespokeComposedRoute(path: string): boolean {
   if (PRODUCT_COMPOSED_EXACT.has(path)) return true;
@@ -56,6 +84,15 @@ export function getRouteArchitecture(path: string): ProductPageArchitecture {
 
 export function isProductVisualVerifiedRoute(path: string): boolean {
   return PRODUCT_VISUAL_VERIFIED.has(path);
+}
+
+export function resolveVisualVerificationKind(
+  path: string,
+  zone?: string,
+): "founder" | "engineering" | "pending" {
+  if (isFounderVisualVerifiedRoute(path)) return "founder";
+  if (isEngineeringArchitectureVerifiedRoute(path, zone)) return "engineering";
+  return "pending";
 }
 
 export { CANONICAL_PRIMITIVE_ZONES };
