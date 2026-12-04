@@ -36,7 +36,22 @@ export default async function StaffOperationsLayout({
   const product = await isProductExperienceActive();
   const activeId = resolveStaffProductNavActiveId(pathname);
 
-  const body = (
+  if (product) {
+    const timeZone = await resolveRequestTimezone();
+    const dateDisplay = formatDisplayDate(new Date(), timeZone);
+    return (
+      <StaffNavProvider
+        showSalesDevelopmentNav={showSalesDevelopmentNav}
+        salesNavLabel={salesNavLabel}
+      >
+        <KxdProductStaffAppShell activeId={activeId} dateDisplay={dateDisplay}>
+          {children}
+        </KxdProductStaffAppShell>
+      </StaffNavProvider>
+    );
+  }
+
+  return (
     <StaffNavProvider
       showSalesDevelopmentNav={showSalesDevelopmentNav}
       salesNavLabel={salesNavLabel}
@@ -44,16 +59,4 @@ export default async function StaffOperationsLayout({
       {children}
     </StaffNavProvider>
   );
-
-  if (product) {
-    const timeZone = await resolveRequestTimezone();
-    const dateDisplay = formatDisplayDate(new Date(), timeZone);
-    return (
-      <KxdProductStaffAppShell activeId={activeId} dateDisplay={dateDisplay}>
-        {body}
-      </KxdProductStaffAppShell>
-    );
-  }
-
-  return body;
 }

@@ -1,7 +1,8 @@
 "use client";
 
+import { OpsEmpty, OpsSectionHead } from "@/components/admin/operations/shared/OpsBriefing";
 import { StaffSalesSectionPage } from "@/components/admin/operations/staff/StaffSalesSectionPage";
-import { OpsListRow, OpsSectionHead } from "@/components/admin/operations/shared/OpsBriefing";
+import { ProductRow } from "@/components/os/product/ProductRow";
 import type { StaffSalesListData } from "@/lib/staff/sales/types";
 
 export function StaffSalesFollowUpsScreen({ data }: { data: StaffSalesListData }) {
@@ -16,16 +17,15 @@ export function StaffSalesFollowUpsScreen({ data }: { data: StaffSalesListData }
     >
       <OpsSectionHead label="Your follow-up queue" count={queue.length} />
       {queue.length === 0 ? (
-        <p>You are caught up on follow-ups in your assigned prospects.</p>
+        <OpsEmpty message="You are caught up on follow-ups in your assigned prospects." />
       ) : (
         queue.map((row) => (
-          <OpsListRow key={row.id} href={row.href}>
-            <p className="kxd-os-ops-list-row__title">{row.companyName}</p>
-            <p className="kxd-os-meta">
-              {row.nextActionLabel}
-              {row.attentionLabel ? ` · ${row.attentionLabel}` : ""}
-            </p>
-          </OpsListRow>
+          <ProductRow
+            key={row.id}
+            href={row.href}
+            title={row.companyName}
+            meta={`${row.nextActionLabel}${row.attentionLabel ? ` · ${row.attentionLabel}` : ""}`}
+          />
         ))
       )}
     </StaffSalesSectionPage>
