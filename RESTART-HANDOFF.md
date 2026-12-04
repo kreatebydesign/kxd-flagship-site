@@ -9,7 +9,7 @@
 |------|--------|
 | Absolute path | `/Users/kxd/Desktop/!WORKSPACE/Kreate by Design/04-Website/kxd-os-primary` |
 | Branch | `chore/payroll-release-20261201` |
-| Latest commit | See `git log -1` after checkpoint commit |
+| Latest commit | `16e668fc78423e276d86388ec51f4c767f3d6fa0` |
 | Remote | `origin` → `github.com/kreatebydesign/kxd-flagship-site.git` (**not pushed**) |
 
 ## Development server
@@ -71,5 +71,5 @@ http://localhost:3000/admin/operations/client-command/1/commercial/strategic-agr
 ## Processes at checkpoint
 
 - Main workspace: no active `next build` or root `next dev` detected before restart prep.
-- Worktree sales-intelligence dev/cert processes: **SIGTERM sent** before restart.
+- Worktree sales-intelligence dev/cert processes: stopped (no matching PIDs at final check).
 - No Git push, merge, deploy, or production DB changes performed.
