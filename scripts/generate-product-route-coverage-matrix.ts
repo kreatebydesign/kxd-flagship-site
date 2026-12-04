@@ -51,6 +51,18 @@ const PUBLIC_MARKETING_PREFIXES = [
   "/studio",
 ] as const;
 
+/** Marketing / public-site pages outside KXD OS product chrome (explicit reconcile). */
+const PUBLIC_MARKETING_EXACT = new Set([
+  "/os",
+  "/platforms",
+  "/pricing",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/start-project",
+  "/website-audit",
+  "/primal-leadership-progress-print",
+]);
+
 function normalizeRouteFromPageFile(file: string): string {
   const rel = path.relative(APP_ROOT, file).replace(/\/page\.tsx$/, "");
   const segments = rel.split(path.sep).filter((s) => s && !s.startsWith("("));
@@ -110,7 +122,11 @@ function classifyPage(route: string): RouteRow {
     };
   }
 
-  if (isPublicMarketing(route)) {
+  if (
+    isPublicMarketing(route) ||
+    PUBLIC_MARKETING_EXACT.has(route) ||
+    route.startsWith("/website-audit/")
+  ) {
     return {
       path: route,
       kind: "excluded",

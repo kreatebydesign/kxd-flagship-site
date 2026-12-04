@@ -1,6 +1,6 @@
 # KXD OS product route coverage matrix
 
-Generated: 2026-12-04T08:25:52.107Z
+Generated: 2026-12-04T09:11:34.094Z
 
 Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e100`).
 
@@ -9,12 +9,12 @@ Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e1
 | Category | Count |
 |----------|------:|
 | Page routes discovered | 215 |
-| Legitimately excluded (marketing, Payload CMS) | 19 |
-| Applicable product pages | 196 |
-| **Composed + founder verified** | 2 |
-| **Composed, pending visual QA** | 185 |
+| Legitimately excluded (marketing, Payload CMS) | 28 |
+| Applicable product pages | 187 |
+| **Composed + founder verified** | 5 |
+| **Composed, pending visual QA** | 182 |
 | Shell-only (bridge CSS — transitional) | 0 |
-| Unmigrated | 9 |
+| Unmigrated | 0 |
 | API route handlers (non-visual) | 365 |
 
 Reconciliation: 215 classified rows = 215 pages.
@@ -109,7 +109,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/operations/review-inbox/[id]` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/review-inbox/[id]/pin-replay` | founder-operations | record-detail | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/settings` | founder-operations | settings-preferences | founder | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/admin/operations/staff` | staff-operations | overview-dashboard | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
+| `/admin/operations/staff` | staff-operations | overview-dashboard | staff | composed-verified | yes | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/documents` | staff-operations | record-directory | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/documents/[documentId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/my-clients` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
@@ -123,8 +123,8 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/operations/staff/oversight/documents/templates/new` | staff-operations | form-editor | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/oversight/sales-compensation` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/oversight/sales-review` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/admin/operations/staff/oversight/workspace-review` | staff-operations | other | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/admin/operations/staff/sales` | staff-operations | overview-dashboard | staff | composed-pending-visual | no | Bespoke product screen |
+| `/admin/operations/staff/oversight/workspace-review` | staff-operations | other | staff | composed-verified | yes | Bespoke product screen |
+| `/admin/operations/staff/sales` | staff-operations | overview-dashboard | staff | composed-verified | yes | Bespoke product screen |
 | `/admin/operations/staff/sales/[leadId]` | staff-operations | record-detail | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/sales/earnings` | staff-operations | financial-workspace | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/admin/operations/staff/sales/follow-ups` | staff-operations | activity-scheduling | staff | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
@@ -177,8 +177,8 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/junior-creators` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/junior-creators/leads` | public-marketing | record-directory | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/junior-creators/login` | public-marketing | authentication | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/os` | other | other | mixed | unmigrated | no |  |
-| `/platforms` | other | other | mixed | unmigrated | no |  |
+| `/os` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/platforms` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/portal` | client-portal | other | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/portal/[...slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/portal/activate` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
@@ -234,24 +234,25 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/portal/welcome` | client-portal | authentication | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/portal/your-space` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/portal/your-space/[slug]` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
-| `/pricing` | other | other | mixed | unmigrated | no |  |
-| `/primal-leadership-progress-print` | other | other | mixed | unmigrated | no |  |
-| `/privacy-policy` | other | other | mixed | unmigrated | no |  |
+| `/pricing` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/primal-leadership-progress-print` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/privacy-policy` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/proposal/[publicToken]` | transactional | transactional-document | client | composed-pending-visual | no | Customer-facing document flow — product-family tokens, no OS rail |
 | `/services` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/services/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/showroom/[clientSlug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/showroom/[clientSlug]/[vehicleSlug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
-| `/start-project` | other | other | mixed | unmigrated | no |  |
-| `/terms-and-conditions` | other | other | mixed | unmigrated | no |  |
-| `/website-audit` | other | other | mixed | unmigrated | no |  |
-| `/website-audit/results/[id]` | other | record-detail | mixed | unmigrated | no |  |
+| `/start-project` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/terms-and-conditions` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/website-audit` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
+| `/website-audit/results/[id]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/work` | public-marketing | record-directory | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/work/[slug]` | public-marketing | record-detail | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 
 ## Composed route registry
 
 ```
+/admin/operations/staff/oversight/workspace-review
 /admin/operations/staff/sales
 /admin/operations/today
 /admin/sales

@@ -14,6 +14,7 @@ export const PRODUCT_COMPOSED_EXACT = new Set([
   "/admin/sales/leads",
   "/admin/sales/proposals",
   "/admin/operations/staff/sales",
+  "/admin/operations/staff/oversight/workspace-review",
 ]);
 
 export const PRODUCT_COMPOSED_PREFIXES = ["/admin/sales/meeting-prep/"] as const;
@@ -21,6 +22,9 @@ export const PRODUCT_COMPOSED_PREFIXES = ["/admin/sales/meeting-prep/"] as const
 export const PRODUCT_VISUAL_VERIFIED = new Set([
   "/admin/operations/today",
   "/admin/sales",
+  "/admin/operations/staff",
+  "/admin/operations/staff/sales",
+  "/admin/operations/staff/oversight/workspace-review",
 ]);
 
 export function isBespokeComposedRoute(path: string): boolean {

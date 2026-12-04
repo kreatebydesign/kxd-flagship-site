@@ -1,19 +1,20 @@
 {
-  "generatedAt": "2026-12-04T08:25:52.107Z",
+  "generatedAt": "2026-12-04T09:11:34.094Z",
   "approvedTag": "kxd-signature-design-approved-20261203",
   "approvedCommit": "d187e100",
   "summary": {
     "totalDiscovered": 215,
-    "applicablePages": 196,
-    "composedVerified": 2,
-    "composedPendingVisual": 185,
+    "applicablePages": 187,
+    "composedVerified": 5,
+    "composedPendingVisual": 182,
     "shellOnly": 0,
-    "unmigrated": 9,
-    "excluded": 19,
+    "unmigrated": 0,
+    "excluded": 28,
     "reconciled": 215,
     "apiRouteHandlers": 365
   },
   "composedRegistry": [
+    "/admin/operations/staff/oversight/workspace-review",
     "/admin/operations/staff/sales",
     "/admin/operations/today",
     "/admin/sales",
@@ -788,8 +789,8 @@
       "zone": "staff-operations",
       "architecture": "overview-dashboard",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
       "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
@@ -928,9 +929,9 @@
       "zone": "staff-operations",
       "architecture": "other",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
-      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "notes": "Bespoke product screen"
     },
     {
       "path": "/admin/operations/staff/sales",
@@ -938,8 +939,8 @@
       "zone": "staff-operations",
       "architecture": "overview-dashboard",
       "roleHint": "staff",
-      "migrationStatus": "composed-pending-visual",
-      "visualVerified": false,
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
       "notes": "Bespoke product screen"
     },
     {
@@ -1464,21 +1465,23 @@
     },
     {
       "path": "/os",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/platforms",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/portal",
@@ -2032,30 +2035,33 @@
     },
     {
       "path": "/pricing",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/primal-leadership-progress-print",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/privacy-policy",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/proposal/[publicToken]",
@@ -2109,39 +2115,43 @@
     },
     {
       "path": "/start-project",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/terms-and-conditions",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/website-audit",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "other",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/website-audit/results/[id]",
-      "kind": "page",
-      "zone": "other",
+      "kind": "excluded",
+      "zone": "public-marketing",
       "architecture": "record-detail",
-      "roleHint": "mixed",
-      "migrationStatus": "unmigrated",
-      "visualVerified": false
+      "roleHint": "public",
+      "migrationStatus": "excluded",
+      "visualVerified": false,
+      "notes": "Kreate marketing site — out of KXD OS product unification scope"
     },
     {
       "path": "/work",
