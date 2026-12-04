@@ -1,7 +1,7 @@
 # KXD One of one — consolidated founder review
 
 **Branch:** `feat/sales-intelligence-s1`  
-**Checkpoint:** see `git log -1 --oneline` (after batches A–G engineering pass)  
+**Checkpoint:** `f88d9d76` — `feat(kxd-os): verify isolated Flagship default and sales workspace shell`  
 **Parent:** `1c012c94`  
 **Your visual sign-off:** requested — engineering gates below are met for isolated review  
 
