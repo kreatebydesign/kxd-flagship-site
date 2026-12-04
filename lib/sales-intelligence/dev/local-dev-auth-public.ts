@@ -12,7 +12,7 @@ export function getLocalDevAuthPublicHint() {
     credentialsFilePath:
       process.env.KXD_SALES_DEV_CREDENTIALS_PATH?.trim() ||
       "/tmp/kxd-sales-intelligence-dev-credentials.json",
-    reviewHubPath: "/admin/operations/staff/oversight/sales-review",
+    reviewHubPath: "/admin/operations/staff/oversight/workspace-review",
     databaseLabel: "Isolated SQLite (sales intelligence worktree only)",
   };
 }

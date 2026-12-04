@@ -38,7 +38,7 @@ export function StaffSalesReviewChrome({
         <p className="kxd-os-body" style={{ margin: showDev ? "0.5rem 0 0" : 0 }}>
           Previewing <strong>{previewLabel}</strong> (read-only).{" "}
           <Link href={SALES_VISUAL_REVIEW_HUB_PATH} className="kxd-os-link-quiet">
-            Switch experience (Cathy · Tyler · Founder)
+            Workspace Review
           </Link>
         </p>
       ) : null}

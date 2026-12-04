@@ -639,6 +639,86 @@
   font-weight: 500;
 }
 
+/* Sales workspace */
+html.kxd-flagship-experience .kxd-sales-page-shell {
+  max-width: var(--kxd-flagship-content-max, 1120px);
+  margin: 0 auto;
+  padding: 0 1.25rem 2.5rem;
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell__eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kxd-flagship-muted);
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell__title {
+  margin: 0.35rem 0 0;
+  font-family: var(--kxd-flagship-font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  color: var(--kxd-flagship-ink);
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell__lead {
+  margin: 0.65rem 0 0;
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--kxd-flagship-platinum);
+}
+
+html.kxd-flagship-experience .kxd-sales-subnav {
+  margin-top: 1.25rem;
+  border-bottom: 1px solid var(--kxd-flagship-line-soft);
+}
+
+html.kxd-flagship-experience .kxd-sales-subnav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0.65rem;
+}
+
+html.kxd-flagship-experience .kxd-sales-subnav__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--kxd-flagship-muted);
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+html.kxd-flagship-experience .kxd-sales-subnav__link:hover {
+  color: var(--kxd-flagship-platinum);
+}
+
+html.kxd-flagship-experience .kxd-sales-subnav__link.is-active {
+  color: var(--kxd-flagship-ink);
+  border-bottom-color: var(--kxd-flagship-gold);
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell__body {
+  margin-top: 1.5rem;
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell .kxd-os-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+html.kxd-flagship-experience .kxd-sales-page-shell .kxd-os-table th,
+html.kxd-flagship-experience .kxd-sales-page-shell .kxd-os-table td {
+  padding: 0.55rem 0.5rem;
+  border-bottom: 1px solid var(--kxd-flagship-line-soft);
+  text-align: left;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.kxd-flagship-experience * {
     transition: none !important;

@@ -6,6 +6,7 @@ import { OperationsPageHero } from "@/components/admin/operations/shared/Operati
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import type { SalesWorkspaceData } from "@/lib/sales/workspace";
 import { OpportunityCard } from "./OpportunityCard";
+import { SalesWorkspaceSubnav } from "./SalesWorkspaceSubnav";
 import { fmtMoney } from "./shared";
 
 export function PipelineScreen({
@@ -40,9 +41,10 @@ export function PipelineScreen({
       <KxdPage>
         <OperationsPageHero
           eyebrow="Sales"
-          title="Pipeline"
-          lead="Who needs you, what happened, what happens next, and when to act."
+          title="Overview"
+          lead="What needs your attention, what changed, and what to do next."
         />
+        <SalesWorkspaceSubnav />
 
         <KxdSection className="kxd-os-operations-section">
           <p className="kxd-os-section__label" style={{ marginBottom: "0.85rem" }}>
@@ -73,8 +75,8 @@ export function PipelineScreen({
               </p>
             </div>
             <div style={{ display: "flex", gap: "0.5rem" }}>
-              <Link href="/admin/operations/research" className="kxd-os-btn kxd-os-btn--ghost">
-                Research Desk
+              <Link href="/admin/sales/discover" className="kxd-os-btn kxd-os-btn--ghost">
+                Discover
               </Link>
               <Link href="/admin/sales/partners" className="kxd-os-btn kxd-os-btn--ghost">
                 Partners

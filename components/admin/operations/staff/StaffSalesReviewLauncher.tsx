@@ -61,8 +61,8 @@ export function StaffSalesReviewLauncher({ manifest }: { manifest: Manifest | nu
   return (
     <div className="kxd-os-form-stack" style={{ maxWidth: 520 }}>
       <p className="kxd-os-meta">
-        Log in as founder, then use preview to view Cathy or Tyler sales workspaces without
-        signing out. Preview is read-only.
+        Sign in as founder, then preview Cathy or Tyler workspaces without signing out. Preview is
+        read-only.
       </p>
       {error ? <p className="kxd-os-meta">{error}</p> : null}
       <button
@@ -113,7 +113,7 @@ export function StaffSalesReviewLauncher({ manifest }: { manifest: Manifest | nu
       <p className="kxd-os-meta">Direct routes (after preview or staff login)</p>
       <ul className="kxd-os-meta">
         <li>
-          <a href="/admin/sales">Founder sales dashboard</a>
+          <a href="/admin/sales">Sales overview</a>
         </li>
         <li>
           <a href="/admin/operations/staff/sales">Staff sales overview</a>
@@ -129,7 +129,7 @@ export function StaffSalesReviewLauncher({ manifest }: { manifest: Manifest | nu
           </li>
         ) : null}
         <li>
-          <a href="/admin/sales/discover">Opportunity Radar</a>
+          <a href="/admin/sales/discover">Discover</a>
         </li>
       </ul>
     </div>

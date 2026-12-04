@@ -1,68 +1,63 @@
 /**
  * Verifies isolated dev serves Flagship canvas without manual preview cookies.
+ * Includes direct navigation, refresh, and staff session probes.
  */
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import {
+  assertFlagshipRuntimeProbe,
+  loadIsolatedDevCreds,
+  loginIsolatedAdmin,
+} from "./lib/playwright-isolated-login.ts";
 
 const BASE = process.env.QA_BASE_URL?.trim() || "http://localhost:3001";
-const CREDS_PATH =
-  process.env.KXD_SALES_DEV_CREDENTIALS_PATH?.trim() ||
-  "/tmp/kxd-sales-intelligence-dev-credentials.json";
 
-type CredFile = {
-  credentials: { founder: { email: string; password: string } };
-};
+const FOUNDER_PATHS = [
+  "/admin/operations/today",
+  "/admin/sales",
+  "/admin/sales/discover",
+  "/admin/sales/leads",
+  "/admin/operations/staff/oversight/workspace-review",
+] as const;
 
 async function main(): Promise<void> {
-  const fs = await import("node:fs");
-  const raw = fs.readFileSync(CREDS_PATH, "utf8");
-  const creds = JSON.parse(raw) as CredFile;
-
+  const creds = loadIsolatedDevCreds();
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext();
   const page = await context.newPage();
   page.setDefaultTimeout(90_000);
 
-  await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded", timeout: 90_000 });
-  await page.locator('input[name="email"], input[type="email"]').first().fill(creds.credentials.founder.email);
-  await page.locator('input[name="password"], input[type="password"]').first().fill(creds.credentials.founder.password);
-  await page.locator('button[type="submit"]').first().click({ force: true });
-  await page.waitForURL((url) => !url.pathname.includes("/admin/login"), { timeout: 90_000 });
+  await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+  await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.founder);
 
-  const cookies = await context.cookies();
+  const previewCookies = (await context.cookies()).filter((c) =>
+    c.name.includes("flagship"),
+  );
   assert.equal(
-    cookies.some((c) => c.name === "kxd_flagship_preview"),
+    previewCookies.some((c) => c.name === "kxd_flagship_preview" && c.value === "1"),
     false,
-    "fresh session must not require preview cookie",
+    "fresh session must not depend on kxd_flagship_preview=1",
   );
 
-  for (const path of [
-    "/admin/operations/today",
-    "/admin/sales",
-    "/admin/sales/discover",
-    "/admin/operations/staff/oversight/workspace-review",
-  ]) {
-    const res = await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded" });
-    const finalUrl = page.url();
-    const probe = await page.evaluate(() => {
-      const html = document.documentElement;
-      const bg = getComputedStyle(html).getPropertyValue("--kxd-os-bg-canvas").trim();
-      const flagship = html.classList.contains("kxd-flagship-experience");
-      const isolatedMeta =
-        document.querySelector('meta[name="kxd-isolated-dev"]')?.getAttribute("content") ?? null;
-      return { flagship, bg, isolatedMeta, className: html.className };
-    });
-    assert.equal(
-      probe.flagship,
-      true,
-      `${path} should have kxd-flagship-experience without cookie (url=${finalUrl}, status=${res?.status()}, class="${probe.className}", isolatedMeta=${probe.isolatedMeta})`,
-    );
-    assert.notEqual(probe.bg, "#f5f1e8", `${path} should not use classic cream canvas`);
-    assert.notEqual(probe.bg, "", `${path} should define canvas token`);
+  for (const path of FOUNDER_PATHS) {
+    await page.goto(`${BASE}${path}`, { waitUntil: "domcontentloaded", timeout: 90_000 });
+    assert.match(page.url(), new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `${path} should load`);
+    await assertFlagshipRuntimeProbe(page, path);
   }
 
+  await page.goto(`${BASE}/admin/operations/today`, { waitUntil: "domcontentloaded" });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await assertFlagshipRuntimeProbe(page, "/admin/operations/today (refresh)");
+
+  await context.clearCookies();
+  await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.cds);
+  await page.goto(`${BASE}/admin/operations/staff/sales`, {
+    waitUntil: "domcontentloaded",
+  });
+  await assertFlagshipRuntimeProbe(page, "/admin/operations/staff/sales (CDS)");
+
   await browser.close();
-  console.log("PASS flagship runtime default (no preview cookie)");
+  console.log("PASS flagship runtime default (API login, refresh, staff)");
 }
 
 main().catch((err) => {

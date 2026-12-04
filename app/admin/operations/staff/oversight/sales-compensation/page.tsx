@@ -23,28 +23,40 @@ export default async function SalesCompensationOversightPage() {
   const draft = COMPENSATION_TEMPLATE_CATHY_LUNGER_DRAFT;
 
   return (
-    <div className="kxd-os-page kxd-os-page--ops" style={{ padding: "2rem", maxWidth: 720 }}>
+    <div className="kxd-os-page kxd-flagship-review-page" style={{ padding: "2rem", maxWidth: 720 }}>
       <p className="kxd-os-meta">
-        <Link href="/admin/operations" className="kxd-os-link-quiet">
-          Operations
+        <Link href="/admin/operations/staff/oversight" className="kxd-os-link-quiet">
+          Staff oversight
         </Link>
       </p>
-      <h1 style={{ marginTop: "0.5rem" }}>Sales compensation onboarding</h1>
-      <p>Founder-controlled draft agreements. Nothing here activates payroll or creates accounts.</p>
-      <section style={{ marginTop: "1.5rem", padding: "1rem", border: "1px solid var(--kxd-os-border-subtle, #333)", borderRadius: 8 }}>
-        <h2 style={{ marginTop: 0 }}>{draft.label}</h2>
-        <p className="kxd-os-meta">Status: {draft.status}</p>
-        <ul>
+      <h1 style={{ marginTop: "0.5rem" }}>Team compensation</h1>
+      <p className="kxd-flagship-review-hub__lede">
+        Draft agreements for review. Nothing here activates payroll or creates production accounts.
+        Scoreboard points remain separate from wages.
+      </p>
+      <section className="kxd-flagship-panel" style={{ marginTop: "1.5rem" }}>
+        <h2 className="kxd-flagship-subtitle">{draft.label}</h2>
+        <p className="kxd-flagship-secondary-line">Status: {draft.status}</p>
+        <ul className="kxd-flagship-review-hub__links">
           <li>Hourly rate: {formatUsd(draft.hourlyRateCents)}</li>
           <li>Planned monthly hours: {draft.plannedMonthlyHours}</li>
           <li>Monthly base target: {formatUsd(draft.hourlyRateCents * draft.plannedMonthlyHours)}</li>
           <li>Payroll cadence: {draft.payrollCadence}</li>
-          <li>Commission: {draft.commissionPercentEligibleCollected}% of eligible attributed collected project revenue</li>
-          <li>Qualified attended meeting bonus: {formatUsd(draft.qualifiedMeetingBonusCents)}</li>
+          <li>
+            Commission: {draft.commissionPercentEligibleCollected}% of eligible attributed collected
+            project revenue
+          </li>
+          <li>
+            Qualified attended meeting bonus: {formatUsd(draft.qualifiedMeetingBonusCents)} (payroll,
+            not scoreboard points)
+          </li>
           <li>Initial performance review: {draft.initialReviewDays} days</li>
         </ul>
-        <h3>Performance bonus tiers (highest month only)</h3>
-        <ul>
+        <h3 className="kxd-flagship-subtitle" style={{ marginTop: "1.25rem" }}>
+          Performance bonus tiers
+        </h3>
+        <p className="kxd-flagship-secondary-line">Highest eligible tier per month only.</p>
+        <ul className="kxd-flagship-review-hub__links">
           {draft.performanceBonusTiers.map((tier) => (
             <li key={tier.eligibleCollectedSalesCents}>
               {formatUsd(tier.eligibleCollectedSalesCents)} eligible collected sales →{" "}
@@ -52,9 +64,9 @@ export default async function SalesCompensationOversightPage() {
             </li>
           ))}
         </ul>
-        <p className="kxd-os-meta">
-          Activation requires explicit founder approval, employee email, start date, and payroll
-          setup. Cathy&apos;s production account is not created in this release candidate.
+        <p className="kxd-flagship-secondary-line" style={{ marginTop: "1.25rem" }}>
+          Tyler: preserve existing production agreement. Cathy: activation requires your approval,
+          employee email, start date, and payroll setup.
         </p>
       </section>
     </div>

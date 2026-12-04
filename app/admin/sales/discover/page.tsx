@@ -1,7 +1,7 @@
-import Link from "next/link";
-import { requirePayloadAdminPage } from "@/lib/admin/auth";
+import { SalesPageShell } from "@/components/admin/sales/SalesPageShell";
 import { RADAR_PIPELINE_STAGE_LABELS, RADAR_PIPELINE_STAGES } from "@/lib/sales-intelligence/radar/pipeline";
 import { listRadarReviewQueue } from "@/lib/sales-intelligence/radar/intake";
+import { requirePayloadAdminPage } from "@/lib/admin/auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,52 +10,48 @@ export default async function SalesDiscoverPage() {
   const queue = await listRadarReviewQueue(25);
 
   return (
-    <div className="kxd-os-page kxd-os-page--ops" style={{ padding: "2rem", maxWidth: 880 }}>
-      <p className="kxd-os-meta">
-        <Link href="/admin/sales" className="kxd-os-link-quiet">
-          Sales pipeline
-        </Link>
-      </p>
-      <h1 style={{ marginTop: "0.5rem" }}>Discover</h1>
-      <p>
-        Review opportunities with credible evidence before outreach. Team members can add manual
-        intake records. Automated research stays off until you approve budget and providers.
-      </p>
-      <h2 style={{ marginTop: "1.5rem" }}>Awaiting review</h2>
+    <SalesPageShell
+      title="Discover"
+      lead="Review opportunities with credible evidence before outreach. Manual intake from the team appears here. Automated research stays off until you approve budget."
+    >
+      <h2 className="kxd-flagship-subtitle">Awaiting review</h2>
       {queue.length === 0 ? (
-        <p className="kxd-os-meta">No opportunities awaiting review yet. Manual intake from the team appears here.</p>
+        <p className="kxd-flagship-secondary-line">No opportunities awaiting review yet.</p>
       ) : (
-        <table className="kxd-os-table" style={{ width: "100%", marginTop: "0.75rem" }}>
-          <thead>
-            <tr>
-              <th align="left">Business</th>
-              <th align="left">Class</th>
-              <th align="left">Priority</th>
-              <th align="left">Evidence</th>
-            </tr>
-          </thead>
-          <tbody>
-            {queue.map((row) => (
-              <tr key={String(row.id)}>
-                <td>{String(row.businessName)}</td>
-                <td>{row.intentClass ? String(row.intentClass) : "—"}</td>
-                <td>{row.priority ? String(row.priority) : "—"}</td>
-                <td>{String(row.evidenceSummary ?? "").slice(0, 120)}</td>
+        <div className="kxd-commercial-cert-table-wrap">
+          <table className="kxd-commercial-cert-table">
+            <thead>
+              <tr>
+                <th scope="col">Business</th>
+                <th scope="col">Fit</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Evidence</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {queue.map((row) => (
+                <tr key={String(row.id)}>
+                  <td>{String(row.businessName)}</td>
+                  <td>{row.intentClass ? String(row.intentClass) : "—"}</td>
+                  <td>{row.priority ? String(row.priority) : "—"}</td>
+                  <td>{String(row.evidenceSummary ?? "").slice(0, 120)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-      <h2 style={{ marginTop: "1.5rem" }}>How records move forward</h2>
-      <ol className="kxd-os-meta">
+      <h2 className="kxd-flagship-subtitle" style={{ marginTop: "1.75rem" }}>
+        How records move forward
+      </h2>
+      <ol className="kxd-flagship-secondary-line">
         {RADAR_PIPELINE_STAGES.map((stage) => (
           <li key={stage}>{RADAR_PIPELINE_STAGE_LABELS[stage]}</li>
         ))}
       </ol>
-      <p className="kxd-os-meta" style={{ marginTop: "1.25rem" }}>
-        No fabricated leads. HOT classification requires verified buying signals, not outdated
-        websites alone.
+      <p className="kxd-flagship-secondary-line" style={{ marginTop: "1.25rem" }}>
+        No fabricated leads. Strong fit requires verified signals, not an outdated website alone.
       </p>
-    </div>
+    </SalesPageShell>
   );
 }

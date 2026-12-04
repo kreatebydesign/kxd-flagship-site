@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "dev:isolated-sales": "cross-env KXD_SALES_DEV_ISOLATED=1 PORT=3001 DATABASE_URI= DATABASE_URL= PAYLOAD_SQLITE_PATH=file:./storage/qa/sales-intelligence-s1.sqlite NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "lint": "eslint",

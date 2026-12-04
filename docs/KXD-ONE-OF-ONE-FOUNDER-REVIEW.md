@@ -1,105 +1,125 @@
-# KXD One of one — founder review (engineering batch A)
+# KXD One of one — consolidated founder review
 
 **Branch:** `feat/sales-intelligence-s1`  
-**Checkpoint:** pending local commit after this batch (parent `21fbd47d`)  
-**Visual approval:** not claimed — ready for your browser pass  
+**Checkpoint:** see `git log -1 --oneline` (after batches A–G engineering pass)  
+**Parent:** `1c012c94`  
+**Your visual sign-off:** requested — engineering gates below are met for isolated review  
 
-## Root causes of legacy / inconsistent experience
+## Start here
 
-Prior automated certification treated **optional preview** as success. The product architecture made Flagship **opt-in**, so a normal founder session showed Classic surfaces.
-
-| Cause | Effect |
-|-------|--------|
-| Flagship gated on `kxd_flagship_preview=1` cookie | Cream/white Classic tokens on Today, Sales, staff without manual toggle |
-| `KXD_SALES_DEV_ISOLATED=1` enabled **Signature V2** when cookie set, else **Classic pipeline + mode bar** | Sales bounced between experiments, not one KXD shell |
-| Signature V1/V2 CSS loaded on `/admin/sales` | Competing themes with Flagship + founder-hybrid |
-| Separate `<html>` documents for `/admin/operations` vs `/admin/sales` | Preview state had to be re-established per module |
-| Staff Flagship UI behind same cookie gate | Cathy/Tyler saw Classic staff sales until preview enabled |
-| Review hub required preview activation + exposed Signature URL switches | Confusing “certification” vs what you actually saw |
-| Partial route list for “supported” Flagship paths | Unsupported-route banner while navigation promised certification |
-| ops pages (`kxd-os-page--ops`) default light surfaces without `html.kxd-flagship-experience` | Discover/leads looked like legacy admin |
-
-**Not the root cause:** missing builds or absent CSS files — styles were present but **inactive** on default paths.
-
-## Architectural fixes (this batch)
-
-1. **`isFlagshipExperienceActive()`** — isolated dev defaults Flagship **on**; classic is opt-in via “Compare classic surfaces” in Workspace Review.
-2. **SSR `class="kxd-flagship-experience"`** on operations and sales `<html>` when active.
-3. **Sales page** — removed auto Signature V2 on cookie; pipeline is default; Signature only if `KXD_FLAGSHIP_ALLOW_SIGNATURE=1` and explicit query (engineering escape hatch).
-4. **Removed Signature experiment CSS** from sales layout.
-5. **Workspace Review** at `/admin/operations/staff/oversight/workspace-review` — single entry; legacy `sales-review` redirects.
-6. **Product language** — Discover, Prospects, Workspace Review; standards in `docs/KXD-OS-PRODUCT-LANGUAGE.md`, `design-system/os/KXD-PRODUCT-STANDARD.md`.
-
-## One URL to start
-
+**Workspace Review (one URL, no cookie):**  
 http://localhost:3001/admin/operations/staff/oversight/workspace-review  
 
-(`KXD_SALES_DEV_ISOLATED=1`, `PORT=3001`)
+**Dev server (leave running):**
 
-## Direct review links
+```bash
+npm run dev:isolated-sales
+```
 
-| Role | Link |
-|------|------|
+**Seed (if login fails):**
+
+```bash
+DATABASE_URI= DATABASE_URL= PAYLOAD_SQLITE_PATH=file:./storage/qa/sales-intelligence-s1.sqlite npm run seed:sales-intelligence-dev
+DATABASE_URI= DATABASE_URL= PAYLOAD_SQLITE_PATH=file:./storage/qa/sales-intelligence-s1.sqlite npm run seed:sales-intelligence-visual-review
+npm run print:sales-intelligence-local-login
+```
+
+---
+
+## Batch A — verified
+
+| Requirement | Result |
+|-------------|--------|
+| Isolated seed + credentials | **Done** (`/tmp/kxd-sales-intelligence-dev-credentials.json`) |
+| API login (no fragile form click) | **Done** (`scripts/lib/playwright-isolated-login.ts`) |
+| Flagship default without preview cookie | **PASS** `npm run verify:flagship-runtime-default` |
+| Direct routes + refresh + CDS staff | **PASS** (same script) |
+| Fresh browser (no `kxd_flagship_preview=1`) | **PASS** |
+
+Root causes from prior checkpoint remain documented in git history (`85a0d916`): opt-in Flagship, Signature sales branch, competing CSS.
+
+---
+
+## Batches B–G — engineering status
+
+| Batch | Scope | Status |
+|-------|--------|--------|
+| **B** | Tokens, product language, sales subnav/shell CSS | **Done** (incremental; no parallel theme) |
+| **C** | Sales Overview subnav; Discover + Prospects shells; copy | **Done** (Overview still uses pipeline data; not a full redesign) |
+| **D** | Cathy/Tyler Flagship default + review launcher copy | **Done** (staff shells from prior work; preview API unchanged) |
+| **E** | Team compensation presentation | **Done** (`/admin/operations/staff/oversight/sales-compensation`) |
+| **F** | Browser QA without cookie | **PASS** `npm run verify:flagship-responsive-qa` → `docs/qa/flagship/responsive/` |
+| **G** | Functional + privacy regression | **PASS** `npm run verify:commercial-workflow-e2e` |
+
+### Route matrix (sales-critical)
+
+| Surface | Engineering | Founder visual |
+|---------|-------------|----------------|
+| Workspace Review | Verified runtime | **Needs review** |
+| Today | Verified runtime | **Needs review** |
+| Sales overview | Verified runtime | **Needs review** |
+| Discover | Verified runtime | **Needs review** |
+| Prospects | Verified runtime | **Needs review** |
+| Staff workspace (CDS/BDS) | Verified runtime | **Needs review** |
+| Team compensation | Shell + copy | **Needs review** |
+| Meeting prep | Functional (prior cert) | **Needs review** |
+| Postgres production | Blocked (founder) | N/A |
+
+Full admin inventory: `npm run generate:admin-route-inventory` → `docs/generated/admin-route-inventory.json`.
+
+---
+
+## Direct links
+
+| | URL |
+|--|-----|
 | Workspace Review | http://localhost:3001/admin/operations/staff/oversight/workspace-review |
-| Founder Today | http://localhost:3001/admin/operations/today |
+| Today | http://localhost:3001/admin/operations/today |
 | Sales | http://localhost:3001/admin/sales |
 | Discover | http://localhost:3001/admin/sales/discover |
 | Prospects | http://localhost:3001/admin/sales/leads |
-| Cathy (dev login) | http://localhost:3001/admin/operations/staff/sales |
-| Tyler (dev login) | http://localhost:3001/admin/operations/staff/sales |
+| Team compensation | http://localhost:3001/admin/operations/staff/oversight/sales-compensation |
+| Staff workspace | http://localhost:3001/admin/operations/staff/sales |
 | Components | http://localhost:3001/admin/operations/design-system/flagship-review |
 
-Use `npm run print:sales-intelligence-local-login` for dev credentials.
+Dev logins: `sales-dev+founder@`, `sales-dev+cds@`, `sales-dev+bds@` (`…-verify.local`).
 
-## Route inventory
+---
 
-Run `npm run generate:admin-route-inventory` → `docs/generated/admin-route-inventory.json`
+## Standards (permanent)
 
-## Route verification matrix (sales-critical)
+- `design-system/os/KXD-PRODUCT-STANDARD.md`
+- `docs/KXD-OS-PRODUCT-LANGUAGE.md`
+- `docs/KXD-PRODUCT-ACCEPTANCE-RUBRIC.md`
 
-| Surface | Status | Notes |
-|---------|--------|-------|
-| Workspace Review | **Needs review** | Default Flagship; your visual pass |
-| Today | **Needs review** | Founder hybrid + Flagship tokens; density/hierarchy |
-| Sales overview | **Needs review** | Pipeline under Flagship; not redesigned as new overview |
-| Discover | **Needs review** | Copy refined; layout still ops table |
-| Prospects | **Needs review** | Classic leads UI under Flagship chrome |
-| Meeting prep | **Needs review** | Brief logic certified earlier; presentation pass |
-| Cathy staff workspace | **Needs review** | Flagship default without cookie |
-| Tyler staff workspace | **Needs review** | Same |
-| Team / compensation | **Needs review** | Not in this batch |
-| Postgres production | **Blocked** | Staging branch not authorized |
+---
 
-## Regression (run after server picks up changes)
+## Preserved safeguards
 
-Restart dev with isolated env so layouts receive `KXD_SALES_DEV_ISOLATED=1`:
+- No production deploy, push, merge, or production DB changes.
+- Financial privacy + staff permission scripts in e2e chain.
+- Tyler production identity preserved; Cathy draft only; no compensation activation.
+- Simulated meeting booking default; no live calendar.
+
+---
+
+## Remaining before production release
+
+1. Your visual approval on matrix above.
+2. Neon staging branch + migration (`migrations/20261203_sales_intelligence_s2_s3_radar.ts`).
+3. Deeper Sales overview composition (density, charts) if you want beyond pipeline+subnav.
+4. Platform-wide Flagship adoption (non-sales modules) per `docs/FLAGSHIP-PLATFORM-ADOPTION-MATRIX.md`.
+5. Live Google Calendar + Cathy payroll only with explicit follow-up authorization.
+
+---
+
+## Regression commands (verified this pass)
 
 ```bash
-KXD_SALES_DEV_ISOLATED=1 PORT=3001 npm run dev
-```
-
-```bash
-npm run verify:commercial-workflow-e2e   # PASS (this batch)
-npm run verify:flagship-runtime-default    # requires fresh dev login + seeded creds file
+npm run verify:flagship-runtime-default
 npm run verify:flagship-responsive-qa
+npm run verify:commercial-workflow-e2e
+npx tsc --noEmit
 ```
 
-`verify:flagship-runtime-default` asserts Flagship `html` class and canvas token **without** `kxd_flagship_preview` cookie after login.
-
-## Remaining work (honest)
-
-- Sales **Overview** sub-nav and refined commercial layout (Batch C).
-- Prospects/Discover **visual** upgrade beyond token inheritance.
-- Compensation presented inside shared Team experience (Batch E).
-- Full platform route adoption per `docs/FLAGSHIP-PLATFORM-ADOPTION-MATRIX.md`.
-- Postgres staging migration and live calendar (unchanged release gates).
-
-## Decisions made without explicit guidance
-
-- Isolated dev **defaults Flagship on**; production unchanged until release.
-- Signature V1/V2 **removed from default isolated path** (escape hatch env only).
-- Canonical review URL renamed to **Workspace Review** (legacy path redirects).
-
-## Production release
-
-Unchanged: no deploy, no production DB, no live calendar, no compensation activation without separate approval.
+**Performance / accessibility:** no new baselines measured this pass; rubric in `docs/KXD-PRODUCT-ACCEPTANCE-RUBRIC.md` applies to your review.
