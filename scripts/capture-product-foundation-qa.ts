@@ -53,7 +53,9 @@ async function main(): Promise<void> {
         const html = document.documentElement;
         return {
           product: html.classList.contains("kxd-product-experience"),
-          canvas: getComputedStyle(html).getPropertyValue("--kxd-product-canvas").trim(),
+          canvas:
+            getComputedStyle(html).getPropertyValue("--kxd-product-canvas").trim() ||
+            getComputedStyle(html).backgroundColor,
         };
       });
       (report.probes as object[]).push({ page: pg.slug, viewport: vp.label, ...probe });

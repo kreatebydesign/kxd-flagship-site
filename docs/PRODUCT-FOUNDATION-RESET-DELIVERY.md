@@ -26,7 +26,7 @@ Only Today and Sales routes render the new screens. Other routes keep prior chro
 
 Captured with `npm run capture:product-foundation-qa` (Playwright, viewports 390 / 768 / 1440 / 1920):
 
-`storage/qa/product-foundation-visual/2026-12-04T07-04-11-495Z/` (latest local capture)
+`storage/qa/product-foundation-visual/2026-12-04T07-09-35-831Z/` (signature art direction pass — latest local capture)
 
 Re-capture after visual tweaks: same script with dev server on 3001.
 

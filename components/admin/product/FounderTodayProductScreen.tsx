@@ -111,11 +111,13 @@ export function FounderTodayProductScreen({
   const waitingCount = xp.waitingForYou.length;
 
   return (
-    <div className="kxd-product-today">
-      <h1 className="kxd-product-today__title">Today</h1>
-      <p className="kxd-product-today__date">{data.dateDisplay}</p>
+    <div className="kxd-product-page kxd-product-today">
+      <header className="kxd-product-page__header">
+        <h1 className="kxd-product-page__title">Today</h1>
+        <p className="kxd-product-page__lede">{data.dateDisplay}</p>
+      </header>
 
-      <div className="kxd-product-stat-strip">
+      <div className="kxd-product-metrics">
         <Stat
           value={workOpen > 0 ? String(workOpen) : "—"}
           label="Open work"
@@ -152,11 +154,11 @@ export function FounderTodayProductScreen({
               <p className="kxd-product-primary-move__label">Suggested next</p>
               <p className="kxd-product-primary-move__title">{xp.primary.title}</p>
               {xp.primary.href ? (
-                <p style={{ marginTop: "0.75rem" }}>
+                <div className="kxd-product-primary-move__action">
                   <Link href={xp.primary.href} className="kxd-product-btn kxd-product-btn--primary">
                     {xp.primary.hrefLabel ?? "Continue"}
                   </Link>
-                </p>
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -201,9 +203,8 @@ export function FounderTodayProductScreen({
           )}
           {teamWaiting.length > 0 ? (
             <>
-              <h2 className="kxd-product-section-title" style={{ marginTop: "2rem" }}>
-                Team
-              </h2>
+              <div className="kxd-product-section-block">
+              <h2 className="kxd-product-section-title">Team</h2>
               <div className="kxd-product-rows">
                 {teamWaiting.slice(0, 4).map((item) => (
                   <Row
@@ -213,6 +214,7 @@ export function FounderTodayProductScreen({
                     href={item.href}
                   />
                 ))}
+              </div>
               </div>
             </>
           ) : null}
@@ -247,10 +249,10 @@ function Stat({
   );
   if (href) {
     return (
-      <Link href={href} style={{ textDecoration: "none", color: "inherit" }}>
+      <Link href={href} className="kxd-product-metric kxd-product-metric--link">
         {body}
       </Link>
     );
   }
-  return <div>{body}</div>;
+  return <div className="kxd-product-metric">{body}</div>;
 }
