@@ -257,9 +257,22 @@ async function main(): Promise<void> {
       CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.nextImplementationBatch,
       "csi-v1-c",
     );
+    assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationBatch, "csi-v1-b");
+    assert.equal(
+      CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.saleCommissionLifecycleBatch,
+      "csi-v1-b",
+    );
+    assert.equal(
+      CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.saleCommissionLifecycleShipped,
+      true,
+    );
+    assert.equal(
+      CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.saleCommissionLifecycleProductionProven,
+      true,
+    );
     assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.implemented, false);
     assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.shipped, false);
-    ok("institutional gate advances only through csi-v1-b");
+    ok("institutional gate records v1-b shipped; overall V1 advances to csi-v1-c");
   }
 
   console.log(`\n${passed} checks passed — csi-v1-b lifecycle verified.\n`);

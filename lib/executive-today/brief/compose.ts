@@ -4,6 +4,7 @@
  */
 
 import type { ObservedCalendarEvent } from "@/lib/google/calendar/types";
+import { buildCalendarFreshnessLabel } from "@/lib/executive-today/calendar-freshness";
 import { correlateDayCommitments, type CorrelatedCommitment } from "./correlate";
 import {
   buildExecutiveDayBounds,
@@ -606,13 +607,11 @@ export function composeExecutiveTodayBrief(
       calendarObservedAt: input.calendarObservedAt,
       calendarAvailable: input.calendarAvailable,
       calendarFailureMessage: input.calendarFailureMessage,
-      label: input.calendarAvailable
-        ? input.calendarObservedAt
-          ? "Calendar observed for today"
-          : "Calendar connected"
-        : input.calendarFailureMessage
-          ? "Calendar unavailable — Work intelligence still active"
-          : "Calendar not connected — Work intelligence still active",
+      label: buildCalendarFreshnessLabel({
+        calendarAvailable: input.calendarAvailable,
+        calendarFailureMessage: input.calendarFailureMessage,
+        calendarObservedAt: input.calendarObservedAt,
+      }),
     },
     evidence: {
       observedEventCount: input.observedEvents.length,

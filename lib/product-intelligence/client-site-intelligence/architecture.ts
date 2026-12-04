@@ -84,8 +84,8 @@ export const CLIENT_SITE_INTELLIGENCE_IMPLEMENTATION_BATCHES = [
 
 /**
  * Discoverable gate summary for Cursor / humans.
- * Overall Client Site Intelligence V1 is still incomplete.
- * Foundation batch csi-v1-a implemented locally (not production-proven).
+ * Overall Client Site Intelligence V1 is still incomplete (next: csi-v1-c backfill).
+ * csi-v1-b operator confirm-sale + commission lifecycle is shipped in production.
  */
 /**
  * Platform major-capability gate — owned here for CSI release on main
@@ -124,14 +124,20 @@ export const CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE = {
   id: "gate:client-site-intelligence-v1",
   verdict: "PROCEED_WITH_CHANGES",
   decisionId: "decision:client-site-intelligence-v1",
+  /** Full CSI V1 program (through v1-d and follow-on batches). */
   implemented: false,
   shipped: false,
   productionProven: false,
   capabilityState: "IN_IMPLEMENTATION",
   referenceClientKey: "otp-carts",
-  foundationBatch: "csi-v1-a",
+  /** Latest completed foundation milestone in production. */
+  foundationBatch: "csi-v1-b",
   foundationImplementedLocally: true,
   foundationProductionProven: true,
+  /** csi-v1-b — human confirm sale + commission due/paid (orthogonal to Stripe billing). */
+  saleCommissionLifecycleBatch: "csi-v1-b",
+  saleCommissionLifecycleShipped: true,
+  saleCommissionLifecycleProductionProven: true,
   nextImplementationBatch: "csi-v1-c",
   ingestApiImplemented: true,
   hmacImplemented: true,

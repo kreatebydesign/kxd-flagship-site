@@ -151,7 +151,10 @@ export interface TypedSignatureEvidence {
   signatureHash: string;
 }
 
-export type CommercialTermsSource = "proposal" | "direct-agreement";
+export type CommercialTermsSource =
+  | "proposal"
+  | "direct-agreement"
+  | "strategic-master-agreement";
 
 export interface StructuredPaymentTerms {
   schemaVersion: 1;

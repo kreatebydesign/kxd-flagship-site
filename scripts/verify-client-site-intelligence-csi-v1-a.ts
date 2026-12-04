@@ -100,7 +100,11 @@ console.log("\nverify:client-site-intelligence-csi-v1-a\n");
 
 async function main() {
   {
-    assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationBatch, "csi-v1-a");
+    assert.ok(
+      (["csi-v1-a", "csi-v1-b"] as const).includes(
+        CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationBatch,
+      ),
+    );
     assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.ingestApiImplemented, true);
     assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.hmacImplemented, true);
     assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.collectionsImplemented, true);

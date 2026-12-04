@@ -68,6 +68,7 @@ export default async function ClientCommercialAgreementPage({
       body: contract.body ? String(contract.body) : "",
       agreementSource: contract.agreementSource ? String(contract.agreementSource) : null,
       directAgreementTerms: contract.directAgreementTerms,
+      legalProvisions: contract.legalProvisions,
     },
     pkg,
   );
@@ -98,6 +99,11 @@ export default async function ClientCommercialAgreementPage({
             "",
         )}
         clientFacingAgreementBody={clientFacingAgreementBody}
+        strategicReviewHref={
+          String(contract.agreementSource ?? "") === "strategic-master-agreement"
+            ? `/admin/operations/client-command/${clientId}/commercial/strategic-agreement/${contractId}`
+            : null
+        }
       />
     </OperationsShell>
   );

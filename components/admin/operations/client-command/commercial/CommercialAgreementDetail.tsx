@@ -37,6 +37,7 @@ export function CommercialAgreementDetail(props: {
   defaultRecipientName: string;
   defaultRecipientEmail: string;
   clientFacingAgreementBody: string;
+  strategicReviewHref?: string | null;
 }) {
   const {
     clientId,
@@ -51,6 +52,7 @@ export function CommercialAgreementDetail(props: {
     defaultRecipientName,
     defaultRecipientEmail,
     clientFacingAgreementBody,
+    strategicReviewHref,
   } = props;
 
   const hasAgreementReview = clientFacingAgreementBody.trim().length > 0;
@@ -108,14 +110,26 @@ export function CommercialAgreementDetail(props: {
           <p className="kxd-os-commercial-detail__sub">
             {clientName}
             {" · "}
-            {agreementSource === "direct-agreement" ? "Direct Agreement" : "From proposal"}
+            {agreementSource === "strategic-master-agreement"
+              ? "Strategic master agreement"
+              : agreementSource === "direct-agreement"
+                ? "Direct Agreement"
+                : "From proposal"}
           </p>
         </div>
         <div className="kxd-os-commercial-detail__header-actions">
           <CommercialStatusBadge label={statusLabel} tone={statusTone(statusLabel)} />
+          {strategicReviewHref ? (
+            <Link href={strategicReviewHref} className="kxd-os-btn kxd-os-btn--primary">
+              Premium agreement review
+            </Link>
+          ) : null}
           {hasAgreementReview ? (
-            <a href="#review-agreement" className="kxd-os-btn kxd-os-btn--primary">
-              Review Agreement
+            <a
+              href={strategicReviewHref ? strategicReviewHref : "#review-agreement"}
+              className={strategicReviewHref ? "kxd-os-btn kxd-os-btn--secondary" : "kxd-os-btn kxd-os-btn--primary"}
+            >
+              {strategicReviewHref ? "Quick text preview" : "Review Agreement"}
             </a>
           ) : null}
         </div>
