@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ProductFounderMeetingPrep } from "@/components/admin/product/commercial/ProductFounderMeetingPrep";
+import { isProductExperienceActive } from "@/lib/design-system/product-experience-active";
 import { requirePayloadAdminPage } from "@/lib/admin/auth";
 import { staffActorFromUser } from "@/lib/staff/actor";
 import { isFounderOrAdmin } from "@/lib/staff/permissions";
@@ -23,6 +25,10 @@ export default async function FounderMeetingPrepPage({
   const brief = await loadFounderMeetingBriefForLead({ actor, leadId });
   if (!brief) {
     redirect("/admin/sales");
+  }
+
+  if (await isProductExperienceActive()) {
+    return <ProductFounderMeetingPrep leadId={leadId} brief={brief} />;
   }
 
   return (

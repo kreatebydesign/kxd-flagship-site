@@ -17,8 +17,32 @@ const VIEWPORTS = [
 ] as const;
 
 const PAGES = [
-  { slug: "today", path: "/admin/operations/today", wait: ".kxd-product-today" },
-  { slug: "sales", path: "/admin/sales", wait: ".kxd-product-sales" },
+  { slug: "today", path: "/admin/operations/today", wait: ".kxd-product-today", role: "founder" as const },
+  { slug: "sales", path: "/admin/sales", wait: ".kxd-product-sales", role: "founder" as const },
+  {
+    slug: "discover",
+    path: "/admin/sales/discover",
+    wait: ".kxd-product-sales",
+    role: "founder" as const,
+  },
+  {
+    slug: "leads",
+    path: "/admin/sales/leads",
+    wait: ".kxd-product-sales",
+    role: "founder" as const,
+  },
+  {
+    slug: "proposals",
+    path: "/admin/sales/proposals",
+    wait: ".kxd-product-sales",
+    role: "founder" as const,
+  },
+  {
+    slug: "staff-sales",
+    path: "/admin/operations/staff/sales",
+    wait: ".kxd-product-sales",
+    role: "staff-bd" as const,
+  },
 ] as const;
 
 async function main(): Promise<void> {
@@ -32,8 +56,17 @@ async function main(): Promise<void> {
   const page = await context.newPage();
   page.setDefaultTimeout(120_000);
 
-  await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
-  await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.founder);
+  let sessionRole: "founder" | "staff-bd" | null = null;
+
+  async function ensureRole(role: "founder" | "staff-bd"): Promise<void> {
+    if (sessionRole === role) return;
+    await context.clearCookies();
+    await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
+    const cred =
+      role === "staff-bd" ? creds.credentials.bds : creds.credentials.founder;
+    await loginIsolatedAdmin(BASE, context.request, context, cred);
+    sessionRole = role;
+  }
 
   const report: Record<string, unknown> = {
     capturedAt: new Date().toISOString(),
@@ -44,6 +77,7 @@ async function main(): Promise<void> {
   };
 
   for (const pg of PAGES) {
+    await ensureRole(pg.role);
     for (const vp of VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto(`${BASE}${pg.path}`, { waitUntil: "domcontentloaded" });
