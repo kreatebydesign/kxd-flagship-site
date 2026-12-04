@@ -32,6 +32,10 @@ const steps: { name: string; cmd: string }[] = [
     name: "generate-product-architecture-visual-cert",
     cmd: "npm run generate:product-architecture-visual-cert",
   },
+  {
+    name: "generate-product-engineering-route-cert",
+    cmd: "npm run generate:product-engineering-route-cert",
+  },
   { name: "generate-product-route-coverage-final", cmd: "npm run generate:product-route-coverage" },
   { name: "postgres-product-cert", cmd: "npm run verify:postgres-product-cert" },
 ];

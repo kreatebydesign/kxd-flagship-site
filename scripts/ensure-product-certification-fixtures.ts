@@ -16,6 +16,8 @@ import {
 } from "../lib/portal/memberships.ts";
 import { generateProposalNumber } from "../lib/sales/proposals.ts";
 import { createGenesisSession } from "../lib/genesis/engine.ts";
+import { seedTrainingCatalog } from "../lib/training/seed.ts";
+import { createWorkItem } from "../lib/work/services.ts";
 
 const PORTAL_CERT_EMAIL = "product-cert+portal@kxd-sales-intelligence-verify.local";
 const PORTAL_CERT_PASSWORD = "CertPortal1!";
@@ -407,6 +409,72 @@ async function ensurePartnerReferral(
   }
 }
 
+const CERT_PROPOSAL_PUBLIC_TOKEN = "kxd-dev-cert-proposal-public-token";
+const CERT_CONTRACT_PUBLIC_TOKEN = "kxd-dev-cert-contract-public-token";
+
+async function ensureCertWorkItem(clientId: number): Promise<number | null> {
+  try {
+    const work = await createWorkItem({
+      title: "[DEV-CERT] Certification work item",
+      clientId,
+      source: "manual",
+      category: "operations",
+      createdBy: "product-cert@kxd-sales-intelligence-verify.local",
+    });
+    return work.id;
+  } catch {
+    return null;
+  }
+}
+
+async function ensureProposalPublicToken(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  proposalId: number | null,
+): Promise<string | null> {
+  if (!proposalId) return null;
+  try {
+    await payload.update({
+      collection: "proposals",
+      id: proposalId,
+      data: { publicToken: CERT_PROPOSAL_PUBLIC_TOKEN } as never,
+      overrideAccess: true,
+    });
+    return CERT_PROPOSAL_PUBLIC_TOKEN;
+  } catch {
+    return null;
+  }
+}
+
+async function ensureCertInventoryVehicle(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  clientId: number,
+): Promise<number | null> {
+  const existing = await payload.find({
+    collection: "client-inventory-vehicles",
+    where: { vin: { equals: "DEVCERTVIN0000001" } },
+    limit: 1,
+    overrideAccess: true,
+  });
+  if (existing.docs[0]) return Number(existing.docs[0].id);
+  try {
+    const created = await payload.create({
+      collection: "client-inventory-vehicles",
+      data: {
+        client: clientId,
+        year: 2024,
+        make: "Cert",
+        model: "Fixture",
+        vin: "DEVCERTVIN0000001",
+        status: "available",
+      } as never,
+      overrideAccess: true,
+    });
+    return Number(created.id);
+  } catch {
+    return await firstDocId(payload, "client-inventory-vehicles");
+  }
+}
+
 async function main(): Promise<void> {
   assertSalesIntelligenceIsolatedDatabase();
 
@@ -450,6 +518,15 @@ async function main(): Promise<void> {
   const reportId = await ensureCertMonthlyReport(payload, primaryClientId);
   const reelId = await ensureCertPromoReel(payload, primaryClientId);
 
+  await seedTrainingCatalog(payload);
+  const workId = await ensureCertWorkItem(primaryClientId);
+  const proposalPublicToken = await ensureProposalPublicToken(payload, proposalId);
+  const inventoryVehicleId = await ensureCertInventoryVehicle(payload, primaryClientId);
+  const contractId = await firstDocId(payload, "contracts");
+  const conversionId = await firstDocId(payload, "proposal-conversions");
+  const documentId = await firstDocId(payload, "staff-documents");
+  const playbookRunId = await firstDocId(payload, "playbook-runs");
+
   const manifest: ProductCertManifest = {
     version: 1,
     generatedAt: new Date().toISOString(),
@@ -463,16 +540,28 @@ async function main(): Promise<void> {
     dynamic: {
       auditId,
       genesisId,
-      playbookRunId: await firstDocId(payload, "playbook-runs"),
+      playbookRunId,
       reelId,
       reportId,
-      contractId: await firstDocId(payload, "contracts"),
-      conversionId: await firstDocId(payload, "proposal-conversions"),
-      documentId: await firstDocId(payload, "staff-documents"),
-      inventoryVehicleId: await firstDocId(payload, "client-inventory-vehicles"),
+      contractId,
+      conversionId,
+      documentId,
+      inventoryVehicleId,
       partnerReferralId,
+      workId,
+      integrationProvider: "github",
+      trainingPathSlug: "business-development-foundation",
+      trainingLessonSlug: "bds-welcome-standards",
+      proposalPublicToken,
+      contractPublicToken: contractId ? CERT_CONTRACT_PUBLIC_TOKEN : null,
+      calendarEventKey: null,
+      inquiryKey: null,
+      websiteReviewRequestId: null,
+      websiteRevisionId: null,
+      websitePageSlug: "home",
+      websiteWorkspaceRequestId: null,
       clientSlug: "dev-cert-harbor-wellness",
-      publicToken: null,
+      publicToken: proposalPublicToken,
     },
     portal: {
       clientUser: portalCreds,

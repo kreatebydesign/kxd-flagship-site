@@ -78,10 +78,12 @@ function resolveRoute(template: string): ResolveOutcome {
   else if (template.includes("/portal/inventory/") && template.includes("[id]"))
     dynamicId = d?.inventoryVehicleId ? String(d.inventoryVehicleId) : null;
   else if (template.includes("/reports/")) dynamicId = d?.reportId ? String(d.reportId) : null;
-  else if (template.includes("/sales/contracts/"))
+  else if (template.includes("/sales/contracts/") || template.includes("/commercial/agreements/"))
     dynamicId = d?.contractId ? String(d.contractId) : null;
   else if (template.includes("/sales/conversion/"))
     dynamicId = d?.conversionId ? String(d.conversionId) : null;
+  else if (template.includes("/staff/work/") || template === "/admin/work/[workId]")
+    dynamicId = d?.workId ? String(d.workId) : null;
   else if (template.includes("/proposals/"))
     dynamicId = cert?.proposals.proposalId ? String(cert.proposals.proposalId) : null;
   else if (template.includes("/clients/"))
@@ -91,12 +93,33 @@ function resolveRoute(template: string): ResolveOutcome {
   else if (template.includes("[id]"))
     dynamicId = cert?.clients.primaryClientId ? String(cert.clients.primaryClientId) : null;
 
+  const publicToken =
+    template.startsWith("/contract/")
+      ? d?.contractPublicToken ?? d?.publicToken
+      : template.startsWith("/proposal/")
+        ? d?.proposalPublicToken ?? d?.publicToken
+        : d?.publicToken;
+
+  const requestId = template.includes("/website-workspace/requests/")
+    ? d?.websiteWorkspaceRequestId
+    : d?.websiteReviewRequestId;
+
   const replacements: Record<string, string | null | undefined> = {
     "[leadId]": cert ? String(cert.leads.bdsPrimaryLeadId) : null,
     "[clientId]": cert?.clients.primaryClientId ? String(cert.clients.primaryClientId) : null,
+    "[contractId]": d?.contractId ? String(d.contractId) : null,
+    "[workId]": d?.workId ? String(d.workId) : null,
+    "[provider]": d?.integrationProvider ?? "github",
+    "[pathSlug]": d?.trainingPathSlug,
+    "[lessonSlug]": d?.trainingLessonSlug,
+    "[eventKey]": d?.calendarEventKey,
+    "[inquiryKey]": d?.inquiryKey,
+    "[requestId]": requestId,
+    "[revisionId]": d?.websiteRevisionId,
+    "[pageSlug]": d?.websitePageSlug,
     "[id]": dynamicId,
     "[referralKey]": d?.partnerReferralId ? String(d.partnerReferralId) : null,
-    "[publicToken]": d?.publicToken ?? null,
+    "[publicToken]": publicToken ?? null,
     "[documentId]": d?.documentId ? String(d.documentId) : null,
     "[templateId]": "1",
     "[clientSlug]": cert?.portal.clientSlug ?? d?.clientSlug ?? null,
@@ -328,6 +351,16 @@ async function main(): Promise<void> {
         code < 400;
       if (probeOk && process.env.KXD_SALES_DEV_ISOLATED === "1") {
         await page.waitForLoadState("domcontentloaded", { timeout: 15_000 }).catch(() => undefined);
+        await page
+          .waitForFunction(
+            () =>
+              document.documentElement instanceof Element &&
+              (document.documentElement.classList.contains("kxd-product-experience") ||
+                document.documentElement.classList.contains("kxd-flagship-experience") ||
+                document.documentElement.classList.contains("kxd-product-family-portal")),
+            { timeout: 8_000 },
+          )
+          .catch(() => undefined);
         try {
           if (row.zone === "client-portal") {
             await assertPortalFamilyProbe(page, row.resolved);

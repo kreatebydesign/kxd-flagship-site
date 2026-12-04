@@ -31,6 +31,23 @@ export const PRODUCT_VISUAL_VERIFIED = new Set([
 ]);
 
 /** Architecture families with engineering visual verification (sample captures + smoke). */
+export function loadEngineeringVerifiedRouteTemplates(): Set<string> {
+  try {
+    const file = path.join(process.cwd(), "docs/generated/product-engineering-route-cert.json");
+    if (!fs.existsSync(file)) return new Set();
+    const data = JSON.parse(fs.readFileSync(file, "utf8")) as {
+      engineeringVerifiedRouteTemplates?: string[];
+    };
+    return new Set(data.engineeringVerifiedRouteTemplates ?? []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function isEngineeringSmokeVerifiedRoute(path: string): boolean {
+  return loadEngineeringVerifiedRouteTemplates().has(path);
+}
+
 export function loadEngineeringVerifiedArchitectures(): Set<ProductPageArchitecture> {
   try {
     const file = path.join(process.cwd(), "docs/generated/product-architecture-visual-cert.json");
@@ -91,6 +108,7 @@ export function resolveVisualVerificationKind(
   zone?: string,
 ): "founder" | "engineering" | "pending" {
   if (isFounderVisualVerifiedRoute(path)) return "founder";
+  if (isEngineeringSmokeVerifiedRoute(path)) return "engineering";
   if (isEngineeringArchitectureVerifiedRoute(path, zone)) return "engineering";
   return "pending";
 }

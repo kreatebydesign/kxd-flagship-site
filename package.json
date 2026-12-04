@@ -176,6 +176,7 @@
     "verify:product-certification": "tsx scripts/run-product-certification.ts",
     "ensure:product-certification-fixtures": "KXD_SALES_DEV_ISOLATED=1 KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --import tsx scripts/ensure-product-certification-fixtures.ts",
     "generate:product-architecture-visual-cert": "tsx scripts/generate-product-architecture-visual-cert.ts",
+    "generate:product-engineering-route-cert": "tsx scripts/generate-product-engineering-route-cert.ts",
     "verify:postgres-product-cert": "tsx scripts/verify-postgres-product-cert.ts",
     "capture:client-portfolio-cert": "tsx scripts/capture-client-portfolio-cert.ts",
     "capture:staff-visual-qa": "tsx scripts/capture-staff-visual-qa.ts",

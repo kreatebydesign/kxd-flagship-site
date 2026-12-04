@@ -26,6 +26,18 @@ export type ProductCertManifest = {
     documentId: number | null;
     inventoryVehicleId: number | null;
     partnerReferralId: number | null;
+    workId: number | null;
+    integrationProvider: string | null;
+    trainingPathSlug: string | null;
+    trainingLessonSlug: string | null;
+    proposalPublicToken: string | null;
+    contractPublicToken: string | null;
+    calendarEventKey: string | null;
+    inquiryKey: string | null;
+    websiteReviewRequestId: string | null;
+    websiteRevisionId: string | null;
+    websitePageSlug: string | null;
+    websiteWorkspaceRequestId: string | null;
     clientSlug: string | null;
     publicToken: string | null;
   };
