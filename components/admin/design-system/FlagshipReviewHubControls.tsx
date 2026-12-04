@@ -56,6 +56,12 @@ export function FlagshipReviewHubControls() {
           <Link href="/admin/sales">Sales command</Link>
         </li>
         <li>
+          <Link href="/admin/sales/discover">Opportunity Radar</Link>
+        </li>
+        <li>
+          <Link href="/admin/sales/leads">Lead management</Link>
+        </li>
+        <li>
           <Link href={FLAGSHIP_DESIGN_REVIEW_PATH}>Design system certification</Link>
         </li>
         <li>

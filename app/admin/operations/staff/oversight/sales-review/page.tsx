@@ -5,6 +5,7 @@ import { staffActorFromUser } from "@/lib/staff/actor";
 import { actorHasStaffCapability } from "@/lib/staff/permissions";
 import { StaffSalesReviewLauncher } from "@/components/admin/operations/staff/StaffSalesReviewLauncher";
 import { FlagshipReviewHubControls } from "@/components/admin/design-system/FlagshipReviewHubControls";
+import { CommercialActivationCertificationHub } from "@/components/admin/commercial-activation/CommercialActivationCertificationHub";
 import { loadSalesReviewManifest } from "@/lib/sales-intelligence/dev/review-manifest";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export default async function StaffSalesReviewHubPage() {
   const manifest = await loadSalesReviewManifest();
 
   return (
-    <div className="kxd-os-page kxd-os-page--ops kxd-flagship-review-page" style={{ padding: "2rem", maxWidth: 720 }}>
+    <div className="kxd-os-page kxd-os-page--ops kxd-flagship-review-page" style={{ padding: "2rem", maxWidth: 960 }}>
       <p className="kxd-os-meta">
         <Link href="/admin/operations/staff/oversight" className="kxd-os-link-quiet">
           Staff oversight
@@ -37,13 +38,16 @@ export default async function StaffSalesReviewHubPage() {
         <strong>Local development only.</strong> Isolated SQLite. Production sign-in will not work
         on this port.
       </div>
-      <h1 style={{ marginTop: "1rem" }}>Sales intelligence visual review</h1>
+      <h1 style={{ marginTop: "1rem" }}>KXD commercial activation review</h1>
       <p>
-        Review hub for founder sales and staff previews. Uses synthetic users and <code>[DEV]</code>{" "}
-        prospects only.
+        Unified hub for Flagship visual review, founder commercial command, and Cathy/Tyler staff
+        workspaces. Isolated SQLite with synthetic <code>[DEV]</code> data only.
       </p>
       <StaffSalesReviewLauncher manifest={manifest} />
       {process.env.KXD_SALES_DEV_ISOLATED === "1" ? <FlagshipReviewHubControls /> : null}
+      {process.env.KXD_SALES_DEV_ISOLATED === "1" ? (
+        <CommercialActivationCertificationHub meetingPrepLeadId={manifest?.leads.meetingPrepLeadId} />
+      ) : null}
       {process.env.KXD_SALES_DEV_ISOLATED === "1" ? (
         <section style={{ marginTop: "2rem" }}>
           <h2>Signature experiences</h2>

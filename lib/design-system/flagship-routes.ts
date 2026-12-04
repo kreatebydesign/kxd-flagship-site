@@ -6,6 +6,8 @@ export const FLAGSHIP_SUPPORTED_EXACT = new Set([
   "/admin/operations/today",
   "/admin/operations/design-system/flagship-review",
   "/admin/sales",
+  "/admin/sales/discover",
+  "/admin/sales/leads",
   "/admin/operations/staff/sales",
 ]);
 

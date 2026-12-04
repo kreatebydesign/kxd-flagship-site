@@ -86,6 +86,9 @@ async function main(): Promise<void> {
   const founderRoutes = [
     { slug: "founder-today", path: "/admin/operations/today" },
     { slug: "founder-sales", path: "/admin/sales" },
+    { slug: "opportunity-radar", path: "/admin/sales/discover" },
+    { slug: "lead-management", path: "/admin/sales/leads" },
+    { slug: "commercial-review-hub", path: "/admin/operations/staff/oversight/sales-review" },
     { slug: "design-cert", path: "/admin/operations/design-system/flagship-review" },
   ] as const;
 
@@ -118,6 +121,9 @@ async function main(): Promise<void> {
     await shot(page, `${tag}-staff-meetings-1440.png`);
     await page.goto(`${BASE}/admin/operations/staff/sales/performance`, { waitUntil: "networkidle" });
     await shot(page, `${tag}-staff-performance-1440.png`);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/admin/operations/staff/sales`, { waitUntil: "networkidle" });
+    await shot(page, `${tag}-staff-sales-390.png`);
   }
 
   await browser.close();

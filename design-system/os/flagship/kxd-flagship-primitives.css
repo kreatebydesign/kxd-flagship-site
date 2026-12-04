@@ -255,3 +255,32 @@ html.kxd-flagship-experience .kxd-os-ops-quick-cell:hover {
   border-color: var(--kxd-flagship-line) !important;
   box-shadow: 0 0 0 1px rgba(194, 170, 114, 0.12);
 }
+
+html.kxd-flagship-experience .kxd-os-page--ops {
+  background: var(--kxd-flagship-obsidian);
+  color: var(--kxd-flagship-platinum);
+}
+
+html.kxd-flagship-experience .kxd-os-page--ops h1,
+html.kxd-flagship-experience .kxd-os-page--ops h2,
+html.kxd-flagship-experience .kxd-os-page--ops h3 {
+  color: var(--kxd-flagship-ink);
+}
+
+html.kxd-flagship-experience .kxd-os-page--ops .kxd-os-meta {
+  color: var(--kxd-flagship-muted);
+}
+
+html.kxd-flagship-experience .kxd-os-page--ops a.kxd-os-link-quiet {
+  color: var(--kxd-flagship-gold);
+}
+
+html.kxd-flagship-experience .kxd-os-btn--primary {
+  background: linear-gradient(180deg, #d4bc84 0%, var(--kxd-flagship-gold) 100%) !important;
+  color: var(--kxd-flagship-void) !important;
+  border: 1px solid rgba(194, 170, 114, 0.55) !important;
+}
+
+html.kxd-flagship-experience .kxd-os-btn:not(.kxd-os-btn--ghost) {
+  border-color: var(--kxd-flagship-line-soft);
+}

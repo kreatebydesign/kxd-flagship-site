@@ -2,6 +2,20 @@
 
 Draft only. No production account, payroll activation, or compensation changes in isolated dev.
 
+Code reference: `lib/commercial-activation/cathy-onboarding-draft.ts` and `lib/staff/compensation/templates.ts` (`COMPENSATION_TEMPLATE_CATHY_LUNGER_DRAFT`).
+
+## Recognition points vs monetary compensation
+
+- **Scoreboard points** (`qualifiedMeetingBooked`, `qualifiedMeetingAttended`, and related catalog entries) are **nonfinancial recognition only**. They do not create payroll liability.
+- **Simulated** meeting bookings award **zero** meeting points.
+- **Test/live** provider confirmed bookings may award `qualifiedMeetingBooked` (25 pts). `qualifiedMeetingAttended` (50 pts) requires an explicit **attended** outcome; booking alone does not pay the attended bonus.
+- **Draft compensation terms** (hourly, commission %, qualified meeting **bonus cents**, performance tiers) stay in **draft** until founder approves payroll activation. Do not conflate points with wages.
+
+## Tyler preservation
+
+- Use the **existing** Tyler Rethwill production user and BDS configuration. Do **not** create a duplicate BDS account.
+- Isolated dev rehearses Tyler with `sales-dev+bds@kxd-sales-intelligence-verify.local` only.
+
 ## Role and workspace
 
 - Staff role: `client_development_specialist` (Client Development Specialist).

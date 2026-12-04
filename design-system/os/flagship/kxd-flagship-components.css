@@ -554,6 +554,78 @@
   font-weight: 500;
 }
 
+.kxd-commercial-cert-hub {
+  margin-top: 2rem;
+}
+
+.kxd-commercial-cert-table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.kxd-commercial-cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.kxd-commercial-cert-table th,
+.kxd-commercial-cert-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--kxd-flagship-line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.kxd-commercial-cert-table th {
+  color: var(--kxd-flagship-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kxd-commercial-cert-table__label {
+  display: block;
+  font-weight: 600;
+  color: var(--kxd-flagship-ink);
+}
+
+.kxd-commercial-cert-table__note {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--kxd-flagship-muted);
+  font-weight: 400;
+}
+
+.kxd-cert-badge {
+  display: inline-block;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--kxd-flagship-muted);
+}
+
+.kxd-cert-badge--certified {
+  background: rgba(194, 170, 114, 0.22);
+  color: var(--kxd-flagship-ink);
+}
+
+.kxd-cert-badge--conditional {
+  background: rgba(201, 162, 39, 0.15);
+  color: var(--kxd-flagship-platinum);
+}
+
+.kxd-cert-badge--pending {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--kxd-flagship-muted);
+}
+
 .kxd-flagship-ds-section {
   margin-bottom: 2.5rem;
 }

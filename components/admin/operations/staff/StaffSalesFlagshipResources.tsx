@@ -50,8 +50,26 @@ export function StaffSalesFlagshipResources({ data }: { data: StaffSalesListData
             <Link href="/admin/operations/staff/training">Training</Link>
           </li>
         </ul>
-        <p className="kxd-flagship-empty" style={{ marginTop: "1.25rem" }}>
-          Role: {experience.roleTitle}. {isCds ? "Focus on relationship development and qualified introductions." : "Focus on discovery, outreach, and qualification."}
+        <h2 className="kxd-flagship-subtitle" style={{ marginTop: "1.5rem" }}>
+          {isCds ? "Conversation guidance (CDS)" : "Qualification guidance (BDS)"}
+        </h2>
+        {isCds ? (
+          <ul className="kxd-flagship-review-hub__links">
+            <li>Lead with relationship context: how they heard about KXD, who referred them, and what changed recently.</li>
+            <li>Confirm decision makers and timeline before offering founder time.</li>
+            <li>Log every meaningful touch in the prospect record so Matt sees verified history.</li>
+            <li>Recognition points are milestones, not wages. Earnings and commission stay in My earnings.</li>
+          </ul>
+        ) : (
+          <ul className="kxd-flagship-review-hub__links">
+            <li>Qualify fit early: budget realism, timeline, and whether KXD is the right studio.</li>
+            <li>Use outreach logging on the prospect record; avoid parallel spreadsheets.</li>
+            <li>Book founder meetings only when discovery is credible and contact data is verified.</li>
+            <li>Booked meetings award recognition points only after test/live provider confirmation, not simulation.</li>
+          </ul>
+        )}
+        <p className="kxd-flagship-secondary-line" style={{ marginTop: "1.25rem" }}>
+          Role: {experience.roleTitle}. Pricing, proposals, and studio-wide revenue stay with Matt.
         </p>
       </section>
     </StaffSalesFlagshipFrame>
