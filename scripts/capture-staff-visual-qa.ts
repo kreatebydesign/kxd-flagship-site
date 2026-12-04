@@ -28,6 +28,12 @@ const PAGES = [
   { slug: "staff-performance", path: "/admin/operations/staff/sales/performance", role: "bds" as const, wait: ".kxd-product-page" },
   { slug: "staff-earnings", path: "/admin/operations/staff/sales/earnings", role: "bds" as const, wait: ".kxd-product-page" },
   { slug: "staff-my-work", path: "/admin/operations/staff/my-work", role: "bds" as const, wait: ".kxd-product-page" },
+  {
+    slug: "workspace-review",
+    path: "/admin/operations/staff/oversight/workspace-review",
+    role: "founder" as const,
+    wait: ".kxd-product-workspace-review",
+  },
 ] as const;
 
 const VIEWPORTS = [
@@ -48,12 +54,17 @@ async function main(): Promise<void> {
   const page = await context.newPage();
   page.setDefaultTimeout(120_000);
 
-  let sessionRole: "bds" | "cds" | null = null;
+  let sessionRole: "bds" | "cds" | "founder" | null = null;
 
-  async function ensureRole(role: "bds" | "cds"): Promise<void> {
+  async function ensureRole(role: "bds" | "cds" | "founder"): Promise<void> {
     if (sessionRole === role) return;
     await context.clearCookies();
-    const cred = role === "cds" ? creds.credentials.cds : creds.credentials.bds;
+    const cred =
+      role === "cds"
+        ? creds.credentials.cds
+        : role === "founder"
+          ? creds.credentials.founder
+          : creds.credentials.bds;
     await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
     await loginIsolatedAdmin(BASE, context.request, context, cred);
     sessionRole = role;

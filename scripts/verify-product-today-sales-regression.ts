@@ -1,31 +1,69 @@
 /**
- * Captures fresh Today + Sales at 1440 and compares layout regions to approved baseline.
- * Uses Playwright screenshots + size/checksum sanity (not pixel-perfect without pixelmatch).
+ * Captures approved screens at 1440 and compares to baselines (size + hash sanity).
+ * Pixel-perfect diff is a follow-up; this catches major layout/canvas regressions.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { chromium } from "playwright";
+import { chromium, type BrowserContext } from "playwright";
 import { loadIsolatedDevCreds, loginIsolatedAdmin } from "./lib/playwright-isolated-login.ts";
 
 const BASE = (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
-const BASELINE = path.join(
+const FOUNDER_BASELINE = path.join(
   process.cwd(),
   "storage/qa/product-foundation-visual/2026-12-04T07-21-06-192Z",
 );
 
 const CHECKS = [
-  { slug: "today", path: "/admin/operations/today", wait: ".kxd-product-today" },
-  { slug: "sales", path: "/admin/sales", wait: ".kxd-product-sales" },
+  {
+    slug: "today",
+    path: "/admin/operations/today",
+    wait: ".kxd-product-today",
+    baselineDir: FOUNDER_BASELINE,
+    role: "founder" as const,
+  },
+  {
+    slug: "sales",
+    path: "/admin/sales",
+    wait: ".kxd-product-sales",
+    baselineDir: FOUNDER_BASELINE,
+    role: "founder" as const,
+  },
+  {
+    slug: "staff-today",
+    path: "/admin/operations/staff",
+    wait: ".kxd-product-staff-today",
+    baselineDir: path.join(process.cwd(), "storage/qa/product-staff-today-approved"),
+    role: "bds" as const,
+  },
 ] as const;
 
 function shaFile(p: string): string {
   return createHash("sha256").update(fs.readFileSync(p)).digest("hex");
 }
 
+async function ensureRole(
+  context: BrowserContext,
+  page: Awaited<ReturnType<BrowserContext["newPage"]>>,
+  role: "founder" | "bds",
+  current: { role: "founder" | "bds" | null },
+  creds: ReturnType<typeof loadIsolatedDevCreds>,
+): Promise<void> {
+  if (current.role === role) return;
+  await context.clearCookies();
+  await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
+  await loginIsolatedAdmin(
+    BASE,
+    context.request,
+    context,
+    role === "bds" ? creds.credentials.bds : creds.credentials.founder,
+  );
+  current.role = role;
+}
+
 async function main(): Promise<void> {
-  for (const slug of ["today", "sales"]) {
-    const base = path.join(BASELINE, `${slug}__laptop-1440.png`);
+  for (const check of CHECKS) {
+    const base = path.join(check.baselineDir, `${check.slug}__laptop-1440.png`);
     if (!fs.existsSync(base)) {
       console.error(`Missing baseline: ${base}`);
       process.exit(1);
@@ -36,8 +74,7 @@ async function main(): Promise<void> {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
-  await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.founder);
+  const session = { role: null as "founder" | "bds" | null };
 
   const outDir = path.join(process.cwd(), "storage/qa/product-regression-latest");
   fs.mkdirSync(outDir, { recursive: true });
@@ -45,12 +82,13 @@ async function main(): Promise<void> {
   let failures = 0;
 
   for (const check of CHECKS) {
+    await ensureRole(context, page, check.role, session, creds);
     await page.goto(`${BASE}${check.path}`, { waitUntil: "domcontentloaded" });
     await page.locator(check.wait).waitFor({ state: "visible", timeout: 90_000 });
     const fresh = path.join(outDir, `${check.slug}__laptop-1440.png`);
     await page.screenshot({ path: fresh, fullPage: true });
 
-    const basePath = path.join(BASELINE, `${check.slug}__laptop-1440.png`);
+    const basePath = path.join(check.baselineDir, `${check.slug}__laptop-1440.png`);
     const baseStat = fs.statSync(basePath);
     const freshStat = fs.statSync(fresh);
     const sizeRatio = freshStat.size / baseStat.size;
@@ -65,7 +103,7 @@ async function main(): Promise<void> {
         console.log(`${check.slug}: identical to approved baseline hash.`);
       } else {
         console.log(
-          `${check.slug}: size OK, hash differs (dynamic data expected). Compare visually: ${fresh} vs ${basePath}`,
+          `${check.slug}: size OK, hash differs (dynamic data possible). Compare: ${fresh} vs ${basePath}`,
         );
       }
     }
@@ -82,10 +120,10 @@ async function main(): Promise<void> {
 
   await browser.close();
   if (failures > 0) {
-    console.error(`Today/Sales regression: ${failures} issue(s).`);
+    console.error(`Approved-screen regression: ${failures} issue(s).`);
     process.exit(1);
   }
-  console.log("Today/Sales regression probes passed. Review hash-diff screenshots if data changed.");
+  console.log("Approved-screen regression probes passed. Review hash-diff screenshots if data changed.");
 }
 
 main().catch((e) => {

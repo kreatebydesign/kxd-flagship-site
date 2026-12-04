@@ -8,7 +8,9 @@ After scalable primitive migration, expect **shell-only → 0** for operations z
 
 ## Completed since `0b0e1425`
 
-- **Staff Sales reconstruction:** `ProductStaffSalesWorkspace` mirrors founder `SalesProductExperience` (metrics, pipeline aside, search, opp tables, no revenue column); `ProductStaffProspectPanel` + `ProductStaffProspectWorkSurface`; `lib/staff/sales/product-derivations.ts`; removed `ProductStaffSalesScreen.tsx`
+- **Workspace review (rejected → product):** `WorkspaceReviewProductScreen` — founder Sales composition; staff directory table; flagship/classic hub controls removed from product path; `loadWorkspaceReviewProfiles`
+- **Staff Sales reconstruction:** `ProductStaffSalesWorkspace` mirrors founder `SalesProductExperience`; staff earnings product polish
+- **QA discipline:** `storage/qa/product-staff-visual/` gitignored; approved baselines kept; regression includes staff-today hash check
 - **Approved screens protected:** founder Today/Sales + staff Today baselines (`product-foundation-visual/2026-12-04T07-21-06-192Z`, `product-staff-today-approved/`)
 - Staff visual **after** `2026-12-04T08-15-07-398Z` — BD/CDS 1440+390 inspected vs founder Sales; before shots in `product-staff-sales-before/`
 - Product-aware `KxdPage`, `OperationsPageHero`, full `OpsBriefing` toolkit

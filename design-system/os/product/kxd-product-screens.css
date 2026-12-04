@@ -471,6 +471,17 @@ html.kxd-product-experience .kxd-product-staff-section-body {
   max-width: none;
 }
 
+html.kxd-product-experience .kxd-product-isolated-notice {
+  margin: 0 0 var(--kxd-product-space-6);
+  padding-bottom: var(--kxd-product-space-4);
+  border-bottom: 1px solid var(--kxd-product-border-subtle);
+}
+
+html.kxd-product-experience .kxd-product-isolated-notice a {
+  color: var(--kxd-product-text-primary);
+  font-weight: 500;
+}
+
 html.kxd-product-experience .kxd-product-sr-only {
   position: absolute;
   width: 1px;

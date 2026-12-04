@@ -57,6 +57,8 @@ storage/branded-monthly-reports/
 storage/don-your-space-deliverables/
 storage/qa/*.sqlite
 storage/qa/batch1-qa-meta.json
+storage/qa/product-staff-visual/
+storage/qa/product-regression-latest/
 storage/perf/batch1-nav-performance/
 storage/perf/founder-hybrid-visual/
 storage/perf/batch3a-visual/
