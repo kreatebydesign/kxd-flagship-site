@@ -72,11 +72,19 @@ Run `npm run generate:admin-route-inventory` → `docs/generated/admin-route-inv
 
 ## Regression (run after server picks up changes)
 
+Restart dev with isolated env so layouts receive `KXD_SALES_DEV_ISOLATED=1`:
+
 ```bash
-npm run verify:commercial-workflow-e2e
-npm run verify:flagship-runtime-default
+KXD_SALES_DEV_ISOLATED=1 PORT=3001 npm run dev
+```
+
+```bash
+npm run verify:commercial-workflow-e2e   # PASS (this batch)
+npm run verify:flagship-runtime-default    # requires fresh dev login + seeded creds file
 npm run verify:flagship-responsive-qa
 ```
+
+`verify:flagship-runtime-default` asserts Flagship `html` class and canvas token **without** `kxd_flagship_preview` cookie after login.
 
 ## Remaining work (honest)
 
