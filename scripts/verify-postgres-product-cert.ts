@@ -60,9 +60,14 @@ function main(): void {
 
   for (const cmd of steps) {
     console.log(`\n▶ ${cmd}\n`);
+    const isMigrate = cmd.startsWith("npm run migrate");
+    const autoConfirmDevPush =
+      isMigrate && !migrateCmd.includes("local");
     execSync(cmd, {
-      stdio: "inherit",
-      env: cmd.startsWith("npm run migrate") ? migrateEnv : env,
+      env: isMigrate ? migrateEnv : env,
+      // Payload prompts when a dev push migration (batch -1) exists on staging; cert must not hang.
+      stdio: autoConfirmDevPush ? ["pipe", "inherit", "inherit"] : "inherit",
+      input: autoConfirmDevPush ? "y\n" : undefined,
     });
   }
 
