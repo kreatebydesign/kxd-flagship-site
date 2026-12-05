@@ -18,6 +18,18 @@ function record(name: string, ok: boolean, detail?: string): void {
   console.log(ok ? `PASS ${name}` : `FAIL ${name}${detail ? ` — ${detail}` : ""}`);
 }
 
+async function teardownPayload(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+): Promise<void> {
+  try {
+    if (typeof payload.destroy === "function") {
+      await payload.destroy();
+    }
+  } catch {
+    /* best-effort pool release for CLI exit */
+  }
+}
+
 async function main(): Promise<void> {
   const target = resolveDbTarget();
   console.log(formatDbTarget(target));
@@ -47,6 +59,7 @@ async function main(): Promise<void> {
 
   if (!bdsActor) {
     printSummary();
+    await teardownPayload(payload);
     process.exit(1);
   }
 
@@ -147,7 +160,9 @@ async function main(): Promise<void> {
   record("radar manual intake", radar.id > 0);
 
   printSummary();
-  if (checks.some((c) => !c.ok)) process.exit(1);
+  const failed = checks.some((c) => !c.ok);
+  await teardownPayload(payload);
+  process.exit(failed ? 1 : 0);
 }
 
 function printSummary(): void {
