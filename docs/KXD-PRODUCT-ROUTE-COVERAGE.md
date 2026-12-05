@@ -1,6 +1,6 @@
 # KXD OS product route coverage matrix
 
-Generated: 2026-12-05T03:19:38.547Z
+Generated: 2026-12-05T03:52:34.193Z
 
 Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e100`).
 

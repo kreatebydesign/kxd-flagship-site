@@ -4,7 +4,7 @@
 
 ## Final verdict: **PASS (local certification complete)**
 
-`cert-run.json` reports `"pass": true` (`2026-12-05T03:25:16Z`, anchor `7f1e4ddf` plus compiler-closure commit). TypeScript (`npx tsc --noEmit`) is **zero errors**. Production `npm run build` passes.
+`cert-run.json` reports `"pass": true` (`2026-12-05T03:52:58Z`, commit **`e1af3b29`**). Prior route-closure anchor: **`7f1e4ddf`** (`rc/kxd-os-sales-intelligence-s1-20261204`). TypeScript (`npx tsc --noEmit`) is **zero errors**. Production `npm run build` passes.
 
 `npm run verify:product-certification` (with staging Postgres env) completes with:
 
@@ -25,7 +25,8 @@ Creative direction remains locked. Closure work is fixtures, cert harness, and d
 | Item | Value |
 |------|--------|
 | Branch | `feat/sales-intelligence-s1` |
-| RC tags | `rc/kxd-os-sales-intelligence-s1-20261204` (route closure), `rc/kxd-os-sales-intelligence-s1-20261205-compiler-certified` (TS + green bundle) |
+| Commits | `6680a622` (TS closure), `e1af3b29` (Postgres cert harness + green bundle) |
+| RC tags | `rc/kxd-os-sales-intelligence-s1-20261204` → `7f1e4ddf`; `rc/kxd-os-sales-intelligence-s1-20261205-compiler-certified` → `e1af3b29` |
 | Route smoke | `storage/qa/product-route-certification/latest-report.json` (187/187; re-run with bundle) |
 | Bundle artifact | `storage/qa/product-route-certification/cert-run.json` (`pass: true`) |
 | Isolated dev | `http://localhost:3001`, `KXD_SALES_DEV_ISOLATED=1` |
@@ -107,7 +108,7 @@ KXD_SERVER_ONLY_SHIM=1 node --import ./scripts/shims/register-server-only.mjs --
   --env-file=/path/to/staging.env npm run verify:postgres-product-cert
 ```
 
-Remote migrate uses `migrate:production` with `KXD_CONFIRM_PRODUCTION_MIGRATE=1` after branch verification. Refuses production main branch URL patterns.
+Remote migrate uses `migrate:production` with `KXD_CONFIRM_PRODUCTION_MIGRATE=1` after branch verification. Refuses production main branch URL patterns. When Payload records a dev-push migration (`batch -1`) on staging, `verify-postgres-product-cert` auto-confirms the migrate prompt so the bundle does not hang unattended.
 
 **Cost:** No new paid services required for certification; uses existing Neon project/branch compute.
 
