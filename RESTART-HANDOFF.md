@@ -2,6 +2,7 @@
 
 **Checkpoint:** 2026-12-04 (local, pre–Mac restart)  
 **Resumed:** 2026-12-04 post unexpected shutdown — dev server restored; verify 11/11; see `docs/founder-review/PRIMAL-STRATEGIC-AGREEMENT-V4-FOUNDER-REVIEW-PACKAGE.md`  
+**Local admin:** SQLite had zero `users` rows (Payload showed create-first-user). Provisioned `matt@kreatebydesign.com` via `scripts/ensure-local-founder-admin.ts`; credentials in Desktop review folder `LOCAL-ADMIN-CREDENTIALS.txt` (gitignored).  
 **Safe to restart:** Yes (after this commit; no push performed)
 
 ## Workspace
