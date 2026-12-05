@@ -102,7 +102,7 @@ export async function getEliteExecutiveContext(
       sort: "-awardedAt",
       overrideAccess: true,
     });
-    recentAchievements = (events.docs as Array<Record<string, unknown>>).map((doc) => ({
+    recentAchievements = events.docs.map((doc) => ({
       eventKind: String(doc.eventKind ?? "achievement"),
       points: Number(doc.points ?? 0),
       awardedAt: String(doc.awardedAt ?? doc.createdAt ?? ""),

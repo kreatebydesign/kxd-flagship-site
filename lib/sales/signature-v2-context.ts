@@ -83,7 +83,7 @@ export async function getSignatureV2Context(
       if (bucket) bucket.count += 1;
     }
 
-    for (const raw of achievements.docs as Array<Record<string, unknown>>) {
+    for (const raw of achievements.docs) {
       const staff = raw.staffUser;
       let staffLabel = "Team";
       if (staff && typeof staff === "object" && "displayName" in staff) {

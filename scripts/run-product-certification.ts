@@ -9,7 +9,7 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, "storage/qa/product-route-certification");
 fs.mkdirSync(OUT, { recursive: true });
 
-const steps: { name: string; cmd: string }[] = [
+const allSteps: { name: string; cmd: string }[] = [
   { name: "ensure-product-certification-fixtures", cmd: "npm run ensure:product-certification-fixtures" },
   { name: "generate-product-route-coverage", cmd: "npm run generate:product-route-coverage" },
   { name: "tsc", cmd: "npx tsc --noEmit" },
@@ -40,6 +40,11 @@ const steps: { name: string; cmd: string }[] = [
   { name: "postgres-product-cert", cmd: "npm run verify:postgres-product-cert" },
 ];
 
+const steps =
+  process.env.KXD_PRODUCT_CERT_SKIP_FIXTURES === "1"
+    ? allSteps.filter((s) => s.name !== "ensure-product-certification-fixtures")
+    : allSteps;
+
 const results: Array<{
   name: string;
   ok: boolean;
@@ -57,6 +62,11 @@ for (const step of steps) {
         ...process.env,
         KXD_SALES_DEV_ISOLATED: process.env.KXD_SALES_DEV_ISOLATED ?? "1",
         KXD_SERVER_ONLY_SHIM: process.env.KXD_SERVER_ONLY_SHIM ?? "1",
+        PAYLOAD_SQLITE_PATH:
+          process.env.PAYLOAD_SQLITE_PATH ??
+          "file:./storage/qa/sales-intelligence-s1.sqlite",
+        DATABASE_URI: "",
+        DATABASE_URL: "",
         KXD_SALES_STAGING_POSTGRES_CERTIFY:
           process.env.KXD_SALES_STAGING_POSTGRES_CERTIFY ?? "",
         KXD_SALES_STAGING_DATABASE_URL: process.env.KXD_SALES_STAGING_DATABASE_URL ?? "",
