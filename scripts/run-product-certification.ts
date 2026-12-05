@@ -4,10 +4,23 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { acquireProductCertRunLock } from "./lib/product-cert-run-lock.ts";
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "storage/qa/product-route-certification");
 fs.mkdirSync(OUT, { recursive: true });
+
+const commitSha = execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim();
+const { release, setStage, markStageComplete } = acquireProductCertRunLock(commitSha);
+process.on("exit", release);
+process.on("SIGINT", () => {
+  release();
+  process.exit(130);
+});
+process.on("SIGTERM", () => {
+  release();
+  process.exit(143);
+});
 
 const allSteps: { name: string; cmd: string }[] = [
   { name: "ensure-product-certification-fixtures", cmd: "npm run ensure:product-certification-fixtures" },
@@ -52,7 +65,10 @@ const results: Array<{
   externalBlocker?: boolean;
 }> = [];
 
+const runStartedAt = Date.now();
+
 for (const step of steps) {
+  setStage(step.name);
   process.stdout.write(`\n▶ ${step.name}\n`);
   try {
     execSync(step.cmd, {
@@ -73,6 +89,7 @@ for (const step of steps) {
       },
     });
     results.push({ name: step.name, ok: true });
+    markStageComplete(step.name);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     const status =
@@ -87,12 +104,14 @@ for (const step of steps) {
       continue;
     }
     results.push({ name: step.name, ok: false, error: msg });
+    markStageComplete(step.name);
   }
 }
 
 const payload = {
   completedAt: new Date().toISOString(),
-  commit: execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(),
+  commit: commitSha,
+  durationMs: Date.now() - runStartedAt,
   results,
   pass: results.every((r) => r.ok),
   externalBlockers: results.filter(

@@ -114,6 +114,14 @@ Remote migrate uses `migrate:production` with `KXD_CONFIRM_PRODUCTION_MIGRATE=1`
 
 ---
 
+## Certification concurrency (resolved)
+
+`npm run verify:product-certification` acquires an exclusive lock at `storage/qa/product-route-certification/cert-run.lock`. Live progress is written to `cert-run-live.json`; stage history is appended to `cert-run.log`. A second concurrent start exits with code **3** instead of spawning duplicate Playwright or Postgres work. Stale locks (dead PID or older than six hours) are reclaimed automatically; use `KXD_PRODUCT_CERT_FORCE=1` only after verifying no active run.
+
+Prior duplicate runs (e.g. paired empty timestamp folders under `product-route-certification/`) align with overlapping starts before this guard; completed evidence is in `cert-run.json` (`pass: true`, commit `897cb5ae`) and `latest-report.json` (`187/187`).
+
+---
+
 ## How to re-run
 
 ```bash
