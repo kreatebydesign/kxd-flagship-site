@@ -1,6 +1,7 @@
 # Restart handoff — kxd-os-primary
 
 **Checkpoint:** 2026-12-04 (local, pre–Mac restart)  
+**Resumed:** 2026-12-04 post unexpected shutdown — dev server restored; verify 11/11; see `docs/founder-review/PRIMAL-STRATEGIC-AGREEMENT-V4-FOUNDER-REVIEW-PACKAGE.md`  
 **Safe to restart:** Yes (after this commit; no push performed)
 
 ## Workspace
