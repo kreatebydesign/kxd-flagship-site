@@ -4,7 +4,7 @@
 
 ## Final verdict: **PASS (local certification complete)**
 
-`cert-run.json` reports `"pass": true` (`2026-12-05T03:52:58Z`, commit **`e1af3b29`**). Prior route-closure anchor: **`7f1e4ddf`** (`rc/kxd-os-sales-intelligence-s1-20261204`). TypeScript (`npx tsc --noEmit`) is **zero errors**. Production `npm run build` passes.
+`cert-run.json` reports `"pass": true` (`2026-12-05T06:26:34Z`, commit **`897cb5ae`**). Prior anchors: **`7f1e4ddf`** (route closure, `rc/kxd-os-sales-intelligence-s1-20261204`), **`e1af3b29`** (compiler + Postgres harness). TypeScript (`npx tsc --noEmit`) is **zero errors**. Production `npm run build` passes.
 
 `npm run verify:product-certification` (with staging Postgres env) completes with:
 
@@ -25,8 +25,8 @@ Creative direction remains locked. Closure work is fixtures, cert harness, and d
 | Item | Value |
 |------|--------|
 | Branch | `feat/sales-intelligence-s1` |
-| Commits | `6680a622` (TS closure), `e1af3b29` (Postgres cert harness + green bundle) |
-| RC tags | `rc/kxd-os-sales-intelligence-s1-20261204` → `7f1e4ddf`; `rc/kxd-os-sales-intelligence-s1-20261205-compiler-certified` → `e1af3b29` |
+| Certified commit | **`897cb5ae`** (operational cert CLI exit + full bundle pass) |
+| RC tags | `rc/kxd-os-sales-intelligence-s1-20261204` → `7f1e4ddf`; `rc/kxd-os-sales-intelligence-s1-20261205-compiler-certified` → `e1af3b29`; `rc/kxd-os-sales-intelligence-s1-20261205-final` → `897cb5ae` |
 | Route smoke | `storage/qa/product-route-certification/latest-report.json` (187/187; re-run with bundle) |
 | Bundle artifact | `storage/qa/product-route-certification/cert-run.json` (`pass: true`) |
 | Isolated dev | `http://localhost:3001`, `KXD_SALES_DEV_ISOLATED=1` |
