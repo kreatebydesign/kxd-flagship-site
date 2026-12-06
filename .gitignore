@@ -68,6 +68,9 @@ storage/perf/batch3d-work-visual/
 .connect/
 report-output/
 
+# Local ops credentials (never commit)
+.credentials/
+
 # Local Build 1 QA credentials (never commit)
 .qa-build1-creds.tmp
 .qa-primal-phase1-build1/
