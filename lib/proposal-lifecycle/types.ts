@@ -470,6 +470,16 @@ export interface ContractLifecyclePackage {
    * Additive JSON only — never rewrites accepted legal terms.
    */
   commercialMaterialization?: import("./post-acceptance-materialization.ts").CommercialMaterializationState | null;
+  /** Strategic master agreement — frozen version + client-first signing (JSON only). */
+  strategicExecution?: {
+    frozenDocumentHash: string;
+    frozenAgreementVersion: string;
+    frozenAt: string;
+    signingOrder: "client-first";
+    intendedSignerEmail?: string | null;
+    intendedSignerName?: string | null;
+    executedContentHash?: string | null;
+  } | null;
 }
 
 export interface LifecycleAuditEvent {

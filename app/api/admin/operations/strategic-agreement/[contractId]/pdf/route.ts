@@ -4,6 +4,7 @@ import { denyUnlessOperatorClientAccess } from "@/lib/staff/operator-client-acce
 import { renderStrategicMasterAgreementPdf } from "@/lib/strategic-master-agreement/export-pdf";
 import { loadStrategicMasterAgreementById } from "@/lib/strategic-master-agreement/load-contract";
 import { composeStrategicMasterAgreementBody } from "@/lib/strategic-master-agreement/compose-body";
+import { isPrimalStrategicExportFilename } from "@/lib/strategic-master-agreement/primal-guard";
 
 export const dynamic = "force-dynamic";
 
@@ -36,10 +37,15 @@ export async function GET(
     title: loaded.pkg.title,
     version: loaded.pkg.agreementVersion,
     reviewStatusLabel: loaded.pkg.reviewStatusLabel,
+    clientDisplayName: loaded.pkg.clientDisplayName,
     body,
+    variant: "black-gold",
+    commercial: loaded.pkg.commercial,
   });
 
-  const filename = `strategic-agreement-v${loaded.pkg.agreementVersion}-draft.pdf`;
+  const filename = isPrimalStrategicExportFilename(loaded.pkg.seedKey)
+    ? `primal-strategic-agreement-v${loaded.pkg.agreementVersion}-draft.pdf`
+    : `strategic-agreement-v${loaded.pkg.agreementVersion}-draft.pdf`;
   return new NextResponse(new Uint8Array(pdf), {
     status: 200,
     headers: {

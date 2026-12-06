@@ -54,7 +54,7 @@ export function formatPrimalFounderConfidentialNotes(): string {
     "CONFIDENTIAL — FOUNDER COMMERCIAL RECORD (Primal Motorsports)",
     `Strategic classification: ${row.strategicAccountClassification}`,
     `Annual contracted value: $${row.annualContractedValueUsd.toLocaleString("en-US")}`,
-    `Verified paid (Stripe PRIMAL-0024 / in_1UfiTjH7v7C2pv8kPp1njRAa): $${row.verifiedPaidFirstInstallmentUsd.toLocaleString("en-US")}`,
+    `Stripe paid PRIMAL-0024 / in_1UfiTjH7v7C2pv8kPp1njRAa (inpay_1UhcN1H7v7C2pv8k8EAfmTz8, payment_record): $${row.verifiedPaidFirstInstallmentUsd.toLocaleString("en-US")} — not described as bank-reconciled`,
     `Second installment (Stripe draft in_1UitzyH7v7C2pv8kx5wFVxTo — do not issue): $${row.secondInstallmentUsd.toLocaleString("en-US")} due ${row.secondInstallmentDue}`,
     `Open accommodations pending execution (JMENWKFQ-0021 + PRIMAL-0022): $${row.proposedInvoiceAccommodationsUsd.toLocaleString("en-US")}`,
     `Engineering allocation: ${row.initialEngineeringAllocationHours} hours — ${row.initialEngineeringReconciliationNote}`,

@@ -2,7 +2,11 @@ import "server-only";
 
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { normalizeLifecyclePackage } from "@/lib/proposal-lifecycle/package";
+import {
+  emptyLifecyclePackage,
+  normalizeLifecyclePackage,
+} from "@/lib/proposal-lifecycle/package";
+import type { ContractLifecyclePackage } from "@/lib/proposal-lifecycle/types";
 import { resolveClientFacingAgreementBody } from "@/lib/proposal-lifecycle/resolve-client-facing-agreement-body";
 import { parseStrategicMasterAgreementPackage, isStrategicMasterAgreementSource } from "./parse-package";
 
@@ -16,6 +20,7 @@ export type LoadedStrategicMasterAgreement = {
   pkg: NonNullable<ReturnType<typeof parseStrategicMasterAgreementPackage>>;
   clientFacingBody: string;
   contractStatus: string;
+  lifecycle: ContractLifecyclePackage;
 };
 
 export async function loadStrategicMasterAgreementById(
@@ -47,7 +52,9 @@ export async function loadStrategicMasterAgreementById(
   const pkg = parseStrategicMasterAgreementPackage(contract.legalProvisions);
   if (!pkg) return null;
 
-  const lifecycle = normalizeLifecyclePackage(contract.lifecyclePackage);
+  const lifecycle = normalizeLifecyclePackage(
+    contract.lifecyclePackage ?? emptyLifecyclePackage(),
+  );
   const clientFacingBody = resolveClientFacingAgreementBody(
     {
       body: contract.body,
@@ -65,6 +72,7 @@ export async function loadStrategicMasterAgreementById(
     pkg,
     clientFacingBody,
     contractStatus: String(contract.status ?? "draft"),
+    lifecycle,
   };
 }
 

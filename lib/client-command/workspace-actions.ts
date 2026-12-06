@@ -34,8 +34,13 @@ export function buildWorkspaceQuickActions(
       href: `/admin/operations/client-command/${clientId}?tab=timeline`,
     },
     {
+      id: "commercial-agreements",
+      label: "Agreements workspace",
+      href: `/admin/operations/client-command/${clientId}?tab=commercial&section=agreements`,
+    },
+    {
       id: "create-invoice",
-      label: "Create Invoice",
+      label: "Create proposal",
       href: proposalHref(clientId),
     },
     {

@@ -2,14 +2,14 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { appendAudit, emptyLifecyclePackage } from "@/lib/proposal-lifecycle/package";
 import { composeStrategicMasterAgreementBody } from "./compose-body";
-import { formatPrimalFounderConfidentialNotes } from "./primal-founder-account";
 import { computeStrategicAgreementDocumentHash } from "./document-hash";
 import { resolveStrategicMasterAgreementClientFacingBody } from "./resolve-client-facing";
+import { PRIMAL_STRATEGIC_AGREEMENT_SEED_KEY, PRIMAL_STRATEGIC_AGREEMENT_TITLE } from "./primal-v4-draft";
 import {
-  buildPrimalStrategicAgreementV4Package,
-  PRIMAL_STRATEGIC_AGREEMENT_SEED_KEY,
-  PRIMAL_STRATEGIC_AGREEMENT_TITLE,
-} from "./primal-v4-draft";
+  buildPrimalStrategicAgreementV5Package,
+  PRIMAL_STRATEGIC_AGREEMENT_V5_SEED_KEY,
+} from "./primal-v5/primal-v5-draft";
+import { formatPrimalV5FounderExecutiveNotes } from "./primal-v5/founder-assessments";
 import { STRATEGIC_MASTER_AGREEMENT_SOURCE } from "./types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -56,6 +56,7 @@ async function findExistingSeedContract(clientId: number): Promise<AnyDoc | null
     const key = legal?.strategicMasterAgreement?.seedKey;
     if (
       key === PRIMAL_STRATEGIC_AGREEMENT_SEED_KEY ||
+      key === PRIMAL_STRATEGIC_AGREEMENT_V5_SEED_KEY ||
       key === "primal-motorsports-master-strategic-v3"
     ) {
       return doc;
@@ -107,9 +108,9 @@ async function upsertExecutiveProfile(clientId: number, clientName: string): Pro
 }
 
 export async function upsertPrimalStrategicAgreementDraft(): Promise<PrimalStrategicAgreementSeedResult> {
-  const pkg = buildPrimalStrategicAgreementV4Package();
+  const pkg = buildPrimalStrategicAgreementV5Package();
   const body = composeStrategicMasterAgreementBody(pkg);
-  const founderNotes = formatPrimalFounderConfidentialNotes();
+  const founderNotes = formatPrimalV5FounderExecutiveNotes();
   const clientFacingPreview = resolveStrategicMasterAgreementClientFacingBody({
     body,
     legalProvisions: { strategicMasterAgreement: pkg },

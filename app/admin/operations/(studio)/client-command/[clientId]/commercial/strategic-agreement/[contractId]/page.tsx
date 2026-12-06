@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { FounderRecordChrome } from "@/components/admin/operations/shared/FounderRecordChrome";
 import { StrategicMasterAgreementReview } from "@/components/strategic-agreement/StrategicMasterAgreementReview";
 import { getPayloadAdminUser } from "@/lib/admin/auth";
 import { staffActorFromUser } from "@/lib/staff";
@@ -40,11 +40,10 @@ export default async function StrategicAgreementReviewPage({
 
   return (
     <OperationsShell activeId="clients" clientId={clientId}>
-      <header className="kxd-os-commercial-detail__crumbs" style={{ marginBottom: "1rem" }}>
-        <Link href={adminAgreementPath} className="kxd-os-link-quiet">
-          ← Commercial agreement workspace
-        </Link>
-      </header>
+      <FounderRecordChrome
+        backHref={adminAgreementPath}
+        backLabel="← Commercial agreement workspace"
+      >
       <StrategicMasterAgreementReview
         pkg={loaded.pkg}
         clientFacingBody={loaded.clientFacingBody}
@@ -53,7 +52,13 @@ export default async function StrategicAgreementReviewPage({
         showFounderConfidential={showFounder}
         founderConfidentialText={loaded.executiveNotes}
         backHref={adminAgreementPath}
+        contractId={contractId}
+        clientId={clientId}
+        contractStatus={loaded.contractStatus}
+        lifecycle={loaded.lifecycle}
+        previewHref={`/admin/operations/client-command/${clientId}/commercial/strategic-agreement/${contractId}/preview`}
       />
+      </FounderRecordChrome>
     </OperationsShell>
   );
 }
