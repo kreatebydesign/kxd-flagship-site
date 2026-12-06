@@ -4,19 +4,26 @@
  */
 
 .kxd-founder-hybrid {
-  --kxd-founder-sidebar-bg: #2b2b2e;
-  --kxd-founder-sidebar-text: #e8e6e1;
-  --kxd-founder-sidebar-muted: #a8a6a0;
-  --kxd-founder-sidebar-active: #f5f2eb;
-  --kxd-founder-sidebar-accent: #3d6ea8;
-  --kxd-founder-workspace-bg: #f4f1ea;
-  --kxd-founder-surface: #ffffff;
-  --kxd-founder-border: #dcd7ce;
-  --kxd-founder-text: #1a1a1c;
-  --kxd-founder-text-muted: #5c5c60;
+  --kxd-founder-sidebar-bg: #0c0b0a;
+  --kxd-founder-sidebar-text: #f5f2eb;
+  --kxd-founder-sidebar-muted: #b8b2a6;
+  --kxd-founder-sidebar-active: #ffffff;
+  --kxd-founder-sidebar-accent: #c2aa72;
+  --kxd-founder-workspace-bg: #ece8e1;
+  --kxd-founder-surface: #faf8f4;
+  --kxd-founder-border: #d4cec3;
+  --kxd-founder-text: #141312;
+  --kxd-founder-text-muted: #5a5650;
   --kxd-os-sidebar-width: 15.5rem;
   --kxd-os-bg-page: var(--kxd-founder-workspace-bg);
   --kxd-os-bg-canvas: var(--kxd-founder-workspace-bg);
+  --kxd-os-bg-surface: var(--kxd-founder-surface);
+  --kxd-os-text-primary: var(--kxd-founder-text);
+  --kxd-os-text-secondary: var(--kxd-founder-text-muted);
+  --kxd-os-text-muted: var(--kxd-founder-text-muted);
+  --kxd-os-accent: var(--kxd-founder-sidebar-accent);
+  --kxd-os-accent-hover: #d0b984;
+  --kxd-os-font-display: Georgia, "Iowan Old Style", Palatino, serif;
 }
 
 .kxd-founder-hybrid .kxd-os-sidebar {
@@ -101,9 +108,10 @@
 
 .kxd-founder-sidebar__link--active {
   color: var(--kxd-founder-sidebar-active);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(194, 170, 114, 0.14);
+  border-color: rgba(194, 170, 114, 0.35);
   box-shadow: inset 3px 0 0 var(--kxd-founder-sidebar-accent);
+  font-weight: 600;
 }
 
 .kxd-founder-sidebar__foot {
@@ -1209,5 +1217,283 @@ html.kxd-founder-mobile-nav-open {
 @media (max-width: 480px) {
   .kxd-founder-today__metrics.kxd-founder-clients__metrics {
     grid-template-columns: 1fr;
+  }
+}
+
+/* —— Founder record pages (shared grid: back link, title, actions) —— */
+
+.kxd-founder-hybrid .kxd-os-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2.5vw, 2rem) 2.5rem;
+}
+
+.kxd-founder-hybrid .kxd-os-record__inner {
+  width: 100%;
+}
+
+.kxd-founder-hybrid .kxd-os-record__back {
+  margin: 0 0 1rem;
+}
+
+.kxd-founder-hybrid .kxd-os-record__back-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--kxd-founder-text-muted);
+  text-decoration: none;
+}
+
+.kxd-founder-hybrid .kxd-os-record__back-link:hover {
+  color: var(--kxd-founder-text);
+}
+
+.kxd-founder-hybrid .kxd-os-record__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
+}
+
+.kxd-founder-hybrid .kxd-os-btn--primary {
+  background: var(--kxd-founder-sidebar-accent);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #141312;
+  font-weight: 600;
+}
+
+.kxd-founder-hybrid .kxd-os-btn--primary:hover:not(:disabled) {
+  background: var(--kxd-os-accent-hover);
+}
+
+.kxd-founder-hybrid .kxd-os-btn--secondary {
+  background: var(--kxd-founder-surface);
+  border-color: var(--kxd-founder-border);
+  color: var(--kxd-founder-text);
+}
+
+.kxd-founder-hybrid .kxd-os-headline--presence {
+  font-family: var(--kxd-os-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.kxd-founder-hybrid .kxd-os-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.kxd-founder-hybrid .kxd-os-card {
+  background: var(--kxd-founder-surface);
+  border-color: var(--kxd-founder-border);
+}
+
+/* Executive header — founder shell (logo ~20% larger, recomposed rhythm) */
+
+.kxd-founder-hybrid .kxd-exec-header {
+  padding: 0.72rem 1.5rem 0.68rem;
+  gap: 1.15rem;
+  border-bottom-color: var(--kxd-founder-border);
+  background: color-mix(in srgb, var(--kxd-founder-surface) 94%, transparent);
+}
+
+.kxd-founder-hybrid .kxd-exec-header__left {
+  gap: 0.85rem 1.1rem;
+  align-items: center;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__brand {
+  opacity: 1;
+  margin-right: 0.15rem;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__right {
+  gap: 0.55rem 0.65rem;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__action--utility {
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__identity {
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+}
+
+/* Client command — grouped command surface (not equal utility cards) */
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--kxd-founder-border);
+  background: var(--kxd-founder-surface);
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__header-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__metrics {
+  gap: 1.25rem 2rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--kxd-founder-border) 70%, transparent);
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__metric-value {
+  font-family: var(--kxd-os-font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__title {
+  font-family: var(--kxd-os-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__actions {
+  min-width: 0;
+  width: 100%;
+  max-width: 52rem;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace__action-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace__action-group {
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--kxd-founder-border);
+  background: color-mix(in srgb, var(--kxd-founder-workspace-bg) 55%, var(--kxd-founder-surface));
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace__action-group--primary {
+  border-color: color-mix(in srgb, var(--kxd-founder-sidebar-accent) 35%, var(--kxd-founder-border));
+  background: color-mix(in srgb, var(--kxd-founder-sidebar-accent) 6%, var(--kxd-founder-surface));
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace__action-group-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kxd-founder-text-muted);
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace__action-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__action {
+  background: transparent;
+  border: 1px solid transparent;
+  font-weight: 500;
+  color: var(--kxd-founder-text);
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+}
+
+.kxd-founder-hybrid .kxd-os-command-workspace--founder .kxd-os-command-workspace__action:hover {
+  border-color: color-mix(in srgb, var(--kxd-founder-sidebar-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--kxd-founder-sidebar-accent) 8%, transparent);
+  color: var(--kxd-founder-text);
+}
+
+.kxd-founder-sales__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  justify-content: flex-end;
+  margin-bottom: 1.25rem;
+}
+
+/* Sales roster — premium list (not dashboard cards) */
+
+.kxd-founder-sales__roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kxd-founder-sales__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid var(--kxd-founder-border);
+  background: var(--kxd-founder-surface);
+}
+
+.kxd-founder-sales__row-main {
+  text-decoration: none;
+  color: inherit;
+}
+
+.kxd-founder-sales__row-main:hover .kxd-founder-sales__company {
+  color: color-mix(in srgb, var(--kxd-founder-text) 88%, var(--kxd-founder-sidebar-accent));
+}
+
+.kxd-founder-sales__company {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--kxd-founder-text);
+}
+
+.kxd-founder-sales__contact,
+.kxd-founder-sales__forecast {
+  margin: 0.3rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--kxd-founder-text-muted);
+}
+
+.kxd-founder-sales__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+}
+
+.kxd-founder-btn--quiet {
+  min-height: 2rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  background: transparent;
+  border-color: color-mix(in srgb, var(--kxd-founder-border) 90%, transparent);
+}
+
+.kxd-founder-btn--quiet:hover {
+  border-color: var(--kxd-founder-sidebar-accent);
+  color: var(--kxd-founder-text);
+}
+
+@media (max-width: 720px) {
+  .kxd-founder-sales__row {
+    grid-template-columns: 1fr;
+  }
+
+  .kxd-founder-sales__aside {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
   }
 }

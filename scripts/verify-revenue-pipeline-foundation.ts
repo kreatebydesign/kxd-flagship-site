@@ -158,10 +158,13 @@ async function main() {
     assertFileContains("components/admin/sales/OpportunityCard.tsx", "mailto:");
     assertFileContains("components/admin/sales/OpportunityCard.tsx", "tel:");
     assertFileContains("components/admin/sales/OpportunityCard.tsx", "View Opportunity");
-    assert.equal(WORKSPACE_SECTIONS.length, 6);
+    assert.equal(WORKSPACE_SECTIONS.length, 9);
     assert.equal(STATUS_TO_SECTION.new, "new-leads");
-    assert.equal(STATUS_TO_SECTION.discovery, "needs-response");
-    assert.equal(STATUS_TO_SECTION.nurturing, "in-conversation");
+    assert.equal(STATUS_TO_SECTION.discovery, "contacting");
+    assert.equal(STATUS_TO_SECTION.nurturing, "nurture");
+    assert.equal(STATUS_TO_SECTION.qualified, "qualified");
+    assert.equal(STATUS_TO_SECTION["meeting-scheduled"], "meeting-scheduled");
+    assert.equal(STATUS_TO_SECTION["follow-up"], "follow-up");
     assert.equal(STATUS_TO_SECTION.proposal, "proposal-decision");
     assert.equal(STATUS_TO_SECTION.negotiation, "proposal-decision");
     assert.equal(STATUS_TO_SECTION.won, "won");

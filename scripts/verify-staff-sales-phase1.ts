@@ -67,7 +67,9 @@ assert.ok(other);
 
 assert.equal(actorHasStaffCapability(tyler!, "staff.sales.read"), true);
 assert.equal(actorHasStaffCapability(tyler!, "staff.sales.manage"), true);
-assert.equal(actorHasStaffCapability(heather!, "staff.sales.read"), false);
+assert.equal(actorHasStaffCapability(heather!, "staff.sales.read"), true);
+assert.equal(actorHasStaffCapability(heather!, "staff.sales.manage"), true);
+assert.equal(actorHasStaffCapability(heather!, "admin.payroll.review"), false);
 
 assert.equal(
   isStaffAllowedPagePath("/admin/operations/staff/sales", tyler!),
@@ -114,6 +116,9 @@ assert.equal(staffMayAccessSalesLead(tyler!, foreignLead), false);
 assert.throws(() => assertStaffMayAccessSalesLead(tyler!, foreignLead));
 
 assert.equal(isStaffAllowedLeadStatus("discovery"), true);
+assert.equal(isStaffAllowedLeadStatus("qualified"), true);
+assert.equal(isStaffAllowedLeadStatus("meeting-scheduled"), true);
+assert.equal(isStaffAllowedLeadStatus("follow-up"), true);
 assert.equal(isStaffAllowedLeadStatus("proposal"), false);
 assert.equal(isStaffAllowedNextAction("send-proposal"), false);
 assert.equal(isStaffAllowedNextAction("respond-today"), true);
@@ -141,7 +146,7 @@ assert.match(read("migrations/20261022_staff_sales_development_phase1.ts"), /sou
 assert.match(read("payload/collections/SalesLeads.ts"), /sourcedByStaffUser/);
 assert.match(read("payload/collections/SalesLeads.ts"), /assignedStaffUser/);
 assert.match(read("components/admin/operations/shared/OperationsShell.tsx"), /Sales development/);
-assert.doesNotMatch(
+assert.match(
   read("lib/staff/permissions.ts"),
   /OPERATIONS_COORDINATOR_CAPABILITIES[\s\S]*staff\.sales\.read/,
 );

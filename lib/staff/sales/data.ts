@@ -1,5 +1,6 @@
 import "server-only";
 
+import { pipelineStatusLabel } from "@/lib/sales/pipeline-status";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import {
@@ -49,16 +50,6 @@ import type {
 const COLLECTION = "sales-leads" as const;
 const STAFF_SOURCE = STAFF_OUTBOUND_LEAD_SOURCE;
 
-const STATUS_LABEL: Record<string, string> = {
-  new: "New",
-  discovery: "Discovery",
-  nurturing: "In conversation",
-  proposal: "Proposal",
-  negotiation: "Negotiation",
-  won: "Won",
-  lost: "Not moving",
-};
-
 function detailHref(id: number): string {
   return `/admin/operations/staff/sales/${id}`;
 }
@@ -86,7 +77,7 @@ function toRow(
     contactName: String(lead.contactName ?? "—"),
     email: lead.email ? String(lead.email) : null,
     status,
-    statusLabel: STATUS_LABEL[status] ?? status,
+    statusLabel: pipelineStatusLabel(status),
     nextAction,
     nextActionLabel: NEXT_ACTION_LABEL[nextAction],
     nextFollowUp,
@@ -249,7 +240,7 @@ export async function loadStaffSalesDetail(
     })),
     allowedStatuses: [...STAFF_SALES_ALLOWED_STATUSES].map((value) => ({
       value,
-      label: STATUS_LABEL[value] ?? value,
+      label: pipelineStatusLabel(value),
     })),
   };
 }
