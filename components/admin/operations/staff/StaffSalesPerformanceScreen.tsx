@@ -3,17 +3,46 @@
 import { OpsEmpty, OpsSectionHead } from "@/components/admin/operations/shared/OpsBriefing";
 import { StaffSalesSectionPage } from "@/components/admin/operations/staff/StaffSalesSectionPage";
 import { ProductMetric, ProductRow } from "@/components/os/product/ProductRow";
-import type { PerformanceRollup } from "@/lib/sales-intelligence/performance/ledger";
+import type {
+  PerformanceRollup,
+  TeamSalesScoreboardRow,
+} from "@/lib/sales-intelligence/performance/ledger";
 
 function humanKind(kind: string): string {
   return kind.replace(/([A-Z])/g, " $1").trim();
 }
 
-export function StaffSalesPerformanceScreen({ rollup }: { rollup: PerformanceRollup }) {
+function TeamScoreboardTable({ rows }: { rows: TeamSalesScoreboardRow[] }) {
+  if (rows.length === 0) {
+    return <OpsEmpty message="Team rankings appear when verified meetings and outcomes are recorded." />;
+  }
+  return (
+    <div>
+      <h3 className="sr-only" id="team-scoreboard-heading">
+        Team scoreboard
+      </h3>
+      {rows.map((row, index) => (
+        <ProductRow
+          key={row.staffUserId}
+          title={`${index + 1}. ${row.displayName}`}
+          meta={`${row.meetingsBooked} booked · ${row.meetingsAttended} held · ${row.closedWon} won · ${row.totalPoints} pts`}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function StaffSalesPerformanceScreen({
+  rollup,
+  teamScoreboard,
+}: {
+  rollup: PerformanceRollup;
+  teamScoreboard: TeamSalesScoreboardRow[];
+}) {
   return (
     <StaffSalesSectionPage
       title="Your performance"
-      lead="Verified achievement events from the studio ledger. Other team compensation stays private."
+      lead="Verified achievement events from the studio ledger. Team rankings show meetings and outcomes only. Compensation stays private."
     >
       <div className="kxd-product-metrics" style={{ marginBottom: "2rem" }}>
         <ProductMetric value={String(rollup.totalPoints)} label="All-time points" />
@@ -33,6 +62,9 @@ export function StaffSalesPerformanceScreen({ rollup }: { rollup: PerformanceRol
           />
         ))
       )}
+
+      <OpsSectionHead label="Team scoreboard" count={teamScoreboard.length} />
+      <TeamScoreboardTable rows={teamScoreboard} />
     </StaffSalesSectionPage>
   );
 }

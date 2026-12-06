@@ -137,6 +137,84 @@ export async function loadStaffPerformanceRollup(staffUserId: number): Promise<P
   return { totalPoints, weekPoints, monthPoints, recent };
 }
 
+export type TeamSalesScoreboardRow = {
+  staffUserId: number;
+  displayName: string;
+  meetingsBooked: number;
+  meetingsAttended: number;
+  closedWon: number;
+  totalPoints: number;
+};
+
+function bumpScoreboardRow(
+  map: Map<number, TeamSalesScoreboardRow>,
+  staffUserId: number,
+  displayName: string,
+  eventKind: string,
+  points: number,
+): void {
+  const row = map.get(staffUserId) ?? {
+    staffUserId,
+    displayName,
+    meetingsBooked: 0,
+    meetingsAttended: 0,
+    closedWon: 0,
+    totalPoints: 0,
+  };
+  row.totalPoints += points;
+  if (eventKind === "qualifiedMeetingBooked") row.meetingsBooked += 1;
+  if (eventKind === "qualifiedMeetingAttended") row.meetingsAttended += 1;
+  if (eventKind === "signedClient") row.closedWon += 1;
+  map.set(staffUserId, row);
+}
+
+/** Shared team scoreboard: nonfinancial counts only; no compensation or deal values. */
+export async function loadTeamSalesScoreboard(
+  eligibleStaffUserIds: ReadonlySet<number>,
+  limit = 12,
+): Promise<TeamSalesScoreboardRow[]> {
+  if (eligibleStaffUserIds.size === 0) return [];
+
+  const payload = await getPayload({ config });
+  const found = await payload.find({
+    collection: "sales-achievement-events",
+    where: {
+      and: [
+        { status: { equals: "active" } },
+        { staffUser: { in: [...eligibleStaffUserIds] } },
+      ],
+    },
+    limit: 1000,
+    depth: 1,
+    overrideAccess: true,
+  });
+
+  const totals = new Map<number, TeamSalesScoreboardRow>();
+  for (const doc of found.docs) {
+    const user = doc.staffUser;
+    const staffUserId =
+      typeof user === "object" && user
+        ? Number((user as { id: number }).id)
+        : Number(user);
+    if (!staffUserId || !eligibleStaffUserIds.has(staffUserId)) continue;
+    const name =
+      typeof user === "object" && user && "displayName" in user
+        ? String((user as { displayName?: string }).displayName ?? "Team member")
+        : "Team member";
+    bumpScoreboardRow(
+      totals,
+      staffUserId,
+      name,
+      String(doc.eventKind),
+      Number(doc.points),
+    );
+  }
+
+  return [...totals.values()]
+    .sort((a, b) => b.totalPoints - a.totalPoints || a.displayName.localeCompare(b.displayName))
+    .slice(0, limit);
+}
+
 export async function loadTeamLeaderboard(limit = 10): Promise<
   Array<{ staffUserId: number; displayName: string; totalPoints: number }>
 > {
@@ -174,4 +252,17 @@ export async function loadTeamLeaderboard(limit = 10): Promise<
     }))
     .sort((a, b) => b.totalPoints - a.totalPoints)
     .slice(0, limit);
+}
+
+export async function loadActiveTeamSalesScoreboard(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  payload?: any,
+  limit = 12,
+): Promise<TeamSalesScoreboardRow[]> {
+  const { listEligibleInboundSalesAssignees } = await import(
+    "@/lib/sales/inbound-staff-assignment"
+  );
+  const eligible = await listEligibleInboundSalesAssignees(payload);
+  const ids = new Set(eligible.map((row) => row.userId));
+  return loadTeamSalesScoreboard(ids, limit);
 }
