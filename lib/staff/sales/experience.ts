@@ -45,6 +45,12 @@ const BASE_NAV: StaffSalesNavItem[] = [
     enabled: true,
   },
   {
+    id: "club",
+    label: "Sales Club",
+    href: "/admin/operations/staff/sales/club",
+    enabled: true,
+  },
+  {
     id: "performance",
     label: "Team performance",
     href: "/admin/operations/staff/sales/performance",
@@ -67,6 +73,20 @@ const BASE_NAV: StaffSalesNavItem[] = [
 export function resolveStaffSalesExperience(actor: StaffActor): StaffSalesExperience {
   const name = firstName(actor.displayName);
   const roleTitle = staffRoleTitle(actor.staffRole);
+
+  if (actor.staffRole === "business_development_coordinator") {
+    return {
+      staffRole: actor.staffRole,
+      roleTitle: "Business Development Coordinator",
+      workspaceTitle: "Business Development",
+      department: "Sales & Client Development",
+      welcomeLine: `Welcome, ${name}`,
+      heroLead:
+        "Assigned opportunities, outreach, and meetings — communication-first. Technical research and pricing stay with Tyler and Matt.",
+      shellNavLabel: "Coordination",
+      nav: BASE_NAV,
+    };
+  }
 
   if (actor.staffRole === "client_development_specialist") {
     return {

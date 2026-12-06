@@ -9,6 +9,7 @@ import { actorHasStaffCapability } from "@/lib/staff/permissions";
 export const ACTIVE_INBOUND_SALES_STAFF_ROLES: readonly StaffRoleId[] = [
   "business_development_specialist",
   "client_development_specialist",
+  "business_development_coordinator",
 ] as const;
 
 export function isActiveInboundSalesStaffRole(role: StaffRoleId): boolean {

@@ -60,6 +60,8 @@ const patchProb = rejectForbiddenStaffLeadPatchKeys({ probability: 50 });
 assert.ok(patchProb?.includes("probability"));
 
 assert.match(read("lib/staff/types.ts"), /client_development_specialist/);
+assert.match(read("lib/staff/types.ts"), /business_development_coordinator/);
 assert.match(read("payload/collections/Users.ts"), /client_development_specialist/);
+assert.match(read("payload/collections/Users.ts"), /business_development_coordinator/);
 
 console.log("Sales Intelligence S1 privacy verification passed.\n");

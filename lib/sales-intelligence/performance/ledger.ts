@@ -2,6 +2,7 @@ import "server-only";
 
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { getActiveSalesClubScoringPolicy } from "@/lib/sales-club/scoring-policy";
 import {
   SCOREBOARD_POINT_CATALOG,
   type ScoreboardEventKind,
@@ -43,7 +44,11 @@ export async function awardAchievementEvent(input: {
   }
 
   const now = new Date().toISOString();
+  const policy = getActiveSalesClubScoringPolicy();
   const points = SCOREBOARD_POINT_CATALOG[input.eventKind];
+  const auditNote = [input.auditNote, `scoringPolicy:${policy.version}`]
+    .filter(Boolean)
+    .join(" | ");
   await payload.create({
     collection: "sales-achievement-events",
     data: {
@@ -58,7 +63,7 @@ export async function awardAchievementEvent(input: {
       awardedAt: now,
       weekKey: weekKey(now),
       monthKey: monthKey(now),
-      auditNote: input.auditNote,
+      auditNote,
     } as never,
     overrideAccess: true,
   });
@@ -172,18 +177,24 @@ function bumpScoreboardRow(
 export async function loadTeamSalesScoreboard(
   eligibleStaffUserIds: ReadonlySet<number>,
   limit = 12,
+  monthKeyFilter?: string,
 ): Promise<TeamSalesScoreboardRow[]> {
   if (eligibleStaffUserIds.size === 0) return [];
 
   const payload = await getPayload({ config });
+  const where: Record<string, unknown> = {
+    and: [
+      { status: { equals: "active" } },
+      { staffUser: { in: [...eligibleStaffUserIds] } },
+    ],
+  };
+  if (monthKeyFilter) {
+    (where.and as unknown[]).push({ monthKey: { equals: monthKeyFilter } });
+  }
+
   const found = await payload.find({
     collection: "sales-achievement-events",
-    where: {
-      and: [
-        { status: { equals: "active" } },
-        { staffUser: { in: [...eligibleStaffUserIds] } },
-      ],
-    },
+    where: where as never,
     limit: 1000,
     depth: 1,
     overrideAccess: true,
@@ -265,4 +276,18 @@ export async function loadActiveTeamSalesScoreboard(
   const eligible = await listEligibleInboundSalesAssignees(payload);
   const ids = new Set(eligible.map((row) => row.userId));
   return loadTeamSalesScoreboard(ids, limit);
+}
+
+export async function loadActiveTeamSalesScoreboardForMonth(
+  monthKey: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  payload?: any,
+  limit = 12,
+): Promise<TeamSalesScoreboardRow[]> {
+  const { listEligibleInboundSalesAssignees } = await import(
+    "@/lib/sales/inbound-staff-assignment"
+  );
+  const eligible = await listEligibleInboundSalesAssignees(payload);
+  const ids = new Set(eligible.map((row) => row.userId));
+  return loadTeamSalesScoreboard(ids, limit, monthKey);
 }

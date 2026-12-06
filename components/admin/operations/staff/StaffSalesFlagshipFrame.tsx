@@ -9,6 +9,7 @@ import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSales
 import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 import { FlagshipExperienceAttacher } from "@/components/os/flagship";
 import type { StaffSalesListData } from "@/lib/staff/sales/types";
+import "@/design-system/os/styles/staff-sales-mobile.css";
 
 export function StaffSalesFlagshipFrame({
   data,
@@ -29,7 +30,7 @@ export function StaffSalesFlagshipFrame({
   return (
     <OperationsShell activeId="staff-sales" variant="staff">
       <FlagshipExperienceAttacher enabled />
-      <KxdPage className="kxd-flagship-canvas">
+      <KxdPage className="kxd-flagship-canvas kxd-staff-sales-mobile">
         <header className="kxd-flagship-masthead">
           <div>
             <p className="kxd-flagship-eyebrow">{experience.department}</p>

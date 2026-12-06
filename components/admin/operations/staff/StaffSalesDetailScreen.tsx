@@ -133,6 +133,17 @@ export function StaffSalesDetailScreen({
           >
             Schedule founder meeting
           </Link>
+          {p.phone ? (
+            <>
+              {" · "}
+              <a
+                href={`tel:${p.phone.replace(/[^\d+]/g, "")}`}
+                className="kxd-os-link-quiet"
+              >
+                Call {p.phone}
+              </a>
+            </>
+          ) : null}
         </p>
 
         <div style={{ marginBottom: "1.5rem" }}>
