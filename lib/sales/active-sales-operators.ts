@@ -20,7 +20,9 @@ export function isActiveInboundSalesStaffRole(role: StaffRoleId): boolean {
  * and holds sales management capability. Users without `staff.sales.manage` (including
  * non-sales staff and referral-only paths) never auto-assign or scoreboard.
  */
-export function isActiveSalesOperator(actor: StaffActor | null | undefined): boolean {
+export function isActiveSalesOperator(
+  actor: StaffActor | null | undefined,
+): actor is StaffActor {
   if (!actor?.onboardingCompletedAt) return false;
   if (!isActiveInboundSalesStaffRole(actor.staffRole)) return false;
   return actorHasStaffCapability(actor, "staff.sales.manage");
