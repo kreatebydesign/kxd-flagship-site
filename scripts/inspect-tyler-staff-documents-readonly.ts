@@ -49,7 +49,16 @@ async function main(): Promise<void> {
 
     console.log("assigned documents:", docs.totalDocs);
     for (const doc of docs.docs) {
-      const d = doc as Record<string, unknown>;
+      const d = doc as unknown as {
+        id: number;
+        title?: string;
+        status?: string;
+        kind?: string;
+        signingMode?: string;
+        staffSignedAt?: string;
+        operatorSignedAt?: string;
+        templateVersion?: string;
+      };
       console.log({
         id: d.id,
         title: d.title,
