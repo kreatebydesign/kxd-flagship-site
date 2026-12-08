@@ -2,6 +2,14 @@ import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
+  // Local production builds: parallel prerender workers can race Payload/SQLite and trip Next 16 workStore invariants.
+  ...(!process.env.VERCEL
+    ? {
+        experimental: {
+          staticGenerationMaxConcurrency: 1,
+        },
+      }
+    : {}),
   turbopack: {
     root: process.cwd(),
   },

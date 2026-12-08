@@ -50,8 +50,6 @@
     "scripts/export-primal-leadership-progress-pdf.ts",
     "scripts/batch-cusick-sept-2026-report-polish.ts",
     "scripts/verify-staff-sales-preview-release.ts",
-    "scripts/apply-production-tyler-november-wage-reconciliation.ts",
-    "scripts/verify-production-tyler-november-reconciliation-readonly.ts",
     "storage/staff-documents-preview/**"
   ]
 }

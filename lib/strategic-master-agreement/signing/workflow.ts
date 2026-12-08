@@ -26,6 +26,12 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { persistStrategicExecutedAgreementPdf } from "./executed-document-storage";
+import {
+  notifyFounderAwaitingStrategicCountersign,
+  notifyStrategicClientSigningInvitation,
+  notifyStrategicExecutionComplete,
+} from "./notifications";
+import { resolveAppPublicOrigin } from "@/lib/app-url";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyDoc = Record<string, any>;
@@ -167,6 +173,18 @@ export async function issueStrategicSigningLink(input: {
     action: "strategic-agreement.signing-link-issued",
     toStatus: "sent-for-signature",
   });
+
+  if (process.env.STRATEGIC_SIGNING_SEND_CLIENT_INVITE === "1") {
+    next = await notifyStrategicClientSigningInvitation({
+      lifecycle: next,
+      recipientEmail: input.recipientEmail,
+      recipientName: input.recipientName,
+      clientDisplayName: pkg.clientDisplayName,
+      agreementVersion: pkg.agreementVersion,
+      signingUrl,
+      actorEmail: input.actorEmail,
+    });
+  }
 
   const payload = await payloadClient();
   await payload.update({
@@ -311,6 +329,23 @@ export async function signStrategicAgreementAsClient(
     toStatus: allClientDone ? "partially-signed" : "sent-for-signature",
   });
 
+  if (allClientDone) {
+    const origin = resolveAppPublicOrigin();
+    const clientId = String((contract as { client?: number | { id?: number } }).client ?? "");
+    const clientRef =
+      typeof contract.client === "object" && contract.client && "id" in contract.client
+        ? String((contract.client as { id: number }).id)
+        : clientId;
+    const founderReviewUrl = `${origin}/admin/operations/client-command/${clientRef}/commercial/strategic-agreement/${contract.id}`;
+    next = await notifyFounderAwaitingStrategicCountersign({
+      lifecycle: next,
+      contractId: Number(contract.id),
+      clientDisplayName: pkg.clientDisplayName,
+      agreementVersion: pkg.agreementVersion,
+      founderReviewUrl,
+    });
+  }
+
   const payload = await payloadClient();
   await payload.update({
     collection: CONTRACTS as never,
@@ -415,6 +450,21 @@ export async function countersignStrategicAgreementAsKxd(input: {
     actor: "system",
     action: "strategic-agreement.executed-pdf-saved",
     reason: fileName,
+  });
+
+  const emails = [
+    lifecycle.strategicExecution?.intendedSignerEmail,
+    input.email,
+    process.env.KXD_FOUNDER_NOTIFICATION_EMAIL,
+  ].filter((row): row is string => Boolean(row && String(row).trim()));
+
+  next = await notifyStrategicExecutionComplete({
+    lifecycle: next,
+    clientDisplayName: pkg.clientDisplayName,
+    agreementVersion: pkg.agreementVersion,
+    recipientEmails: emails,
+    retrievalNote:
+      "Access the fully executed agreement through the authorized founder workspace or client portal. Do not distribute unsigned copies.",
   });
 
   const payload = await payloadClient();

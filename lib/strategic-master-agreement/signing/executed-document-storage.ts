@@ -39,9 +39,6 @@ export async function persistStrategicExecutedAgreementPdf(input: {
   if (adapter.provider === "local") {
     absolutePath = localFallbackPath(input.contractId, contentSha256);
     writeFileSync(absolutePath, input.pdf);
-  } else {
-    absolutePath = localFallbackPath(input.contractId, contentSha256);
-    writeFileSync(absolutePath, input.pdf);
   }
 
   return {
