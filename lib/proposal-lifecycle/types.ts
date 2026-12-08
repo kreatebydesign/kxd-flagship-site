@@ -151,7 +151,10 @@ export interface TypedSignatureEvidence {
   signatureHash: string;
 }
 
-export type CommercialTermsSource = "proposal" | "direct-agreement";
+export type CommercialTermsSource =
+  | "proposal"
+  | "direct-agreement"
+  | "strategic-master-agreement";
 
 export interface StructuredPaymentTerms {
   schemaVersion: 1;
@@ -467,6 +470,23 @@ export interface ContractLifecyclePackage {
    * Additive JSON only — never rewrites accepted legal terms.
    */
   commercialMaterialization?: import("./post-acceptance-materialization.ts").CommercialMaterializationState | null;
+  /** Strategic master agreement — frozen version + client-first signing (JSON only). */
+  strategicExecution?: {
+    frozenDocumentHash: string;
+    frozenAgreementVersion: string;
+    frozenAt: string;
+    signingOrder: "client-first" | "primal-entities-then-kxd";
+    intendedSignerEmail?: string | null;
+    intendedSignerName?: string | null;
+    executedContentHash?: string | null;
+    executedDocumentRef?: {
+      storageKey: string;
+      provider: "local" | "vercel-blob";
+      contentSha256: string;
+      byteLength: number;
+    } | null;
+    clientPartySignatures?: Record<string, import("@/lib/proposal-lifecycle/types").TypedSignatureEvidence>;
+  } | null;
 }
 
 export interface LifecycleAuditEvent {

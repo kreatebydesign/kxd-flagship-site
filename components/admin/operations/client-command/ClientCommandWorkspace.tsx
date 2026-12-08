@@ -18,6 +18,7 @@ import type { CommercialSectionId } from "@/lib/client-command/commercial/types"
 import { resolveCommercialSection } from "@/lib/client-command/commercial/sections";
 import { CommandWorkspaceTabPanel } from "./CommandWorkspaceTabPanel";
 import { PortalPreviewQuickAction } from "./PortalPreviewQuickAction";
+import { groupWorkspaceQuickActions } from "@/lib/client-command/workspace-action-groups";
 
 function readWorkspaceLocation(href: string): {
   tab: CommandWorkspaceTabId;
@@ -46,8 +47,15 @@ export function ClientCommandWorkspace({
   const [section, setSection] = useState(commercialSection);
 
   useEffect(() => {
-    setTab(activeTab);
-    setSection(commercialSection);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      setTab(activeTab);
+      setSection(commercialSection);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [activeTab, commercialSection]);
 
   useEffect(() => {
@@ -80,8 +88,10 @@ export function ClientCommandWorkspace({
       header.relationshipStatus.replace(/-/g, " ")
     : header.status;
 
+  const actionGroups = groupWorkspaceQuickActions(data.workspaceQuickActions);
+
   return (
-    <div className="kxd-os-command-workspace">
+    <div className="kxd-os-command-workspace kxd-os-command-workspace--founder">
       <header className="kxd-os-command-workspace__header">
         <div className="kxd-os-command-workspace__header-main">
           <OperatorNavLink href="/admin/operations/client-command" className="kxd-os-command-workspace__back">
@@ -150,27 +160,42 @@ export function ClientCommandWorkspace({
         ) : null}
 
         <div className="kxd-os-command-workspace__actions">
-          <p className="kxd-os-command-workspace__actions-label">Quick actions</p>
-          <div className="kxd-os-command-workspace__actions-grid">
-            {data.workspaceQuickActions.map((action) =>
-              action.action === "portal-preview-start" ? (
-                <PortalPreviewQuickAction
-                  key={action.id}
-                  clientId={data.clientId}
-                  label={action.label}
-                />
-              ) : (
-                <OperatorNavLink
-                  key={action.id}
-                  href={action.href}
-                  className="kxd-os-command-workspace__action"
-                  target={action.external ? "_blank" : undefined}
-                  rel={action.external ? "noreferrer" : undefined}
-                >
-                  {action.label}
-                </OperatorNavLink>
-              ),
-            )}
+          <p className="kxd-os-command-workspace__actions-label">Command surface</p>
+          <div className="kxd-os-command-workspace__action-groups">
+            {actionGroups.map(({ group, actions }) => (
+              <section
+                key={group.id}
+                className={`kxd-os-command-workspace__action-group${
+                  group.emphasis === "primary"
+                    ? " kxd-os-command-workspace__action-group--primary"
+                    : ""
+                }`}
+                aria-label={group.label}
+              >
+                <h2 className="kxd-os-command-workspace__action-group-label">{group.label}</h2>
+                <div className="kxd-os-command-workspace__action-group-list">
+                  {actions.map((action) =>
+                    action.action === "portal-preview-start" ? (
+                      <PortalPreviewQuickAction
+                        key={action.id}
+                        clientId={data.clientId}
+                        label={action.label}
+                      />
+                    ) : (
+                      <OperatorNavLink
+                        key={action.id}
+                        href={action.href}
+                        className="kxd-os-command-workspace__action"
+                        target={action.external ? "_blank" : undefined}
+                        rel={action.external ? "noreferrer" : undefined}
+                      >
+                        {action.label}
+                      </OperatorNavLink>
+                    ),
+                  )}
+                </div>
+              </section>
+            ))}
           </div>
         </div>
       </header>

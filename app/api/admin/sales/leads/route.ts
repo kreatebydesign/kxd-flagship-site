@@ -185,10 +185,40 @@ export async function PATCH(req: NextRequest) {
       }
       data.lostReason = body.lostReason;
     }
+    if (body.location !== undefined) {
+      data.location = body.location ? String(body.location).trim() : null;
+    }
+    if (body.internalPriority != null) {
+      const allowed = new Set(["standard", "elevated", "founder-review"]);
+      if (!allowed.has(String(body.internalPriority))) {
+        return NextResponse.json({ success: false, error: "Invalid internal priority." }, { status: 400 });
+      }
+      data.internalPriority = body.internalPriority;
+    }
+    if (body.founderMeetingState != null) {
+      const allowed = new Set(["not-scheduled", "requested", "scheduled", "completed"]);
+      if (!allowed.has(String(body.founderMeetingState))) {
+        return NextResponse.json({ success: false, error: "Invalid founder meeting state." }, { status: 400 });
+      }
+      data.founderMeetingState = body.founderMeetingState;
+    }
+    if (body.proposalReadiness != null) {
+      const allowed = new Set([
+        "not-ready",
+        "discovery-incomplete",
+        "ready-draft",
+        "ready-founder",
+        "sent",
+      ]);
+      if (!allowed.has(String(body.proposalReadiness))) {
+        return NextResponse.json({ success: false, error: "Invalid proposal readiness." }, { status: 400 });
+      }
+      data.proposalReadiness = body.proposalReadiness;
+    }
 
     if (Object.keys(data).length === 0) {
       return NextResponse.json(
-        { success: false, error: "Provide status, nextAction, or nextFollowUp." },
+        { success: false, error: "Provide at least one field to update." },
         { status: 400 },
       );
     }

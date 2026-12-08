@@ -92,7 +92,8 @@ export function OpportunityCard({
   const open = card.status !== "won" && card.status !== "lost";
   const needsOutreach =
     card.nextAction === "respond-today" ||
-    card.sectionId === "needs-response" ||
+    card.sectionId === "contacting" ||
+    card.sectionId === "follow-up" ||
     card.sectionId === "new-leads";
 
   async function patch(body: Record<string, unknown>) {
@@ -464,10 +465,10 @@ export function OpportunityCard({
               </a>
             ))}
             <Link
-              href={`/admin/collections/sales-leads/${card.id}`}
+              href={`/admin/sales/leads/${card.id}`}
               className="kxd-os-btn kxd-os-btn--ghost"
             >
-              Details
+              View details
             </Link>
           </div>
 

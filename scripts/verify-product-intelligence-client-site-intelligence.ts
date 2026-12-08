@@ -45,9 +45,10 @@ console.log("\nverify:product-intelligence-client-site-intelligence\n");
     "IN_IMPLEMENTATION",
   );
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.referenceClientKey, "otp-carts");
-  assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationBatch, "csi-v1-a");
+  assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationBatch, "csi-v1-b");
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationImplementedLocally, true);
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.foundationProductionProven, true);
+  assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.saleCommissionLifecycleShipped, true);
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.nextImplementationBatch, "csi-v1-c");
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.ingestApiImplemented, true);
   assert.equal(CLIENT_SITE_INTELLIGENCE_PRE_BUILD_GATE.hmacImplemented, true);

@@ -12,6 +12,9 @@ import { LEAD_STATUSES } from "@/lib/sales/types";
 export const STAFF_SALES_ALLOWED_STATUSES: ReadonlySet<LeadStatus> = new Set([
   "new",
   "discovery",
+  "qualified",
+  "meeting-scheduled",
+  "follow-up",
   "nurturing",
 ]);
 
@@ -82,6 +85,7 @@ export const STAFF_SALES_CREATABLE_PATCH_KEYS = new Set([
   "phone",
   "website",
   "industry",
+  "location",
   "opportunityUrl",
   "notes",
   "tags",

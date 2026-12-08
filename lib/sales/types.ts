@@ -15,6 +15,9 @@ export type PipelineStatus = (typeof PIPELINE_COLUMNS)[number]["id"] | "nurturin
 export const LEAD_STATUSES = [
   "new",
   "discovery",
+  "qualified",
+  "meeting-scheduled",
+  "follow-up",
   "proposal",
   "negotiation",
   "won",

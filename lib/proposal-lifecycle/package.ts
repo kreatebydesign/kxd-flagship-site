@@ -43,6 +43,7 @@ export function emptyLifecyclePackage(): ContractLifecyclePackage {
     obligationStripeBindings: [],
     pendingVerifiedStripePayments: [],
     commercialMaterialization: null,
+    strategicExecution: null,
   };
 }
 

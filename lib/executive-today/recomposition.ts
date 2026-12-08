@@ -7,6 +7,10 @@
  */
 
 import type { ExecutiveContextRef } from "@/lib/executive-context/types";
+import {
+  buildDayShapeCalendarLine,
+  buildScheduleEmptyMessage,
+} from "@/lib/executive-today/calendar-freshness";
 import type { ExecutiveDayOrientation, ExecutiveTodayBrief } from "./brief/types";
 import {
   TODAY_EXCEPTIONS_LIMIT,
@@ -195,9 +199,13 @@ export function composeDayShapeLine(input: {
   orientation: ExecutiveDayOrientation | null;
   scheduleCount: number;
   calendarAvailable: boolean | null;
+  calendarFailureMessage?: string | null;
 }): string {
   if (input.calendarAvailable === false) {
-    return "Schedule quiet for now — your time is still yours.";
+    return buildDayShapeCalendarLine({
+      calendarAvailable: false,
+      calendarFailureMessage: input.calendarFailureMessage ?? null,
+    });
   }
   if (input.scheduleCount === 0) {
     return "Spacious — no timed commitments competing for you.";
@@ -406,14 +414,17 @@ export function recomposeTodayExperience(
       orientation: brief?.orientation ?? null,
       scheduleCount: scheduleItems.length,
       calendarAvailable: brief ? brief.freshness.calendarAvailable : null,
+      calendarFailureMessage: brief?.freshness.calendarFailureMessage ?? null,
     }),
     primary,
     waitingForYou,
     flowPeriods,
-    scheduleEmpty:
-      brief && !brief.freshness.calendarAvailable
-        ? "Schedule quiet for now — your time is still yours."
-        : "Spacious — nothing timed is competing for you.",
+    scheduleEmpty: brief
+      ? buildScheduleEmptyMessage({
+          calendarAvailable: brief.freshness.calendarAvailable,
+          calendarFailureMessage: brief.freshness.calendarFailureMessage,
+        })
+      : "Spacious — nothing timed is competing for you.",
     priorities: data.focus.slice(0, TODAY_PRIORITIES_LIMIT),
     momentumLine: composeMomentumLine({
       businessMomentum: extras.businessMomentum,

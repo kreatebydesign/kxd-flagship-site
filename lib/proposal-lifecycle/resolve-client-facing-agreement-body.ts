@@ -3,6 +3,8 @@ import {
   isDirectAgreementSource,
   resolveDirectAgreementClientFacingBody,
 } from "../direct-agreement/signing-integrity";
+import { isStrategicMasterAgreementSource } from "../strategic-master-agreement/parse-package";
+import { resolveStrategicMasterAgreementClientFacingBody } from "../strategic-master-agreement/resolve-client-facing";
 import type { ContractLifecyclePackage } from "./types";
 import { toClientFacingContractBody } from "./client-facing-contract";
 
@@ -14,10 +16,14 @@ export function resolveClientFacingAgreementBody(
     body?: string | null;
     agreementSource?: string | null;
     directAgreementTerms?: unknown;
+    legalProvisions?: unknown;
   },
   pkg: Pick<ContractLifecyclePackage, "commercialStatus" | "commercialSource">,
 ): string {
   const agreementSource = contract.agreementSource ? String(contract.agreementSource) : null;
+  if (isStrategicMasterAgreementSource(agreementSource)) {
+    return resolveStrategicMasterAgreementClientFacingBody(contract);
+  }
   if (isDirectAgreementSource(agreementSource, pkg)) {
     const daTerms = parseStoredDirectAgreementTerms(contract.directAgreementTerms);
     if (daTerms) {
