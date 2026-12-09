@@ -146,7 +146,11 @@ export type CalendarEventRecord = {
   updatedAt: string | null;
 };
 
+export type CalendarPublicationIntent = "save" | "publish" | "unpublish";
+
 export type CalendarEventInput = {
+  /** Explicit publish/unpublish; omit or `save` preserves publication state on edits. */
+  publicationIntent?: CalendarPublicationIntent;
   titleOverride?: string | null;
   sourceTitle?: string;
   summary?: string | null;
@@ -219,4 +223,5 @@ export type CalendarAttention =
   | "unpublished"
   | "cancelled"
   | "missing_from_feed"
-  | "needs_venue";
+  | "needs_venue"
+  | "publish_blocked_draft";

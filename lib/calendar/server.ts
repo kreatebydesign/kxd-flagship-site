@@ -17,6 +17,11 @@ import type {
   CalendarEventRecord,
   PublicCalendarEvent,
 } from "./types";
+import {
+  publicationActivitySummary,
+  resolvePublicationState,
+  type CalendarPublicationIntent,
+} from "./publication-workflow";
 import { normalizeCalendarInput, suggestEventKey, validateCalendarInput } from "./validate";
 import {
   type CalendarMonthRef,
@@ -31,6 +36,47 @@ export { toPublicCalendarEvent };
 type WriteResult =
   | { ok: true; event: CalendarEventRecord; created: boolean }
   | { ok: false; message: string; issues?: { field: string; message: string }[] };
+
+function publicationIntent(data: CalendarEventInput): CalendarPublicationIntent {
+  return data.publicationIntent ?? "save";
+}
+
+function mergeCalendarInput(
+  existing: CalendarEventRecord | null,
+  data: CalendarEventInput,
+): CalendarEventInput {
+  if (!existing) return data;
+  return {
+    titleOverride: data.titleOverride ?? existing.titleOverride,
+    sourceTitle: data.sourceTitle ?? existing.sourceTitle,
+    summary: data.summary ?? existing.summary,
+    description: data.description ?? existing.description,
+    eventType: data.eventType ?? existing.eventType,
+    startsOn: data.startsOn ?? existing.startsOn,
+    endsOn: data.endsOn ?? existing.endsOn,
+    timezone: data.timezone ?? existing.timezone,
+    allDay: data.allDay ?? existing.allDay,
+    status: data.status ?? existing.status,
+    listedOnWebsite: data.listedOnWebsite ?? existing.listedOnWebsite,
+    featured: data.featured ?? existing.featured,
+    locationId: data.locationId ?? existing.locationId,
+    venueName: data.venueName ?? existing.venueName,
+    venueCity: data.venueCity ?? existing.venueCity,
+    venueState: data.venueState ?? existing.venueState,
+    venueAddress: data.venueAddress ?? existing.venueAddress,
+    parentEventId: data.parentEventId ?? existing.parentEventId,
+    relationshipKind: data.relationshipKind ?? existing.relationshipKind,
+    practiceNotes: data.practiceNotes ?? existing.practiceNotes,
+    registrationGuidance: data.registrationGuidance ?? existing.registrationGuidance,
+    registrationPriceCents: data.registrationPriceCents ?? existing.registrationPriceCents,
+    supportPriceCents: data.supportPriceCents ?? existing.supportPriceCents,
+    transportationPriceCents: data.transportationPriceCents ?? existing.transportationPriceCents,
+    newTiresPriceCents: data.newTiresPriceCents ?? existing.newTiresPriceCents,
+    otherServiceName: data.otherServiceName ?? existing.otherServiceName,
+    otherServicePriceCents: data.otherServicePriceCents ?? existing.otherServicePriceCents,
+    publicationIntent: data.publicationIntent,
+  };
+}
 
 function appendActivity(
   existing: CalendarActivityEntry[] | undefined,
@@ -149,6 +195,7 @@ export async function createCalendarEvent(
     actor: string;
   },
 ): Promise<WriteResult> {
+  const intent = publicationIntent(input.data);
   const data = normalizeCalendarInput(input.data);
   const sourceTitle = data.sourceTitle || data.titleOverride || "";
   const issues = validateCalendarInput({ ...data, sourceTitle }, { requireTitle: true });
@@ -161,11 +208,22 @@ export async function createCalendarEvent(
     eventKey = `${suggestEventKey(sourceTitle, data.startsOn!)}-${n}`;
   }
 
+  const publication = resolvePublicationState({
+    existing: null,
+    form: data,
+    intent,
+    sourceLocked: false,
+  });
+  const pubSummary = publicationActivitySummary(
+    intent,
+    { listedOnWebsite: false, status: "draft" },
+    publication,
+  );
   const activity = appendActivity([], {
     actor: input.actor,
     actorKind: "portal",
     action: "created",
-    summary: "Created a Primal event.",
+    summary: pubSummary ?? "Created a Primal event.",
   });
 
   const doc = await payload.create({
@@ -182,8 +240,8 @@ export async function createCalendarEvent(
       endsOn: data.endsOn,
       timezone: data.timezone,
       allDay: data.allDay,
-      status: data.status ?? "draft",
-      listedOnWebsite: data.listedOnWebsite ?? false,
+      status: publication.status,
+      listedOnWebsite: publication.listedOnWebsite,
       featured: data.featured ?? false,
       location: data.locationId,
       venueName: data.venueName,
@@ -222,7 +280,9 @@ export async function updateCalendarEvent(
   const existing = await getCalendarEventForClient(payload, input.clientId, input.eventKey);
   if (!existing) return { ok: false, message: "Event not found." };
 
-  const data = normalizeCalendarInput(input.data);
+  const intent = publicationIntent(input.data);
+  const merged = mergeCalendarInput(existing, input.data);
+  const data = normalizeCalendarInput(merged);
   const issues = validateCalendarInput(
     {
       ...data,
@@ -235,12 +295,26 @@ export async function updateCalendarEvent(
   if (issues.length) return { ok: false, message: issues[0]!.message, issues };
 
   const sourceLocked = existing.sourceSystem !== "manual";
+  const publication = resolvePublicationState({
+    existing,
+    form: data,
+    intent,
+    sourceLocked,
+  });
+  const beforePublication = {
+    listedOnWebsite: existing.listedOnWebsite,
+    status: existing.status,
+  };
+  const pubLine = publicationActivitySummary(intent, beforePublication, publication);
+  const changeLine = intent === "save" ? summarizePortalChange(existing, data) : "";
+  const activitySummary = [pubLine, changeLine].filter(Boolean).join(" ") || "Saved event details.";
+
   const nextData: Record<string, unknown> = {
     titleOverride: data.titleOverride,
     summary: data.summary,
     description: data.description,
     eventType: data.eventType ?? existing.eventType,
-    listedOnWebsite: data.listedOnWebsite,
+    listedOnWebsite: publication.listedOnWebsite,
     featured: data.featured,
     location: data.locationId,
     parentEvent: data.parentEventId,
@@ -251,8 +325,8 @@ export async function updateCalendarEvent(
     activityLog: appendActivity(existing.activityLog, {
       actor: input.actor,
       actorKind: "portal",
-      action: "updated",
-      summary: summarizePortalChange(existing, data),
+      action: intent === "publish" ? "published" : intent === "unpublish" ? "unpublished" : "updated",
+      summary: activitySummary,
     }),
   };
 
@@ -262,7 +336,7 @@ export async function updateCalendarEvent(
     nextData.endsOn = data.endsOn;
     nextData.timezone = data.timezone;
     nextData.allDay = data.allDay;
-    nextData.status = data.status ?? existing.status;
+    nextData.status = publication.status;
     nextData.venueName = data.venueName;
     nextData.venueCity = data.venueCity;
     nextData.venueState = data.venueState;
@@ -290,9 +364,6 @@ function isSourceOwnedStart(event: CalendarEventRecord): boolean {
 
 function summarizePortalChange(existing: CalendarEventRecord, data: CalendarEventInput): string {
   const bits: string[] = [];
-  if ((data.listedOnWebsite ?? false) !== existing.listedOnWebsite) {
-    bits.push(data.listedOnWebsite ? "Published to website." : "Removed from website.");
-  }
   if (data.titleOverride !== existing.titleOverride) bits.push("Updated the Primal title.");
   if (data.description !== existing.description) bits.push("Updated notes.");
   return bits.join(" ") || "Saved event details.";
