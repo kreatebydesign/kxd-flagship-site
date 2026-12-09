@@ -15,14 +15,14 @@ export function PipelineScreen({
   data: SalesWorkspaceData;
   focusId?: number | null;
 }) {
-  const needsResponse =
-    data.sections.find((s) => s.id === "needs-response")?.count ?? 0;
+  const contacting = data.sections.find((s) => s.id === "contacting")?.count ?? 0;
   const newLeads = data.sections.find((s) => s.id === "new-leads")?.count ?? 0;
+  const followUp = data.sections.find((s) => s.id === "follow-up")?.count ?? 0;
   const proposal =
     data.sections.find((s) => s.id === "proposal-decision")?.count ?? 0;
 
   const kpis = [
-    { label: "Needs you", value: String(needsResponse + newLeads) },
+    { label: "Needs you", value: String(contacting + newLeads + followUp) },
     { label: "Open opportunities", value: String(data.totalOpen) },
     { label: "Proposal / decision", value: String(proposal) },
     { label: "Potential value", value: fmtMoney(data.totalValueOpen) },
@@ -37,7 +37,7 @@ export function PipelineScreen({
 
   return (
     <OperationsShell activeId="sales-pipeline" showQuickActions={false}>
-      <KxdPage>
+      <KxdPage className="kxd-founder-page kxd-founder-sales">
         <OperationsPageHero
           eyebrow="Sales"
           title="Pipeline"

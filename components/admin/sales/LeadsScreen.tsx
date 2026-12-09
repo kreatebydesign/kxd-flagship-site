@@ -2,6 +2,7 @@ import Link from "next/link";
 import { KxdBadge, KxdEmptyState, KxdPage, KxdSection } from "@/components/os";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { pipelineStatusLabel } from "@/lib/sales/pipeline-status";
 import { fmtDate, fmtMoney, type SalesUiDoc } from "./shared";
 
 function statusVariant(status: string): "default" | "status" | "success" | "critical" | "warning" {
@@ -23,7 +24,7 @@ function statusVariant(status: string): "default" | "status" | "success" | "crit
 export function LeadsScreen({ leads }: { leads: SalesUiDoc[] }) {
   return (
     <OperationsShell activeId="sales-leads">
-      <KxdPage>
+      <KxdPage className="kxd-founder-page kxd-founder-sales">
         <OperationsPageHero
           eyebrow="Sales"
           title="Leads"
@@ -31,8 +32,14 @@ export function LeadsScreen({ leads }: { leads: SalesUiDoc[] }) {
         />
 
         <KxdSection>
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "1rem" }}>
-            <Link href="/admin/sales/proposals/new" className="kxd-os-btn">
+          <div className="kxd-founder-sales__toolbar">
+            <Link href="/admin/collections/sales-leads/create" className="kxd-founder-btn kxd-founder-btn--primary">
+              Add lead
+            </Link>
+            <Link href="/admin/sales" className="kxd-founder-btn">
+              Pipeline
+            </Link>
+            <Link href="/admin/sales/proposals/new" className="kxd-founder-btn kxd-founder-btn--quiet">
               New proposal
             </Link>
           </div>
@@ -43,33 +50,31 @@ export function LeadsScreen({ leads }: { leads: SalesUiDoc[] }) {
               description="Create leads in Payload or start a proposal from a new lead."
             />
           ) : (
-            <div className="kxd-os-card-list">
+            <ul className="kxd-founder-sales__roster">
               {leads.map((lead) => (
-                <div key={lead.id as number} className="kxd-os-card" style={{ marginBottom: "0.65rem" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
-                    <div>
-                      <p className="kxd-os-card__title">{String(lead.companyName ?? "—")}</p>
-                      <p className="kxd-os-meta" style={{ marginTop: "0.3rem" }}>
-                        {String(lead.contactName ?? "—")}
-                        {lead.email ? ` · ${String(lead.email)}` : ""}
-                      </p>
-                      <p className="kxd-os-body" style={{ marginTop: "0.45rem" }}>
-                        {fmtMoney(lead.estimatedValue as number)} · MRR {fmtMoney(lead.estimatedMRR as number)} ·{" "}
-                        {Number(lead.probability ?? 25)}% close
-                      </p>
-                      {lead.nextFollowUp ? (
-                        <p className="kxd-os-meta" style={{ marginTop: "0.35rem" }}>
-                          Follow-up {fmtDate(lead.nextFollowUp as string)}
-                        </p>
-                      ) : null}
-                    </div>
+                <li key={lead.id as number} className="kxd-founder-sales__row">
+                  <Link href={`/admin/sales/leads/${lead.id}`} className="kxd-founder-sales__row-main">
+                    <p className="kxd-founder-sales__company">{String(lead.companyName ?? "—")}</p>
+                    <p className="kxd-founder-sales__contact">
+                      {String(lead.contactName ?? "—")}
+                      {lead.email ? ` · ${String(lead.email)}` : ""}
+                    </p>
+                    <p className="kxd-founder-sales__forecast">
+                      {fmtMoney(lead.estimatedValue as number)}
+                      {lead.nextFollowUp ? ` · Follow-up ${fmtDate(lead.nextFollowUp as string)}` : ""}
+                    </p>
+                  </Link>
+                  <div className="kxd-founder-sales__aside">
                     <KxdBadge variant={statusVariant(String(lead.status ?? "new"))}>
-                      {String(lead.status ?? "new")}
+                      {pipelineStatusLabel(String(lead.status ?? "new"))}
                     </KxdBadge>
+                    <Link href={`/admin/sales/leads/${lead.id}`} className="kxd-founder-btn kxd-founder-btn--quiet">
+                      Open
+                    </Link>
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </KxdSection>
       </KxdPage>

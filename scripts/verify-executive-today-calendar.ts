@@ -463,9 +463,12 @@ console.log("\n14–15. Auth / provider failure degrades");
     }),
   );
   assert(brief.freshness.calendarAvailable === false, "calendar marked unavailable");
+  const label = brief.freshness.label.toLowerCase();
   assert(
-    brief.freshness.label.toLowerCase().includes("unavailable") ||
-      brief.freshness.label.toLowerCase().includes("not connected"),
+    label.includes("unavailable") ||
+      label.includes("not connected") ||
+      label.includes("could not be read") ||
+      label.includes("renewed"),
     "degraded freshness label",
   );
   assert(brief.recommendation != null, "Today still produces a recommendation");

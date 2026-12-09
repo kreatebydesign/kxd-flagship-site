@@ -43,7 +43,7 @@ export function ExecutiveHeader({
       data-experience={arrival ? "held" : undefined}
     >
       <div className="kxd-exec-header__left">
-        <KxdOsLogo height={15} className="kxd-exec-header__brand" />
+        <KxdOsLogo height={18} className="kxd-exec-header__brand" />
         <nav
           className="kxd-exec-header__workspaces"
           aria-label="Workspaces"

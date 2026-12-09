@@ -127,6 +127,10 @@ export const Contracts: CollectionConfig = {
       options: [
         { label: "Proposal", value: "proposal" },
         { label: "Direct Agreement", value: "direct-agreement" },
+        {
+          label: "Strategic Master Agreement",
+          value: "strategic-master-agreement",
+        },
       ],
       admin: {
         position: "sidebar",

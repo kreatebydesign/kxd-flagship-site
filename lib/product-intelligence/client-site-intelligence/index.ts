@@ -1,8 +1,8 @@
 /**
  * Client Site Intelligence — Product Intelligence pack.
  *
- * Decision authorized. csi-v1-a ingest foundation implemented locally.
- * Overall V1 incomplete — not shipped / not production-proven.
+ * Decision authorized. csi-v1-b sale + commission lifecycle shipped in production.
+ * Overall V1 incomplete — csi-v1-c backfill and follow-on batches remain.
  */
 
 export {
