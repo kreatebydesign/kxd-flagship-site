@@ -40,5 +40,16 @@ export async function POST(request: Request) {
     staffUserId: gated.actor.userId,
   });
 
-  return NextResponse.json({ success: true, reviewId: created.id, intentClass: created.intentClass });
+  if (!created.ok) {
+    return NextResponse.json(
+      { success: false, error: created.error },
+      { status: created.status },
+    );
+  }
+
+  return NextResponse.json({
+    success: true,
+    reviewId: created.id,
+    intentClass: created.intentClass,
+  });
 }

@@ -25,6 +25,7 @@ process.on("SIGTERM", () => {
 const allSteps: { name: string; cmd: string }[] = [
   { name: "ensure-product-certification-fixtures", cmd: "npm run ensure:product-certification-fixtures" },
   { name: "generate-product-route-coverage", cmd: "npm run generate:product-route-coverage" },
+  { name: "production-build", cmd: "npm run build" },
   { name: "tsc", cmd: "npx tsc --noEmit" },
   { name: "product-design-guardrails", cmd: "npm run verify:product-design-guardrails" },
   { name: "runtime-contract", cmd: "npm run verify:runtime-contract" },

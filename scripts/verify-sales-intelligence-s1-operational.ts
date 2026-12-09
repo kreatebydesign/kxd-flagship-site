@@ -85,6 +85,52 @@ async function main(): Promise<void> {
   });
   record("prospect update", true);
 
+  const cdsEmail = salesIntelligenceVerifyEmail("cds");
+  const cdsUser = await payload.find({
+    collection: "users",
+    where: { email: { equals: cdsEmail } },
+    limit: 1,
+    depth: 0,
+    overrideAccess: true,
+  });
+  const cdsUserId = cdsUser.docs[0] ? Number(cdsUser.docs[0].id) : null;
+  if (cdsUserId != null && cdsUserId !== bdsActor.userId) {
+    await payload.update({
+      collection: "sales-leads",
+      id: lead.id,
+      data: { assignedStaffUser: cdsUserId } as never,
+      overrideAccess: true,
+    });
+    const assignmentEvents = await payload.find({
+      collection: "sales-lead-assignment-events",
+      where: { lead: { equals: lead.id } },
+      limit: 10,
+      depth: 0,
+      overrideAccess: true,
+    });
+    const hasReassignment = assignmentEvents.docs.some((row) => {
+      const nextId = Number(
+        Reflect.get(row as object, "newAssignee") ??
+          Reflect.get(
+            Reflect.get(row as object, "newAssignee") as object,
+            "id",
+          ),
+      );
+      return nextId === cdsUserId;
+    });
+    record(
+      "assignment history on reassignment",
+      assignmentEvents.docs.length >= 1 && hasReassignment,
+      assignmentEvents.docs.length < 1
+        ? "no events recorded"
+        : !hasReassignment
+          ? "missing CDS assignee event"
+          : undefined,
+    );
+  } else {
+    record("assignment history on reassignment", false, "CDS seed user missing");
+  }
+
   await payload.create({
     collection: "sales-activities",
     data: {
@@ -157,7 +203,11 @@ async function main(): Promise<void> {
     contactVerificationStatus: "verified",
     explicitBuyingSignal: true,
   });
-  record("radar manual intake", radar.id > 0);
+  record(
+    "radar manual intake",
+    radar.ok === true && radar.id > 0,
+    radar.ok === false ? radar.error : undefined,
+  );
 
   printSummary();
   const failed = checks.some((c) => !c.ok);

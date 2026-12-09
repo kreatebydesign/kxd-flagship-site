@@ -138,6 +138,10 @@ import { SalesAchievementEvents } from "./payload/collections/SalesAchievementEv
 import { SalesMeetingBookings } from "./payload/collections/SalesMeetingBookings.ts";
 import { SalesRadarReviews } from "./payload/collections/SalesRadarReviews.ts";
 import { SalesLeads } from "./payload/collections/SalesLeads.ts";
+import { SalesLeadAssignmentEvents } from "./payload/collections/SalesLeadAssignmentEvents.ts";
+import { SalesProspectSuppressions } from "./payload/collections/SalesProspectSuppressions.ts";
+import { KxdServiceCatalogItems } from "./payload/collections/KxdServiceCatalogItems.ts";
+import { KxdBrandDocumentTemplates } from "./payload/collections/KxdBrandDocumentTemplates.ts";
 import { Reviews } from "./payload/collections/Reviews.ts";
 import { Services } from "./payload/collections/Services.ts";
 import { SocialPostRequests } from "./payload/collections/SocialPostRequests.ts";
@@ -340,6 +344,10 @@ export default buildConfig({
     ClientSuccessPlans,
     SuccessCheckIns,
     SalesLeads,
+    SalesLeadAssignmentEvents,
+    SalesProspectSuppressions,
+    KxdServiceCatalogItems,
+    KxdBrandDocumentTemplates,
     Proposals,
     ProposalTemplates,
     ProposalSections,

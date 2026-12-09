@@ -29,5 +29,13 @@ assert.equal(DECEMBER_2026_INCENTIVE_DRAFT.commission?.promotionalRateBps, 1800)
 assert.match(read("payload/collections/Users.ts"), /business_development_coordinator/);
 assert.match(read("app/admin/operations/staff/sales/club/page.tsx"), /StaffSalesClub/);
 assert.match(read("design-system/os/styles/staff-sales-mobile.css"), /safe-area-inset/);
+assert.match(read("payload/collections/SalesLeadAssignmentEvents.ts"), /sales-lead-assignment-events/);
+assert.match(read("lib/sales/commercial-identity-guard.ts"), /assertStaffOutreachIdentityLock/);
+assert.match(read("lib/sales/prospect-eligibility-guard.ts"), /evaluateProspectAcquisitionEligibility/);
+assert.match(read("payload/collections/SalesProspectSuppressions.ts"), /sales-prospect-suppressions/);
+assert.match(read("lib/sales-intelligence/discovery/scan.ts"), /scanDiscoverableProspects/);
+assert.match(read("lib/staff/onboarding/sales-operational-gate.ts"), /employment-agreement/);
+assert.match(read("payload/collections/KxdServiceCatalogItems.ts"), /kxd-service-catalog-items/);
+assert.match(read("payload/collections/KxdBrandDocumentTemplates.ts"), /kxd-brand-document-templates/);
 
 console.log("Stage B policy wiring OK.\n");

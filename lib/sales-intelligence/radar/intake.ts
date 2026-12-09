@@ -10,6 +10,7 @@ import {
   operationalCertRadarEvidence,
   visualReviewRadarEvidence,
 } from "./fixture-scope";
+import { evaluateProspectAcquisitionEligibility } from "@/lib/sales/prospect-eligibility-guard";
 
 export type RadarIntakeInput = {
   businessName: string;
@@ -26,9 +27,23 @@ export type RadarIntakeInput = {
   staffUserId: number;
 };
 
+export type RadarIntakeResult =
+  | { ok: true; id: number; intentClass: RadarIntentClass | null }
+  | { ok: false; status: number; error: string };
+
 export async function createManualRadarReview(
   input: RadarIntakeInput,
-): Promise<{ id: number; intentClass: RadarIntentClass | null }> {
+): Promise<RadarIntakeResult> {
+  if (input.fixtureScope !== "operational-cert" && input.fixtureScope !== "visual-review") {
+    const eligibility = await evaluateProspectAcquisitionEligibility(
+      { companyName: input.businessName },
+      "radar_intake",
+    );
+    if (!eligibility.allowed) {
+      return { ok: false, status: eligibility.status, error: eligibility.error };
+    }
+  }
+
   const payload = await getPayload({ config });
   const org = await resolveSalesIntelligenceOrgContext();
 
@@ -61,7 +76,7 @@ export async function createManualRadarReview(
     overrideAccess: true,
   });
 
-  return { id: Number(created.id), intentClass };
+  return { ok: true, id: Number(created.id), intentClass };
 }
 
 export async function listRadarReviewQueue(limit = 50) {

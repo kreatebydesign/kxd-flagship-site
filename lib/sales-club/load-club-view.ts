@@ -5,6 +5,8 @@ import { DECEMBER_2026_INCENTIVE_DRAFT } from "@/lib/sales-incentives/drafts/dec
 import {
   loadActiveTeamSalesScoreboardForMonth,
   loadStaffPerformanceRollup,
+  loadStaffSalesClubPersonalInsights,
+  type StaffSalesClubPersonalInsights,
   type TeamSalesScoreboardRow,
 } from "@/lib/sales-intelligence/performance/ledger";
 
@@ -16,7 +18,9 @@ function currentMonthKey(): string {
 export type StaffSalesClubView = {
   scoringPolicyLabel: string;
   scoringPolicyVersion: string;
+  monthKey: string;
   personalAllTime: Awaited<ReturnType<typeof loadStaffPerformanceRollup>>;
+  personalInsights: StaffSalesClubPersonalInsights;
   monthlyStandings: TeamSalesScoreboardRow[];
   campaignDraftLabel: string;
   campaignDraftStatus: string;
@@ -29,11 +33,18 @@ export async function loadStaffSalesClubView(staffUserId: number): Promise<Staff
     loadStaffPerformanceRollup(staffUserId),
     loadActiveTeamSalesScoreboardForMonth(monthKey),
   ]);
+  const personalInsights = await loadStaffSalesClubPersonalInsights(
+    staffUserId,
+    monthKey,
+    monthlyStandings,
+  );
 
   return {
     scoringPolicyLabel: policy.label,
     scoringPolicyVersion: policy.version,
+    monthKey,
     personalAllTime,
+    personalInsights,
     monthlyStandings,
     campaignDraftLabel: DECEMBER_2026_INCENTIVE_DRAFT.label,
     campaignDraftStatus: DECEMBER_2026_INCENTIVE_DRAFT.status,

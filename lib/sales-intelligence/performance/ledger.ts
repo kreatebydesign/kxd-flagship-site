@@ -291,3 +291,71 @@ export async function loadActiveTeamSalesScoreboardForMonth(
   const ids = new Set(eligible.map((row) => row.userId));
   return loadTeamSalesScoreboard(ids, limit, monthKey);
 }
+
+const CLUB_MILESTONES = [25, 50, 100, 250, 500] as const;
+
+export type StaffSalesClubPersonalInsights = {
+  bestMonthPoints: number;
+  bestMonthKey: string | null;
+  nextMilestonePoints: number | null;
+  monthRank: number | null;
+  monthPoints: number;
+};
+
+export async function loadStaffSalesClubPersonalInsights(
+  staffUserId: number,
+  monthKey: string,
+  monthlyStandings: TeamSalesScoreboardRow[],
+): Promise<StaffSalesClubPersonalInsights> {
+  const payload = await getPayload({ config });
+  const found = await payload.find({
+    collection: "sales-achievement-events",
+    where: {
+      and: [
+        { staffUser: { equals: staffUserId } },
+        { status: { equals: "active" } },
+      ],
+    },
+    limit: 2000,
+    depth: 0,
+    overrideAccess: true,
+  });
+
+  const byMonth = new Map<string, number>();
+  let monthPoints = 0;
+  for (const doc of found.docs) {
+    const pts = Number(doc.points);
+    const key = String(doc.monthKey ?? "");
+    if (key) byMonth.set(key, (byMonth.get(key) ?? 0) + pts);
+    if (key === monthKey) monthPoints += pts;
+  }
+
+  let bestMonthPoints = 0;
+  let bestMonthKey: string | null = null;
+  for (const [key, pts] of byMonth) {
+    if (pts > bestMonthPoints) {
+      bestMonthPoints = pts;
+      bestMonthKey = key;
+    }
+  }
+
+  const totalPoints = [...byMonth.values()].reduce((a, b) => a + b, 0);
+  let nextMilestonePoints: number | null = null;
+  for (const threshold of CLUB_MILESTONES) {
+    if (totalPoints < threshold) {
+      nextMilestonePoints = threshold;
+      break;
+    }
+  }
+
+  const rankIndex = monthlyStandings.findIndex((row) => row.staffUserId === staffUserId);
+  const monthRank = rankIndex >= 0 ? rankIndex + 1 : null;
+
+  return {
+    bestMonthPoints,
+    bestMonthKey,
+    nextMilestonePoints,
+    monthRank,
+    monthPoints,
+  };
+}

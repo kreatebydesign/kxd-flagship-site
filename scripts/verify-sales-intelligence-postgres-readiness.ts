@@ -5,13 +5,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { formatDbTarget, resolveDbTarget } from "./lib/payload-db-target.ts";
 
-const MIGRATION = "migrations/20261203_sales_intelligence_s2_s3_radar.ts";
+const MIGRATIONS = [
+  "migrations/20261203_sales_intelligence_s2_s3_radar.ts",
+  "migrations/20261205_sales_stage_b_c_closure.ts",
+] as const;
 
 function main(): void {
-  const migrationPath = path.join(process.cwd(), MIGRATION);
-  const exists = fs.existsSync(migrationPath);
-  console.log(exists ? `PASS migration file present (${MIGRATION})` : `FAIL missing ${MIGRATION}`);
-  if (!exists) process.exit(1);
+  for (const MIGRATION of MIGRATIONS) {
+    const migrationPath = path.join(process.cwd(), MIGRATION);
+    const exists = fs.existsSync(migrationPath);
+    console.log(exists ? `PASS migration file present (${MIGRATION})` : `FAIL missing ${MIGRATION}`);
+    if (!exists) process.exit(1);
+  }
 
   const target = resolveDbTarget();
   console.log(formatDbTarget(target));

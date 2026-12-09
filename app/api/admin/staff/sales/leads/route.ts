@@ -5,6 +5,7 @@ import {
   createStaffProspect,
   loadStaffSalesList,
 } from "@/lib/staff/sales/data";
+import { assertSalesOperationalApiReady } from "@/lib/staff/onboarding/sales-operational-api-gate";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -28,6 +29,9 @@ export async function POST(request: Request) {
       { status: 403 },
     );
   }
+
+  const operational = await assertSalesOperationalApiReady(gated.actor);
+  if (operational) return operational;
 
   const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
   const result = await createStaffProspect(gated.actor, {

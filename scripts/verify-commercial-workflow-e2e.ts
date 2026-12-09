@@ -24,6 +24,26 @@ const steps: Array<{ name: string; cmd: string; args: string[] }> = [
     cmd: "npm",
     args: ["run", "verify:sales-intelligence-postgres-readiness"],
   },
+  {
+    name: "sales stage B closure wiring",
+    cmd: "npm",
+    args: ["run", "verify:sales-stage-b-readiness"],
+  },
+  {
+    name: "sales incentive draft integrity",
+    cmd: "npm",
+    args: ["run", "verify:sales-incentive-integrity"],
+  },
+  {
+    name: "sales mobile workflow (static)",
+    cmd: "npm",
+    args: ["run", "verify:sales-mobile-workflow"],
+  },
+  {
+    name: "prospect eligibility guard",
+    cmd: "npm",
+    args: ["run", "verify:prospect-eligibility-guard"],
+  },
 ];
 
 let failed = 0;

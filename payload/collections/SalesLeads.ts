@@ -4,6 +4,8 @@ import {
   studioOperatorFieldAccess,
 } from "../access/index.ts";
 import { PAYLOAD_GROUPS } from "../admin/groups.ts";
+import { salesLeadAssignmentHistoryAfterChange } from "../hooks/sales-lead-assignment-history.ts";
+import { salesLeadProspectEligibilityBeforeChange } from "../hooks/sales-lead-prospect-eligibility.ts";
 
 export const SalesLeads: CollectionConfig = {
   slug: "sales-leads",
@@ -29,6 +31,10 @@ export const SalesLeads: CollectionConfig = {
     create: isAuthenticated,
     update: isAuthenticated,
     delete: isAuthenticated,
+  },
+  hooks: {
+    beforeChange: [salesLeadProspectEligibilityBeforeChange],
+    afterChange: [salesLeadAssignmentHistoryAfterChange],
   },
   fields: [
     {

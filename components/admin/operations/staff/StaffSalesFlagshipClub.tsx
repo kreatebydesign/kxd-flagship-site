@@ -12,6 +12,7 @@ export function StaffSalesFlagshipClub({
   view: StaffSalesClubView;
 }) {
   const personal = view.personalAllTime;
+  const insights = view.personalInsights;
   return (
     <StaffSalesFlagshipFrame
       data={data}
@@ -36,6 +37,14 @@ export function StaffSalesFlagshipClub({
             <div className="kxd-flagship-metric__label">All-time</div>
           </div>
         </div>
+
+        <p className="kxd-flagship-secondary-line">
+          {view.monthKey} ·{" "}
+          {insights.monthRank ? `#${insights.monthRank} this month` : "No rank yet"}{" "}
+          {insights.bestMonthKey
+            ? `· Best month ${insights.bestMonthPoints} pts (${insights.bestMonthKey})`
+            : ""}
+        </p>
 
         <h2 className="kxd-flagship-subtitle">Monthly standings</h2>
         {view.monthlyStandings.length === 0 ? (

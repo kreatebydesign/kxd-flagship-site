@@ -7,6 +7,7 @@ import type { StaffSalesClubView } from "@/lib/sales-club/load-club-view";
 
 export function StaffSalesClubScreen({ view }: { view: StaffSalesClubView }) {
   const personal = view.personalAllTime;
+  const insights = view.personalInsights;
   return (
     <StaffSalesSectionPage
       title="Sales Club"
@@ -22,6 +23,19 @@ export function StaffSalesClubScreen({ view }: { view: StaffSalesClubView }) {
         <ProductMetric value={String(personal.weekPoints)} label="This week" />
         <ProductMetric value={String(personal.totalPoints)} label="All-time" />
       </div>
+
+      <p className="kxd-product-secondary" style={{ marginBottom: "1.5rem" }}>
+        {view.monthKey} standings reset each calendar month.{" "}
+        {insights.monthRank
+          ? `You are #${insights.monthRank} this month.`
+          : "Log verified meetings to join this month’s standings."}{" "}
+        {insights.bestMonthKey
+          ? `Personal best month: ${insights.bestMonthPoints} pts (${insights.bestMonthKey}).`
+          : null}{" "}
+        {insights.nextMilestonePoints
+          ? `Next career milestone: ${insights.nextMilestonePoints} lifetime points.`
+          : "You cleared the current milestone track."}
+      </p>
 
       <OpsSectionHead label="Monthly standings" count={view.monthlyStandings.length} />
       {view.monthlyStandings.length === 0 ? (

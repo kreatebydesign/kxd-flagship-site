@@ -44,6 +44,23 @@ import {
   trimText,
   type AnyDoc,
 } from "./promote-helpers";
+import {
+  evaluateProspectAcquisitionEligibility,
+  type ProspectIdentityInput,
+} from "./prospect-eligibility-guard";
+
+async function assertInboundProspectEligible(
+  input: ProspectIdentityInput,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const eligibility = await evaluateProspectAcquisitionEligibility(
+    input,
+    "inbound_promote",
+  );
+  if (!eligibility.allowed) {
+    return { ok: false, message: eligibility.error };
+  }
+  return { ok: true };
+}
 
 async function resolveExistingBySource(params: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -551,6 +568,16 @@ export async function promoteInquiryToSales(
       : null,
   ]);
 
+  const inboundEligibility = await assertInboundProspectEligible({
+    companyName,
+    email: trimText(inquiry.email, 320) || undefined,
+    phone: trimText(inquiry.phone, 80) || undefined,
+    website: trimText(inquiry.website, 500) || undefined,
+  });
+  if (!inboundEligibility.ok) {
+    return { ok: false, message: inboundEligibility.message, code: "conflict" };
+  }
+
   try {
     const inboundAssignment = await resolveInboundSalesStaffAssignment(payload);
     const created = (await payload.create({
@@ -836,6 +863,16 @@ export async function promoteProjectInquiryToSales(
     trimText(projectInquiry.notes),
   ]);
 
+  const projectEligibility = await assertInboundProspectEligible({
+    companyName,
+    email: trimText(projectInquiry.email, 320) || undefined,
+    phone: trimText(projectInquiry.phone, 80) || undefined,
+    website: trimText(projectInquiry.websiteUrl, 500) || undefined,
+  });
+  if (!projectEligibility.ok) {
+    return { ok: false, message: projectEligibility.message, code: "conflict" };
+  }
+
   try {
     const inboundAssignment = await resolveInboundSalesStaffAssignment(payload);
     const created = (await payload.create({
@@ -1093,6 +1130,16 @@ export async function promoteWebsiteAuditToSales(
     audit.internalNotes ? `Internal notes:\n${trimText(audit.internalNotes)}` : null,
     "Promoted from Website Audit — diagnostic record remains the audit source of truth.",
   ]);
+
+  const auditEligibility = await assertInboundProspectEligible({
+    companyName,
+    email: trimText(audit.email, 320) || undefined,
+    website: trimText(audit.website, 500) || undefined,
+    opportunityUrl: trimText(audit.website, 500) || undefined,
+  });
+  if (!auditEligibility.ok) {
+    return { ok: false, message: auditEligibility.message, code: "conflict" };
+  }
 
   try {
     const inboundAssignment = await resolveInboundSalesStaffAssignment(payload);

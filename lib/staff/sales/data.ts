@@ -42,6 +42,7 @@ import {
 import type { LeadStatus } from "@/lib/sales/types";
 import { resolveStaffSalesExperience } from "./experience";
 import { deriveStaffOpportunityIndicators } from "./indicators";
+import { evaluateStaffProspectIdentity, assertStaffOutreachIdentityLock } from "@/lib/sales/commercial-identity-guard";
 import type {
   StaffSalesDetailData,
   StaffSalesListData,
@@ -287,69 +288,26 @@ export async function createStaffProspect(
     return { ok: false, status: 400, error: "Email is invalid." };
   }
 
-  const payload = await getPayload({ config });
-
-  if (email) {
-    const byEmail = await payload.find({
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      collection: COLLECTION as any,
-      limit: 1,
-      where: {
-        and: [
-          { email: { equals: email } },
-          { status: { not_in: ["won", "lost"] } },
-        ],
-      },
-      depth: 0,
-      overrideAccess: true,
-    });
-    const existing = byEmail.docs[0] as SalesLeadDoc | undefined;
-    if (existing) {
-      if (staffMayAccessSalesLead(actor, existing)) {
-        return {
-          ok: true,
-          id: Number(existing.id),
-          reusedExisting: true,
-        };
-      }
-      return {
-        ok: false,
-        status: 409,
-        error:
-          "An open prospect with this email already exists. Ask Matt if this should be assigned to you.",
-      };
-    }
-  }
-
-  const byCompany = await payload.find({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    collection: COLLECTION as any,
-    limit: 1,
-    where: {
-      and: [
-        { companyName: { equals: companyName } },
-        { status: { not_in: ["won", "lost"] } },
-      ],
-    },
-    depth: 0,
-    overrideAccess: true,
+  const identity = await evaluateStaffProspectIdentity({
+    actor,
+    email,
+    website: input.website,
+    companyName,
+    allowDuplicateCompany: input.allowDuplicateCompany,
   });
-  const companyHit = byCompany.docs[0] as SalesLeadDoc | undefined;
-  if (companyHit && input.allowDuplicateCompany !== true) {
-    if (staffMayAccessSalesLead(actor, companyHit)) {
-      return {
-        ok: true,
-        id: Number(companyHit.id),
-        reusedExisting: true,
-      };
+  if (!identity.ok) {
+    if (identity.error === "reuse" && identity.existingId) {
+      return { ok: true, id: identity.existingId, reusedExisting: true };
     }
     return {
       ok: false,
-      status: 409,
-      error: "An open prospect with this organization name already exists.",
+      status: identity.status,
+      error: identity.error,
+      existingId: identity.existingId,
     };
   }
 
+  const payload = await getPayload({ config });
   const displayName = actor.displayName?.trim() || actor.email;
   const record = await payload.create({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -610,6 +568,11 @@ export async function logStaffProspectOutreach(
   const kind = input.kind;
   if (!OUTREACH[kind]) {
     return { ok: false, status: 400, error: "Invalid outreach kind." };
+  }
+
+  const outreachLock = await assertStaffOutreachIdentityLock(actor, lead, kind);
+  if (!outreachLock.ok) {
+    return { ok: false, status: 409, error: outreachLock.error };
   }
 
   const meta = OUTREACH[kind];
