@@ -164,7 +164,10 @@ export function StrategicAgreementFounderToolbar(props: {
       </div>
       {isPrimalBlocked ? (
         <div className="kxd-strategic-agreement__signing-note">
-          <strong>Signing unavailable for Primal v4 draft.</strong>
+          <strong>
+            Signing unavailable — Primal Strategic Agreement v{props.pkg.agreementVersion} (
+            {statusLabel}).
+          </strong>
           <ul>
             {signingNotes.map((n) => (
               <li key={n}>{n}</li>

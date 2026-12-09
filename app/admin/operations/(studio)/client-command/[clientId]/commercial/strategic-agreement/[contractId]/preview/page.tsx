@@ -3,10 +3,7 @@ import Link from "next/link";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import { StrategicAgreementClientReader } from "@/components/strategic-agreement/StrategicAgreementClientReader";
 import { loadStrategicMasterAgreementById } from "@/lib/strategic-master-agreement/load-contract";
-import {
-  composeStrategicMasterAgreementBody,
-  composeStrategicMasterPreamble,
-} from "@/lib/strategic-master-agreement/compose-body";
+import { resolveStrategicClientReviewStatusLabel } from "@/lib/strategic-master-agreement/workspace-presentation";
 
 export const dynamic = "force-dynamic";
 
@@ -29,10 +26,28 @@ export default async function StrategicAgreementClientPreviewPage({
   if (!loaded) notFound();
 
   const reviewHref = `/admin/operations/client-command/${clientId}/commercial/strategic-agreement/${contractId}`;
-  const body =
-    composeStrategicMasterPreamble(loaded.pkg) ||
-    loaded.clientFacingBody.trim() ||
-    composeStrategicMasterAgreementBody(loaded.pkg);
+  const pdfHref = `/api/admin/operations/strategic-agreement/${contractId}/pdf`;
+  const body = loaded.clientFacingBody.trim();
+  if (!body) notFound();
+
+  const reviewStatusLabel = resolveStrategicClientReviewStatusLabel({
+    pkg: loaded.pkg,
+    contractStatus: loaded.contractStatus,
+  });
+  const scheduleLinks = loaded.pkg.schedules.map((schedule) => ({
+    id: schedule.id,
+    title: schedule.title,
+  }));
+
+  const readerProps = {
+    title: loaded.pkg.title,
+    clientDisplayName: loaded.pkg.clientDisplayName,
+    agreementVersion: loaded.pkg.agreementVersion,
+    reviewStatusLabel,
+    body,
+    pdfHref,
+    scheduleLinks,
+  };
 
   return (
     <OperationsShell activeId="clients" clientId={clientId}>
@@ -41,8 +56,8 @@ export default async function StrategicAgreementClientPreviewPage({
           ← Back to founder agreement review
         </Link>
         <p className="kxd-os-commercial-muted" style={{ marginTop: "0.5rem" }}>
-          Client preview — desktop and mobile layouts. Founder confidential notes and counsel brief
-          are excluded.
+          Client preview — matches client signing text and canonical PDF (Schedules A–G included).
+          Founder confidential notes and pre-execution reconciliation are excluded.
         </p>
       </header>
       <div
@@ -57,27 +72,13 @@ export default async function StrategicAgreementClientPreviewPage({
           <p className="kxd-os-commercial-muted" style={{ marginBottom: "0.5rem" }}>
             Desktop
           </p>
-          <StrategicAgreementClientReader
-            title={loaded.pkg.title}
-            clientDisplayName={loaded.pkg.clientDisplayName}
-            agreementVersion={loaded.pkg.agreementVersion}
-            reviewStatusLabel={loaded.pkg.reviewStatusLabel}
-            body={body}
-            layout="desktop"
-          />
+          <StrategicAgreementClientReader {...readerProps} layout="desktop" />
         </div>
         <div>
           <p className="kxd-os-commercial-muted" style={{ marginBottom: "0.5rem" }}>
             Mobile
           </p>
-          <StrategicAgreementClientReader
-            title={loaded.pkg.title}
-            clientDisplayName={loaded.pkg.clientDisplayName}
-            agreementVersion={loaded.pkg.agreementVersion}
-            reviewStatusLabel={loaded.pkg.reviewStatusLabel}
-            body={body}
-            layout="mobile"
-          />
+          <StrategicAgreementClientReader {...readerProps} layout="mobile" />
         </div>
       </div>
     </OperationsShell>

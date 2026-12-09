@@ -10,6 +10,8 @@ export function StrategicAgreementClientReader(props: {
   reviewStatusLabel: string;
   body: string;
   layout?: "desktop" | "mobile";
+  pdfHref?: string;
+  scheduleLinks?: Array<{ id: string; title: string }>;
   children?: ReactNode;
 }) {
   const rootClass =
@@ -41,6 +43,18 @@ export function StrategicAgreementClientReader(props: {
         <p className="kxd-strat-client__meta">
           Version {props.agreementVersion} · {props.reviewStatusLabel}
         </p>
+        {props.scheduleLinks?.length ? (
+          <p className="kxd-strat-client__meta">
+            This agreement includes Articles 1–12 and Schedules A–G (full publication text below).
+          </p>
+        ) : null}
+        {props.pdfHref ? (
+          <p style={{ marginTop: "0.75rem" }}>
+            <a href={props.pdfHref} className="kxd-strat-client__btn" download>
+              Download agreement PDF
+            </a>
+          </p>
+        ) : null}
       </header>
       <div className="kxd-strat-client__doc-wrap" id="agreement-text">
         <div className="kxd-strat-client__doc-inner">

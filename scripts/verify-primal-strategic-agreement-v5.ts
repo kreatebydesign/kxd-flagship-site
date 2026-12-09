@@ -95,7 +95,23 @@ const clientBody = resolveStrategicMasterAgreementClientFacingBody({
   legalProvisions: { strategicMasterAgreement: pkg },
 });
 assert.doesNotMatch(clientBody, /DEVELOPMENT ALLOCATION OPTIONS/i);
+assert.doesNotMatch(clientBody, /PRE-EXECUTION RECONCILIATION/i);
+assert.doesNotMatch(clientBody, /FOUNDER-ONLY PROFITABILITY/i);
+assert.match(clientBody, /SCHEDULE G/i);
+assert.equal(pkg.founderCommercialTermsApproved, true);
 ok("Founder notes isolated from client-facing resolver");
+
+const previewPage = read(
+  "app/admin/operations/(studio)/client-command/[clientId]/commercial/strategic-agreement/[contractId]/preview/page.tsx",
+);
+assert.doesNotMatch(previewPage, /composeStrategicMasterPreamble/);
+assert.match(previewPage, /loaded\.clientFacingBody/);
+ok("Client preview uses full client-facing publication body");
+
+const toolbar = read("components/strategic-agreement/StrategicAgreementFounderToolbar.tsx");
+assert.doesNotMatch(toolbar, /Primal v4 draft/i);
+assert.match(toolbar, /Primal Strategic Agreement v/);
+ok("Founder toolbar uses V5.8 lifecycle copy");
 
 const hash = computeStrategicAgreementDocumentHash({
   agreementVersion: pkg.agreementVersion,

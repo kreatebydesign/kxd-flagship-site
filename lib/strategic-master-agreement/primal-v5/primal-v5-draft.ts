@@ -112,7 +112,7 @@ export function buildPrimalStrategicAgreementV5Package(
     legalReviewBlockers: [...PRIMAL_V58_LEGAL_REVIEW_BLOCKERS],
     executionReleaseBlockers: [...PRIMAL_V58_EXECUTION_RELEASE_BLOCKERS],
     founderInternalChecklist: [...PRIMAL_V58_FOUNDER_INTERNAL_CHECKLIST],
-    founderCommercialTermsApproved: false,
+    founderCommercialTermsApproved: true,
     executionWorkflowEnabled: false,
     commercialMilestones: PRIMAL_COMMERCIAL_MILESTONES,
     commercial: {
