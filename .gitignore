@@ -33,6 +33,7 @@ yarn-error.log*
 .env*.local
 
 # payload
+.payload
 .payload/
 .payload-diagnose/
 payload-types.ts
