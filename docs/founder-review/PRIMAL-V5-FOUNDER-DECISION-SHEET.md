@@ -3,9 +3,9 @@
 **Prepared:** 2026-12-05  
 **Stripe:** Independent live read-only verification complete (no mutations).  
 **Build:** PASS (exit 0).  
-**Agreement status:** V5.5 targeted corrections — not for execution until founder and counsel approvals complete.
+**Agreement status:** **V5.8 frozen** for controlled preview (2026-12-08). Commercial cadence and hour allocations approved by founder on 2026-12-08 — see `PRIMAL-V58-FOUNDER-COMMERCIAL-APPROVALS-2026-12-08.md`.
 
-Only items requiring a genuine founder decision are listed. Recommended answers reflect KXD commercial drafting direction pending your final approval.
+Only items still requiring verification or evidence are listed below.
 
 ---
 
@@ -28,21 +28,15 @@ Only items requiring a genuine founder decision are listed. Recommended answers 
 
 ---
 
-## Unresolved decisions
+## Resolved founder decisions (2026-12-08)
 
-### 1. Proposed final commercial terms (V5.5 publication text)
-
-**Question:** Approve proposed publication terms: 120h (months 1–6), 80h (months 7–12), two strategic meetings/month and monthly reporting for the full twelve-month term, no hour rollover?
-
-**Recommended:** **Approve for delivery** if hour ledger and Driver Portal mapping are complete in founder records before signing activation.
-
-**Implications:** Terms are now in Schedule A/B as proposed final commercial language pending this approval.
-
-**Evidence gaps:** Historical hours consumed; Driver Portal acceptance criteria attachment; legacy retainer supersession.
+Commercial terms for V5.8 (120h / up to 80h written allocation, two strategic meetings per month, monthly reporting, Oregon law, preservation of documented obligations) are **approved**. Detail: `PRIMAL-V58-FOUNDER-COMMERCIAL-APPROVALS-2026-12-08.md`.
 
 ---
 
-### 2. Engineering hour ledger (historical utilization)
+## Unresolved verification (not commercial renegotiation)
+
+### 1. Engineering hour ledger (historical utilization)
 
 **Question:** How many of the initial 120 hours are already consumed or committed before execution?
 
