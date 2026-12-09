@@ -26,7 +26,7 @@ async function main() {
   });
   const dir = join(process.cwd(), "storage/qa-screenshots/primal-strategic-agreement");
   mkdirSync(dir, { recursive: true });
-  const out = join(dir, "primal-strategic-agreement-v5-reconciliation-draft.pdf");
+  const out = join(dir, `primal-strategic-agreement-v${pkg.agreementVersion}-final.pdf`);
   writeFileSync(out, pdf);
   console.log(`Wrote ${out} (${pdf.length} bytes)`);
 }

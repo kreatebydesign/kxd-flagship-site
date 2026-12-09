@@ -1,4 +1,5 @@
 import { formatPrimalFounderConfidentialNotes } from "../primal-founder-account";
+import type { StrategicMasterAgreementPackage } from "../types";
 import { formatStripeReconciliationFounderNotes } from "./stripe-reconciliation";
 import { PRIMAL_HISTORICAL_COMMITMENTS } from "./historical-commitments";
 import { PRIMAL_TECHNOLOGY_MODULES } from "./technology-inventory";
@@ -51,20 +52,37 @@ export const PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS = [
   },
 ] as const;
 
-export function formatPrimalV5ProfitabilityAssessment(): string {
-  return [
+export function formatPrimalV5ProfitabilityAssessment(
+  pkg?: Pick<
+    StrategicMasterAgreementPackage,
+    "founderCommercialTermsApproved" | "commercial"
+  > | null,
+): string {
+  const approved = Boolean(pkg?.founderCommercialTermsApproved);
+  const lines = [
     "FOUNDER-ONLY PROFITABILITY & CAPACITY ASSESSMENT (estimates — not audited)",
     "",
-    "Revenue (contracted annual strategic draft): $24,000",
+    "Revenue (contracted annual strategic): $24,000",
     "Stripe-paid first installment (PRIMAL-0024): $12,000 — Stripe paid; bank deposit separate",
-    "Conditional accommodations (not revenue): $6,250",
+    "Accommodation (voided Dec 8, 2026; absorbed into partnership — not separate revenue): $6,250",
     "Prior paid scope (preserve, not in $24k): hosting $1,195 (JMENWKFQ-0020), calendar/reg $5,500 (0017), ads geo expansions (0013/0018)",
     "",
-    "Drafting framework: Option A; no automatic second 120h; recommended second period 80h dedicated (founder decision).",
-    "",
-    "Labor value and historical utilization: require time ledger — not invented.",
-    "Sustainability: improved clarity after Stripe verification; second-period approval still required.",
-  ].join("\n");
+  ];
+
+  if (approved) {
+    lines.push(
+      "Founder approved Dec 8, 2026: 120 initial dedicated engineering hours; up to 80 additional hours under separate written allocation; two strategic meetings per month; monthly performance reporting.",
+      "Execution workflow and entity or authority prerequisites may still be open — approval does not mark those complete.",
+    );
+  } else {
+    lines.push(
+      "Drafting framework: Option A; no automatic second 120h; recommended second period 80h dedicated (founder decision pending).",
+      "Labor value and historical utilization: require time ledger — not invented.",
+    );
+  }
+
+  lines.push("", "Sustainability: Stripe verification complete; accommodation voids recorded Dec 8, 2026.");
+  return lines.join("\n");
 }
 
 export function formatPrimalV5FounderExecutiveNotes(): string {
@@ -79,8 +97,8 @@ export function formatPrimalV5FounderExecutiveNotes(): string {
   return [
     formatPrimalFounderConfidentialNotes(),
     "",
-    "——— V5.0 RECONCILIATION — Final commercial pass 2026-12-05 ———",
-    "Not approved for execution. Production build accepted PASS.",
+    "——— V5.8 PUBLICATION — Founder commercial approvals 2026-12-08 ———",
+    "Commercial cadence approved; execution workflow remains founder-controlled.",
     "",
     formatStripeReconciliationFounderNotes(),
     "",

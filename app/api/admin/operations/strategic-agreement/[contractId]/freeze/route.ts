@@ -20,7 +20,7 @@ export async function POST(
   const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
   if (denied) return denied;
   const pkg = loaded.pkg;
-  if (isPrimalStrategicSigningBlocked(pkg?.seedKey)) {
+  if (isPrimalStrategicSigningBlocked(pkg?.seedKey, pkg)) {
     return NextResponse.json(
       {
         ok: false,

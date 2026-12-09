@@ -44,6 +44,31 @@ export function composeStrategicMasterAgreementBody(
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+/**
+ * Client publication body: articles and schedules only (no draft banners, pre-execution, or inline execution).
+ */
+export function composeStrategicMasterAgreementPublicationBody(
+  pkg: StrategicMasterAgreementPackage,
+): string {
+  const lines: string[] = [];
+
+  if (pkg.masterArticles?.length) {
+    for (const article of pkg.masterArticles) {
+      lines.push(`# ARTICLE ${article.number} — ${article.title}`);
+      lines.push(article.body);
+      lines.push("");
+    }
+  }
+
+  for (const schedule of pkg.schedules) {
+    lines.push(`# SCHEDULE ${schedule.id} — ${schedule.title}`);
+    lines.push(composeStrategicScheduleBody(schedule));
+    lines.push("");
+  }
+
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 export function composeStrategicScheduleBody(schedule: StrategicAgreementSchedule): string {
   const lines: string[] = [];
   for (const section of schedule.sections) {

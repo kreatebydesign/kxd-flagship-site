@@ -6,6 +6,7 @@ import {
   AgreementPdfLetterPage,
 } from "@/lib/agreement-presentation/pdf-document";
 import { StrategicBlackGoldPdfDocument } from "./export-pdf-black-gold";
+import { buildClientFacingTechnologyInventoryTableRows } from "./primal-v5/technology-inventory";
 import type { StrategicMasterAgreementCommercial } from "./types";
 
 export async function renderStrategicMasterAgreementPdf(input: {
@@ -16,8 +17,9 @@ export async function renderStrategicMasterAgreementPdf(input: {
   body: string;
   variant?: "classic" | "black-gold";
   commercial?: StrategicMasterAgreementCommercial;
+  legalProvisions?: unknown;
 }): Promise<Buffer> {
-  const footer = `${input.title} · Version ${input.version} · ${input.reviewStatusLabel}`;
+  const footer = `${input.title} · Version ${input.version}`;
   const variant = input.variant ?? "black-gold";
   const doc =
     variant === "black-gold" ? (
@@ -29,6 +31,7 @@ export async function renderStrategicMasterAgreementPdf(input: {
         body={input.body}
         footerLabel={footer}
         commercial={input.commercial}
+        inventoryRows={buildClientFacingTechnologyInventoryTableRows()}
       />
     ) : (
       <Document>

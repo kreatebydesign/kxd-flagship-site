@@ -1,9 +1,12 @@
 import { PRIMAL_HISTORICAL_COMMITMENTS } from "@/lib/strategic-master-agreement/primal-v5/historical-commitments";
+import { PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS } from "@/lib/strategic-master-agreement/primal-v5/founder-assessments";
 import {
-  PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS,
-  formatPrimalV5ProfitabilityAssessment,
-} from "@/lib/strategic-master-agreement/primal-v5/founder-assessments";
-import { PRIMAL_STRIPE_RECONCILIATION } from "@/lib/strategic-master-agreement/primal-v5/stripe-reconciliation";
+  accommodationsVoidCompleted,
+  formatAccommodationFounderSummary,
+  formatInvoiceAccommodationStatus,
+  formatPrimalFounderCapacityAssessment,
+  resolvePrimalStripeReconciliationRows,
+} from "@/lib/strategic-master-agreement/primal-v5/founder-reconciliation-display";
 import { PRIMAL_TECHNOLOGY_MODULES } from "@/lib/strategic-master-agreement/primal-v5/technology-inventory";
 import type { StrategicMasterAgreementPackage } from "@/lib/strategic-master-agreement/types";
 
@@ -24,6 +27,8 @@ export function PrimalStrategicFounderWorkspace(props: {
   }
 
   const c = pkg.commercial;
+  const voidedAccommodations = accommodationsVoidCompleted(c);
+  const stripeRows = resolvePrimalStripeReconciliationRows(pkg);
 
   return (
     <section
@@ -57,10 +62,22 @@ export function PrimalStrategicFounderWorkspace(props: {
             </dd>
           </div>
           <div>
-            <dt>Accommodation (conditional)</dt>
-            <dd>{fmtUsd(c.combinedAccommodationUsd)}</dd>
+            <dt>
+              {voidedAccommodations
+                ? "Invoice accommodation (void completed)"
+                : "Invoice accommodation"}
+            </dt>
+            <dd>{formatAccommodationFounderSummary(c)}</dd>
           </div>
         </dl>
+        <ul>
+          {c.invoiceAccommodations.map((row) => (
+            <li key={row.reference}>
+              {row.reference}: {fmtUsd(row.amountUsd)} — {formatInvoiceAccommodationStatus(row.status)}
+              {row.description ? ` — ${row.description}` : ""}
+            </li>
+          ))}
+        </ul>
         <ul>
           {c.installments.map((row) => (
             <li key={row.label}>
@@ -110,14 +127,14 @@ export function PrimalStrategicFounderWorkspace(props: {
       <div id="primal-founder-stripe" className="kxd-strategic-agreement__founder-card">
         <h3>Stripe reconciliation</h3>
         <p className="kxd-strategic-agreement__founder-note">
-          Independent live Stripe read-only verification — 2026-12-05. First installment Stripe-paid; not
-          bank-reconciled in agreement text.
+          Read-only Stripe verification snapshot (2026-12-05). Accommodation invoices JMENWKFQ-0021 and
+          PRIMAL-0022 voided Dec 8, 2026. First installment Stripe-paid; not bank-reconciled in
+          agreement text.
         </p>
         <ul>
-          {PRIMAL_STRIPE_RECONCILIATION.map((row) => (
+          {stripeRows.map((row) => (
             <li key={row.reference}>
-              {row.reference}: {fmtUsd(row.amountUsd)} — {row.verificationState}.{" "}
-              {row.recommendedAction}
+              {row.reference}: {fmtUsd(row.amountUsd)} — {row.claimedStatus}. {row.recommendedAction}
             </li>
           ))}
         </ul>
@@ -126,28 +143,56 @@ export function PrimalStrategicFounderWorkspace(props: {
       <div id="primal-founder-capacity" className="kxd-strategic-agreement__founder-card">
         <h3>Profitability and capacity</h3>
         <pre className="kxd-strategic-agreement__founder-pre">
-          {formatPrimalV5ProfitabilityAssessment()}
+          {formatPrimalFounderCapacityAssessment(pkg)}
         </pre>
       </div>
 
       <div id="primal-founder-dev-hours" className="kxd-strategic-agreement__founder-card">
-        <h3>120-hour allocation — founder decision required</h3>
-        <ul>
-          {PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS.map((opt) => (
-            <li key={opt.id}>
-              <strong>{opt.label}</strong>
-              <br />
-              {opt.secondPeriodNote}
-              <br />
-              <em>{opt.financialImplication}</em>
-            </li>
-          ))}
-        </ul>
+        {pkg.founderCommercialTermsApproved ? (
+          <>
+            <h3>Engineering allocation — founder approved Dec 8, 2026</h3>
+            <ul>
+              <li>
+                Up to {c.initialDevelopmentAllocationHours} dedicated engineering hours in the first six
+                months ({c.initialDevelopmentAllocationNote})
+              </li>
+              <li>{c.secondDevelopmentEntitlementNote}</li>
+              <li>Two strategic meetings per month and monthly performance reporting (Schedule F).</li>
+            </ul>
+            <details className="kxd-strategic-agreement__founder-note">
+              <summary>Prior option framework (audit only)</summary>
+              <ul>
+                {PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS.map((opt) => (
+                  <li key={opt.id}>
+                    <strong>{opt.label}</strong> — {opt.secondPeriodNote}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </>
+        ) : (
+          <>
+            <h3>120-hour allocation — founder decision required</h3>
+            <ul>
+              {PRIMAL_V5_DEVELOPMENT_ALLOCATION_OPTIONS.map((opt) => (
+                <li key={opt.id}>
+                  <strong>{opt.label}</strong>
+                  <br />
+                  {opt.secondPeriodNote}
+                  <br />
+                  <em>{opt.financialImplication}</em>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
       <div id="primal-founder-versions" className="kxd-strategic-agreement__founder-card">
         <h3>Document versions</h3>
-        <p>Current package: v{pkg.agreementVersion} ({pkg.seedKey})</p>
+        <p>
+          Current package: v{pkg.agreementVersion} ({pkg.seedKey})
+        </p>
         <ul>
           {(pkg.priorVersions ?? []).map((v) => (
             <li key={v.version}>

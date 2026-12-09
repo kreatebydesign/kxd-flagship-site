@@ -20,6 +20,7 @@ export async function POST(
       authorityConfirmed: Boolean(body.authorityConfirmed),
       reviewedConfirmed: Boolean(body.reviewedConfirmed),
       electronicRecordsConsent: Boolean(body.electronicRecordsConsent),
+      clientPartyKey: body.clientPartyKey ? String(body.clientPartyKey) : undefined,
       ipAddress: forwarded?.split(",")[0]?.trim() || null,
       userAgent: request.headers.get("user-agent"),
     });

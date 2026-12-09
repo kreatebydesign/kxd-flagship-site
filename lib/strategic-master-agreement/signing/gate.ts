@@ -19,11 +19,14 @@ export function evaluateStrategicSigningGate(input: {
       "Electronic signing is not enabled for this agreement version (internal review / draft).",
     );
   }
-  const blockers = input.pkg.legalReviewBlockers ?? [];
-  if (blockers.length > 0) {
+  const releaseBlockers = input.pkg.executionReleaseBlockers ?? [];
+  if (releaseBlockers.length > 0) {
     reasons.push(
-      `${blockers.length} legal-review item(s) remain open. Resolve brackets and blockers before issuing a signing link.`,
+      `${releaseBlockers.length} execution prerequisite(s) remain open before client signing.`,
     );
+  }
+  if (input.pkg.founderCommercialTermsApproved === false) {
+    reasons.push("Founder commercial terms approval is required before client signing.");
   }
   const status = String(input.contractStatus);
   if (status === "internal-review" || status === "draft") {
@@ -51,14 +54,20 @@ export function explainPrimalStrategicSigningUnavailable(
   pkg: StrategicMasterAgreementPackage,
 ): string[] {
   const notes = [
-    `Primal Strategic Agreement v${pkg.agreementVersion} remains in reconciliation and counsel review.`,
-    "Portal review and signing flags are intentionally disabled until Matt authorizes execution.",
+    `Primal Strategic Agreement v${pkg.agreementVersion} — founder execution workflow.`,
+    "Enable execution in the workspace after commercial terms approval and document lock.",
   ];
-  if (!pkg.signingConfigured) {
-    notes.push("signingConfigured is false on the seeded package.");
+  if (!pkg.executionWorkflowEnabled) {
+    notes.push("executionWorkflowEnabled is false until founder authorizes.");
   }
-  if ((pkg.legalReviewBlockers?.length ?? 0) > 0) {
-    notes.push(`${pkg.legalReviewBlockers!.length} legal-review blockers are preserved in the draft.`);
+  if (!pkg.signingConfigured) {
+    notes.push("signingConfigured is false until execution is enabled.");
+  }
+  if ((pkg.executionReleaseBlockers?.length ?? 0) > 0) {
+    notes.push(`${pkg.executionReleaseBlockers!.length} execution prerequisite(s) open.`);
+  }
+  if (!pkg.founderCommercialTermsApproved) {
+    notes.push("Founder commercial terms not yet approved.");
   }
   return notes;
 }

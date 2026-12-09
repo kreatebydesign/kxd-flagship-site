@@ -17,7 +17,7 @@ export async function POST(
   const contractId = Number(idParam);
   const loaded = await loadStrategicMasterAgreementById(contractId);
   if (!loaded) return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
-  if (isPrimalStrategicSigningBlocked(loaded.pkg.seedKey)) {
+  if (isPrimalStrategicSigningBlocked(loaded.pkg.seedKey, loaded.pkg)) {
     return NextResponse.json(
       { ok: false, error: "Signing links are disabled for Primal strategic agreement drafts in review." },
       { status: 403 },

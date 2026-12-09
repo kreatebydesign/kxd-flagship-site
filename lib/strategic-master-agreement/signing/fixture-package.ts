@@ -1,4 +1,6 @@
 import type { StrategicMasterAgreementPackage } from "../types";
+import { buildPrimalStrategicAgreementV5Package } from "../primal-v5/primal-v5-draft";
+import { composeStrategicMasterAgreementBody } from "../compose-body";
 
 /** Fictional agreement for local signing QA only — not Primal v4 text. */
 export function buildStrategicSigningFixturePackage(): StrategicMasterAgreementPackage {
@@ -72,4 +74,30 @@ export function buildStrategicSigningFixturePackage(): StrategicMasterAgreementP
     },
     legalReviewBlockers: [],
   };
+}
+
+/** Primal v5 multi-entity signing QA (fictional client; not contract id 1). */
+export function buildPrimalMultiSigningQaPackage(): StrategicMasterAgreementPackage {
+  const primal = buildPrimalStrategicAgreementV5Package();
+  return {
+    ...primal,
+    seedKey: "qa-primal-multi-signing-fixture-v1",
+    clientSlug: "qa-primal-multi-signing-client",
+    clientDisplayName: "Primal QA Multi-Entity (fixture)",
+    title: "QA — Primal Multi-Entity Strategic Agreement (signing certification)",
+    reviewStatusLabel: "QA fixture — multi-entity signing certification only",
+    portalReviewEnabled: false,
+    signingConfigured: true,
+    founderCommercialTermsApproved: true,
+    executionWorkflowEnabled: true,
+    executionReleaseBlockers: [],
+    multiClientPartyExecution: true,
+    preExecutionReconciliation: "QA fixture — not for client delivery.",
+    priorVersions: [],
+  };
+}
+
+export function composePrimalMultiSigningQaContractBody(): string {
+  const pkg = buildPrimalMultiSigningQaPackage();
+  return composeStrategicMasterAgreementBody(pkg);
 }

@@ -67,7 +67,7 @@ async function findPrimalContract(): Promise<{ id: number; pkg: ReturnType<typeo
     const { isPrimalStrategicSigningBlocked } = await import(
       "../lib/strategic-master-agreement/primal-guard"
     );
-    if (isPrimalStrategicSigningBlocked(pkg?.seedKey)) {
+    if (isPrimalStrategicSigningBlocked(pkg?.seedKey, pkg ?? undefined)) {
       return { id: doc.id, pkg };
     }
   }
@@ -75,6 +75,11 @@ async function findPrimalContract(): Promise<{ id: number; pkg: ReturnType<typeo
 }
 
 async function main() {
+  const { seedStrategicAgreementSigningFixture } = await import(
+    "./seed-strategic-agreement-signing-fixture.ts"
+  );
+  await seedStrategicAgreementSigningFixture();
+
   const contractId = await findQaContractId();
   record("QA fixture contract located", true, `id=${contractId}`);
 
@@ -177,6 +182,7 @@ async function main() {
   if (executed.absolutePath) {
     console.log(`Executed PDF: ${executed.absolutePath}`);
   }
+  process.exit(0);
 }
 
 main().catch((e) => {

@@ -60,6 +60,8 @@ export default async function StrategicAgreementSignPage({
         reviewStatusLabel={ctx.reviewStatusLabel}
         body={ctx.body}
         alreadySigned={ctx.alreadySigned}
+        multiEntity={ctx.multiEntity}
+        clientParties={ctx.clientParties}
         pdfHref={`/api/agreement/sign/${encodeURIComponent(publicToken)}/pdf`}
       />
   );

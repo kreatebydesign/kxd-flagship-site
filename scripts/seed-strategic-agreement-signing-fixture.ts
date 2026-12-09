@@ -11,7 +11,7 @@ import { resolveStrategicMasterAgreementClientFacingBody } from "../lib/strategi
 import { buildStrategicSigningFixturePackage } from "../lib/strategic-master-agreement/signing/fixture-package";
 import { STRATEGIC_MASTER_AGREEMENT_SOURCE } from "../lib/strategic-master-agreement/types";
 
-async function main() {
+export async function seedStrategicAgreementSigningFixture() {
   const payload = await getPayload({ config });
   const slug = "qa-strategic-signing-client";
   let client = await payload.find({
@@ -69,7 +69,8 @@ async function main() {
     status: "approved-for-signature",
     body,
     legalProvisions: { strategicMasterAgreement: pkg },
-    lifecyclePackage: emptyLifecyclePackage(),
+    lifecyclePackage: { ...emptyLifecyclePackage(), strategicExecution: null },
+    signedAt: null,
     executiveNotes: "QA signing fixture — internal only.",
   };
 
@@ -98,7 +99,10 @@ async function main() {
   );
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+const isDirectRun = process.argv[1]?.includes("seed-strategic-agreement-signing-fixture");
+if (isDirectRun) {
+  seedStrategicAgreementSigningFixture().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

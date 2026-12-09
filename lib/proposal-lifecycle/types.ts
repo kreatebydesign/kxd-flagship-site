@@ -475,10 +475,17 @@ export interface ContractLifecyclePackage {
     frozenDocumentHash: string;
     frozenAgreementVersion: string;
     frozenAt: string;
-    signingOrder: "client-first";
+    signingOrder: "client-first" | "primal-entities-then-kxd";
     intendedSignerEmail?: string | null;
     intendedSignerName?: string | null;
     executedContentHash?: string | null;
+    executedDocumentRef?: {
+      storageKey: string;
+      provider: "local" | "vercel-blob";
+      contentSha256: string;
+      byteLength: number;
+    } | null;
+    clientPartySignatures?: Record<string, import("@/lib/proposal-lifecycle/types").TypedSignatureEvidence>;
   } | null;
 }
 

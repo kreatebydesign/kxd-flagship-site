@@ -10,6 +10,7 @@ import {
 import { DEVELOPMENT_GOVERNANCE_CATEGORY_LABELS } from "@/lib/strategic-master-agreement/types";
 import type { StrategicMasterAgreementPackage } from "@/lib/strategic-master-agreement/types";
 import type { ContractLifecyclePackage } from "@/lib/proposal-lifecycle/types";
+import { resolveStrategicWorkspaceBanner } from "@/lib/strategic-master-agreement/workspace-presentation";
 import { StrategicAgreementFounderToolbar } from "./StrategicAgreementFounderToolbar";
 import { PrimalStrategicFounderWorkspace } from "./PrimalStrategicFounderWorkspace";
 
@@ -85,15 +86,17 @@ export function StrategicMasterAgreementReview(props: {
     props.clientFacingBody.trim() ||
     composeStrategicMasterAgreementBody(pkg);
   const c = pkg.commercial;
+  const workspaceBanner = resolveStrategicWorkspaceBanner({
+    pkg,
+    contractStatus: props.contractStatus,
+    lifecycle: props.lifecycle,
+  });
 
   return (
     <div className="kxd-strategic-agreement">
       <div className="kxd-strategic-agreement__workspace-banner" role="status">
-        <span className="kxd-strategic-agreement__workspace-banner-mark">Founder review</span>
-        <span className="kxd-strategic-agreement__workspace-banner-copy">
-          Internal commercial workspace — {pkg.reviewStatusLabel}. Not for client delivery or
-          signature until explicitly released.
-        </span>
+        <span className="kxd-strategic-agreement__workspace-banner-mark">{workspaceBanner.mark}</span>
+        <span className="kxd-strategic-agreement__workspace-banner-copy">{workspaceBanner.copy}</span>
       </div>
       <header className="kxd-strategic-agreement__header">
         <div className="kxd-strategic-agreement__header-main">

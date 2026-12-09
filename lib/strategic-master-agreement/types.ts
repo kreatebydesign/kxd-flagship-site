@@ -65,7 +65,10 @@ export type StrategicAgreementSchedule = {
 export type StrategicInvoiceAccommodation = {
   reference: string;
   amountUsd: number;
-  status: "open-pending-execution" | "proposed-pending-execution";
+  status:
+    | "open-pending-execution"
+    | "proposed-pending-execution"
+    | "void-completed";
   description?: string;
 };
 
@@ -132,6 +135,8 @@ export type StrategicMasterAgreementPackage = {
   title: string;
   portalReviewEnabled: boolean;
   signingConfigured: boolean;
+  /** Two client-entity signatures before KXD countersign (Primal v5 and QA fixtures). */
+  multiClientPartyExecution?: boolean;
   sourceDocument?: {
     path: string;
     contentSha256: string;
@@ -145,6 +150,12 @@ export type StrategicMasterAgreementPackage = {
   preExecutionReconciliation?: string;
   executionBlock?: string;
   legalReviewBlockers?: string[];
+  /** Factual items that must be resolved before client signing link (not counsel review). */
+  executionReleaseBlockers?: string[];
+  /** Internal founder checklist — never client-facing. */
+  founderInternalChecklist?: string[];
+  founderCommercialTermsApproved?: boolean;
+  executionWorkflowEnabled?: boolean;
   commercialMilestones?: StrategicCommercialMilestone[];
   /** Populated at seed time for operator integrity display (not client-facing). */
   documentHashPreview?: string;

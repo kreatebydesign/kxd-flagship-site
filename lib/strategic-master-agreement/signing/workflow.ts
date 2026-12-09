@@ -14,11 +14,24 @@ import { resolveStrategicMasterAgreementClientFacingBody } from "../resolve-clie
 import { parseStrategicMasterAgreementPackage, isStrategicMasterAgreementSource } from "../parse-package";
 import { computeStrategicAgreementDocumentHash } from "../document-hash";
 import { evaluateStrategicSigningGate } from "./gate";
+import {
+  allRequiredClientPartiesSigned,
+  getClientPartySignatures,
+  isPrimalMultiEntityStrategicPackage,
+  PRIMAL_STRATEGIC_CLIENT_PARTIES,
+} from "./multi-party";
 import { renderStrategicMasterAgreementPdf } from "../export-pdf";
 import { renderStrategicExecutedAgreementPdf } from "../export-pdf-executed";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { persistStrategicExecutedAgreementPdf } from "./executed-document-storage";
+import {
+  notifyFounderAwaitingStrategicCountersign,
+  notifyStrategicClientSigningInvitation,
+  notifyStrategicExecutionComplete,
+} from "./notifications";
+import { resolveAppPublicOrigin } from "@/lib/app-url";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyDoc = Record<string, any>;
@@ -80,10 +93,13 @@ export async function freezeStrategicAgreementVersion(input: {
       frozenDocumentHash: documentHash,
       frozenAgreementVersion: pkg.agreementVersion,
       frozenAt: new Date().toISOString(),
-      signingOrder: "client-first",
+      signingOrder: isPrimalMultiEntityStrategicPackage(pkg)
+        ? "primal-entities-then-kxd"
+        : "client-first",
       intendedSignerEmail: null,
       intendedSignerName: null,
       executedContentHash: lifecycle.strategicExecution?.executedContentHash ?? null,
+      clientPartySignatures: lifecycle.strategicExecution?.clientPartySignatures ?? {},
     },
   };
   let audited = appendAudit(nextLifecycle, {
@@ -144,7 +160,9 @@ export async function issueStrategicSigningLink(input: {
         frozenDocumentHash: documentHash,
         frozenAgreementVersion: pkg.agreementVersion,
         frozenAt: new Date().toISOString(),
-        signingOrder: "client-first",
+        signingOrder: isPrimalMultiEntityStrategicPackage(pkg)
+          ? "primal-entities-then-kxd"
+          : "client-first",
       }),
       intendedSignerEmail: input.recipientEmail.trim().toLowerCase(),
       intendedSignerName: input.recipientName.trim(),
@@ -155,6 +173,18 @@ export async function issueStrategicSigningLink(input: {
     action: "strategic-agreement.signing-link-issued",
     toStatus: "sent-for-signature",
   });
+
+  if (process.env.STRATEGIC_SIGNING_SEND_CLIENT_INVITE === "1") {
+    next = await notifyStrategicClientSigningInvitation({
+      lifecycle: next,
+      recipientEmail: input.recipientEmail,
+      recipientName: input.recipientName,
+      clientDisplayName: pkg.clientDisplayName,
+      agreementVersion: pkg.agreementVersion,
+      signingUrl,
+      actorEmail: input.actorEmail,
+    });
+  }
 
   const payload = await payloadClient();
   await payload.update({
@@ -207,15 +237,21 @@ export async function signStrategicAgreementAsClient(
     authorityConfirmed: boolean;
     reviewedConfirmed: boolean;
     electronicRecordsConsent: boolean;
+    clientPartyKey?: string;
     ipAddress?: string | null;
     userAgent?: string | null;
   },
-): Promise<{ alreadySigned: boolean; awaitingKxdCountersign: boolean }> {
+): Promise<{
+  alreadySigned: boolean;
+  awaitingKxdCountersign: boolean;
+  awaitingAdditionalClientParties?: boolean;
+}> {
   const contract = await findContractBySigningToken(rawToken);
   if (!contract) throw new Error("Agreement not available.");
-  const { lifecycle, documentHash } = await loadStrategicContract(Number(contract.id));
+  const { pkg, lifecycle, documentHash } = await loadStrategicContract(Number(contract.id));
+  const multi = isPrimalMultiEntityStrategicPackage(pkg);
 
-  if (lifecycle.clientSignature) {
+  if (!multi && lifecycle.clientSignature) {
     return { alreadySigned: true, awaitingKxdCountersign: !lifecycle.operatorSignature };
   }
 
@@ -233,6 +269,26 @@ export async function signStrategicAgreementAsClient(
     throw new Error("Agreement version mismatch. Ask Kreate by Design for an updated link.");
   }
 
+  if (multi) {
+    if (!input.clientPartyKey) {
+      throw new Error("Select the Client Party you are signing for.");
+    }
+    const party = PRIMAL_STRATEGIC_CLIENT_PARTIES.find((row) => row.key === input.clientPartyKey);
+    if (!party) throw new Error("Invalid Client Party.");
+    const existingSigs = getClientPartySignatures(lifecycle);
+    if (existingSigs[input.clientPartyKey]) {
+      return {
+        alreadySigned: true,
+        awaitingKxdCountersign: false,
+        awaitingAdditionalClientParties: !allRequiredClientPartiesSigned(lifecycle, pkg),
+      };
+    }
+    const org = input.organization.trim().toLowerCase();
+    if (!org.includes(party.legalName.toLowerCase().split(" ")[0])) {
+      throw new Error(`Organization must match ${party.legalName}.`);
+    }
+  }
+
   const clientSig = buildTypedSignature({
     legalName: input.name,
     title: input.title,
@@ -247,30 +303,65 @@ export async function signStrategicAgreementAsClient(
     userAgent: input.userAgent,
   });
 
+  const partySigs = multi
+    ? { ...getClientPartySignatures(lifecycle), [input.clientPartyKey!]: clientSig }
+    : undefined;
+
+  const allClientDone = multi
+    ? PRIMAL_STRATEGIC_CLIENT_PARTIES.every((row) => partySigs?.[row.key])
+    : true;
+
   let next: ContractLifecyclePackage = {
     ...lifecycle,
-    clientSignature: clientSig,
+    clientSignature: allClientDone ? clientSig : lifecycle.clientSignature ?? null,
     clientViewedAt: lifecycle.clientViewedAt ?? new Date().toISOString(),
-    signingTokenRevokedAt: new Date().toISOString(),
+    strategicExecution: {
+      ...(frozen ?? lifecycle.strategicExecution)!,
+      clientPartySignatures: partySigs ?? lifecycle.strategicExecution?.clientPartySignatures,
+    },
+    signingTokenRevokedAt: allClientDone ? new Date().toISOString() : lifecycle.signingTokenRevokedAt,
   };
   next = appendAudit(next, {
     actor: input.email,
-    action: "strategic-agreement.client-signed",
-    toStatus: "partially-signed",
+    action: multi
+      ? `strategic-agreement.client-party-signed.${input.clientPartyKey}`
+      : "strategic-agreement.client-signed",
+    toStatus: allClientDone ? "partially-signed" : "sent-for-signature",
   });
+
+  if (allClientDone) {
+    const origin = resolveAppPublicOrigin();
+    const clientId = String((contract as { client?: number | { id?: number } }).client ?? "");
+    const clientRef =
+      typeof contract.client === "object" && contract.client && "id" in contract.client
+        ? String((contract.client as { id: number }).id)
+        : clientId;
+    const founderReviewUrl = `${origin}/admin/operations/client-command/${clientRef}/commercial/strategic-agreement/${contract.id}`;
+    next = await notifyFounderAwaitingStrategicCountersign({
+      lifecycle: next,
+      contractId: Number(contract.id),
+      clientDisplayName: pkg.clientDisplayName,
+      agreementVersion: pkg.agreementVersion,
+      founderReviewUrl,
+    });
+  }
 
   const payload = await payloadClient();
   await payload.update({
     collection: CONTRACTS as never,
     id: contract.id,
     data: {
-      status: "partially-signed",
+      status: allClientDone ? "partially-signed" : "sent-for-signature",
       lifecyclePackage: next,
     } as never,
     overrideAccess: true,
   });
 
-  return { alreadySigned: false, awaitingKxdCountersign: true };
+  return {
+    alreadySigned: false,
+    awaitingKxdCountersign: allClientDone,
+    awaitingAdditionalClientParties: multi && !allClientDone,
+  };
 }
 
 export async function countersignStrategicAgreementAsKxd(input: {
@@ -285,6 +376,9 @@ export async function countersignStrategicAgreementAsKxd(input: {
   actorEmail?: string | null;
 }) {
   const { contract, pkg, lifecycle, clientFacingBody } = await loadStrategicContract(input.contractId);
+  if (!allRequiredClientPartiesSigned(lifecycle, pkg)) {
+    throw new Error("All required Client Party signatures must be completed before KXD countersignature.");
+  }
   if (!lifecycle.clientSignature) {
     throw new Error("Client signature is required before KXD countersignature.");
   }
@@ -329,11 +423,12 @@ export async function countersignStrategicAgreementAsKxd(input: {
   });
 
   const contentHash = createHash("sha256").update(pdf).digest("hex");
-  const storageDir = join(process.cwd(), "storage/executed-agreements/strategic");
-  mkdirSync(storageDir, { recursive: true });
-  const fileName = `contract-${input.contractId}-${contentHash.slice(0, 16)}.pdf`;
-  const absolutePath = join(storageDir, fileName);
-  writeFileSync(absolutePath, pdf);
+  const persisted = await persistStrategicExecutedAgreementPdf({
+    contractId: input.contractId,
+    pdf: Buffer.from(pdf),
+  });
+  const absolutePath = persisted.absolutePath ?? "";
+  const fileName = persisted.ref.storageKey.split("/").pop() ?? `contract-${input.contractId}.pdf`;
 
   let next: ContractLifecyclePackage = {
     ...lifecycle,
@@ -342,6 +437,7 @@ export async function countersignStrategicAgreementAsKxd(input: {
     strategicExecution: {
       ...frozen,
       executedContentHash: contentHash,
+      executedDocumentRef: persisted.ref,
     },
     signingTokenRevokedAt: lifecycle.signingTokenRevokedAt ?? new Date().toISOString(),
   };
@@ -354,6 +450,21 @@ export async function countersignStrategicAgreementAsKxd(input: {
     actor: "system",
     action: "strategic-agreement.executed-pdf-saved",
     reason: fileName,
+  });
+
+  const emails = [
+    lifecycle.strategicExecution?.intendedSignerEmail,
+    input.email,
+    process.env.KXD_FOUNDER_NOTIFICATION_EMAIL,
+  ].filter((row): row is string => Boolean(row && String(row).trim()));
+
+  next = await notifyStrategicExecutionComplete({
+    lifecycle: next,
+    clientDisplayName: pkg.clientDisplayName,
+    agreementVersion: pkg.agreementVersion,
+    recipientEmails: emails,
+    retrievalNote:
+      "Access the fully executed agreement through the authorized founder workspace or client portal. Do not distribute unsigned copies.",
   });
 
   const payload = await payloadClient();
@@ -387,10 +498,12 @@ export async function loadStrategicSigningContext(rawToken: string) {
   const contract = await findContractBySigningToken(rawToken);
   if (!contract) return null;
   const { pkg, lifecycle, clientFacingBody } = await loadStrategicContract(Number(contract.id));
+  const multi = isPrimalMultiEntityStrategicPackage(pkg);
+  const partySigs = getClientPartySignatures(lifecycle);
   try {
     assertSigningTokenActive(lifecycle, rawToken);
   } catch {
-    if (!lifecycle.clientSignature) return { unavailable: true as const };
+    if (!allRequiredClientPartiesSigned(lifecycle, pkg)) return { unavailable: true as const };
   }
   if (lifecycle.clientSignature && lifecycle.operatorSignature) {
     return { unavailable: true as const, completed: true as const };
@@ -404,6 +517,14 @@ export async function loadStrategicSigningContext(rawToken: string) {
     reviewStatusLabel: pkg.reviewStatusLabel,
     body: clientFacingBody,
     alreadySigned: Boolean(lifecycle.clientSignature),
+    multiEntity: multi,
+    clientParties: multi
+      ? PRIMAL_STRATEGIC_CLIENT_PARTIES.map((row) => ({
+          key: row.key,
+          legalName: row.legalName,
+          signed: Boolean(partySigs[row.key]),
+        }))
+      : undefined,
   };
 }
 

@@ -35,18 +35,18 @@ export const PRIMAL_STRIPE_RECONCILIATION: StripeReconciliationRow[] = [
     reference: "JMENWKFQ-0021",
     stripeInvoiceId: snap.invoices.jmenwkfq0021.stripeInvoiceId,
     amountUsd: snap.invoices.jmenwkfq0021.amountUsd,
-    claimedStatus: "open, fully unpaid (verified)",
-    verificationState: "verified-stripe-readonly-2026-12-05",
+    claimedStatus: "void (founder-authorized Dec 8, 2026); absorbed into $24,000 partnership",
+    verificationState: "founder-confirmed",
     recommendedAction:
-      "Eligible for $6,250 accommodation on authorized execution only: void or credit per accounting policy.",
+      "Internal accounting reconciliation only. Client-facing terms in Schedule F; no further Stripe action.",
   },
   {
     reference: "PRIMAL-0022",
     stripeInvoiceId: snap.invoices.primal0022.stripeInvoiceId,
     amountUsd: snap.invoices.primal0022.amountUsd,
-    claimedStatus: "open, fully unpaid (verified)",
-    verificationState: "verified-stripe-readonly-2026-12-05",
-    recommendedAction: "Same as JMENWKFQ-0021.",
+    claimedStatus: "void (founder-authorized Dec 8, 2026); absorbed into $24,000 partnership",
+    verificationState: "founder-confirmed",
+    recommendedAction: "Internal accounting reconciliation only.",
   },
   {
     reference: "Second installment draft",
@@ -66,7 +66,7 @@ export function formatStripeReconciliationFounderNotes(): string {
   );
   return [
     `STRIPE READ-ONLY RECONCILIATION — ${PRIMAL_STRIPE_VERIFICATION_SOURCE}`,
-    `Credit notes on listed accommodation/installment invoices: none recorded.`,
+    `Accommodation invoices JMENWKFQ-0021 and PRIMAL-0022: void Dec 8, 2026 (not fictitious payment).`,
     ...PRIMAL_STRIPE_RECONCILIATION.map(
       (r) => `• ${r.reference} (${r.stripeInvoiceId ?? "n/a"}): $${r.amountUsd.toLocaleString("en-US")} — ${r.claimedStatus}`,
     ),
@@ -76,6 +76,6 @@ export function formatStripeReconciliationFounderNotes(): string {
     "",
     snap.invoices.primal0024.bankReceiptNote,
     "",
-    "No Stripe mutations performed.",
+    "Agent did not mutate Stripe. Founder-authorized voids recorded Dec 8, 2026.",
   ].join("\n");
 }

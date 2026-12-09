@@ -5,6 +5,7 @@ import type { ContractLifecyclePackage } from "@/lib/proposal-lifecycle/types";
 import type { StrategicMasterAgreementPackage } from "@/lib/strategic-master-agreement/types";
 import { explainPrimalStrategicSigningUnavailable } from "@/lib/strategic-master-agreement/signing/gate";
 import { isPrimalStrategicSigningBlocked } from "@/lib/strategic-master-agreement/primal-guard";
+import { resolveStrategicSigningStatusLabel } from "@/lib/strategic-master-agreement/signing/multi-party";
 
 export function StrategicAgreementFounderToolbar(props: {
   contractId: number;
@@ -20,8 +21,13 @@ export function StrategicAgreementFounderToolbar(props: {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const isPrimalBlocked = isPrimalStrategicSigningBlocked(props.primalSeedKey);
+  const isPrimalBlocked = isPrimalStrategicSigningBlocked(props.primalSeedKey, props.pkg);
   const signingNotes = isPrimalBlocked ? explainPrimalStrategicSigningUnavailable(props.pkg) : [];
+  const statusLabel = resolveStrategicSigningStatusLabel({
+    pkg: props.pkg,
+    lifecycle: props.lifecycle,
+    contractStatus: props.contractStatus,
+  });
 
   const clientSigned = Boolean(props.lifecycle.clientSignature);
   const kxdSigned = Boolean(props.lifecycle.operatorSignature);
@@ -63,6 +69,46 @@ export function StrategicAgreementFounderToolbar(props: {
         >
           Download signed PDF
         </a>
+      ) : null}
+      {isPrimalBlocked ? (
+        <>
+          <button
+            type="button"
+            className="kxd-os-btn kxd-os-btn--secondary"
+            disabled={busy || props.pkg.founderCommercialTermsApproved}
+            onClick={() =>
+              post(
+                `/api/admin/operations/strategic-agreement/${props.contractId}/approve-commercial`,
+              )
+            }
+          >
+            Approve commercial terms
+          </button>
+          <button
+            type="button"
+            className="kxd-os-btn kxd-os-btn--secondary"
+            disabled={busy}
+            onClick={() =>
+              post(
+                `/api/admin/operations/strategic-agreement/${props.contractId}/confirm-execution-prerequisites`,
+              )
+            }
+          >
+            Confirm notice & authority (founder)
+          </button>
+          <button
+            type="button"
+            className="kxd-os-btn kxd-os-btn--secondary"
+            disabled={busy || !props.pkg.founderCommercialTermsApproved}
+            onClick={() =>
+              post(
+                `/api/admin/operations/strategic-agreement/${props.contractId}/enable-execution`,
+              )
+            }
+          >
+            Enable execution workflow
+          </button>
+        </>
       ) : null}
       {!isPrimalBlocked && props.pkg.signingConfigured ? (
         <>
@@ -111,13 +157,17 @@ export function StrategicAgreementFounderToolbar(props: {
       ) : null}
       <div className="kxd-strategic-agreement__sign-status" role="status">
         <span>Version {props.pkg.agreementVersion}</span>
-        <span>Status: {props.contractStatus}</span>
+        <span>Lifecycle: {statusLabel}</span>
+        <span>Record: {props.contractStatus}</span>
         <span>Client: {clientSigned ? "Signed" : "Pending"}</span>
         <span>KXD: {kxdSigned ? "Signed" : "Pending"}</span>
       </div>
       {isPrimalBlocked ? (
         <div className="kxd-strategic-agreement__signing-note">
-          <strong>Signing unavailable for Primal v4 draft.</strong>
+          <strong>
+            Signing unavailable — Primal Strategic Agreement v{props.pkg.agreementVersion} (
+            {statusLabel}).
+          </strong>
           <ul>
             {signingNotes.map((n) => (
               <li key={n}>{n}</li>

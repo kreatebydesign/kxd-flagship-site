@@ -1,10 +1,10 @@
 /**
- * Founder-only snapshot from independent live Stripe read-only verification.
- * Source: KXD live Stripe account, 2026-12-05. No Stripe mutations.
+ * Founder-only snapshot from Stripe verification (read-only Dec 5, 2026) and
+ * founder-authorized voids (Dec 8, 2026 — no agent mutations).
  */
 
 export const PRIMAL_STRIPE_VERIFICATION_SOURCE =
-  "Independent live Stripe read-only verification (KXD account), 2026-12-05";
+  "KXD live Stripe: read-only verification 2026-12-05; JMENWKFQ-0021 and PRIMAL-0022 voided 2026-12-08 (founder-authorized)";
 
 export const PRIMAL_STRIPE_VERIFICATION_SNAPSHOT = {
   verifiedAt: "2026-12-05",
@@ -26,15 +26,21 @@ export const PRIMAL_STRIPE_VERIFICATION_SNAPSHOT = {
       number: "PRIMAL-0022",
       stripeInvoiceId: "in_1UbQF9H7v7C2pv8krL3s6eKz",
       amountUsd: 4_500,
-      status: "open",
-      amountRemainingUsd: 4_500,
+      status: "void",
+      amountRemainingUsd: 0,
+      voidAuthorizedAt: "2026-12-08",
+      accommodationNote:
+        "Voided and absorbed into annual strategic partnership per Schedule F (not a separate payment or credit).",
     },
     jmenwkfq0021: {
       number: "JMENWKFQ-0021",
       stripeInvoiceId: "in_1UbH4eH7v7C2pv8k1etGdFvA",
       amountUsd: 1_750,
-      status: "open",
-      amountRemainingUsd: 1_750,
+      status: "void",
+      amountRemainingUsd: 0,
+      voidAuthorizedAt: "2026-12-08",
+      accommodationNote:
+        "Voided and absorbed into annual strategic partnership per Schedule F (not a separate payment or credit).",
     },
     secondInstallmentDraft: {
       label: "Second installment (draft, not issued)",

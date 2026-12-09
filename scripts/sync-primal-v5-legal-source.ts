@@ -12,7 +12,7 @@ const body = composeStrategicMasterAgreementBody(pkg);
 const md = [
   "# Master Strategic Services & Proprietary Technology Agreement",
   "KREATE BY DESIGN / PRIMAL MOTORSPORTS",
-  "Version 5.0 | V5.0 reconciliation draft - not for execution",
+  "Version 5.1 | V5.1 final commercial review — not for execution",
   "",
   body,
 ].join("\n");

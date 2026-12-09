@@ -205,7 +205,7 @@ export const PRIMAL_TECHNOLOGY_MODULES: PrimalTechnologyModule[] = [
 
 export function buildClientFacingTechnologyInventorySummary(): string {
   const lines = [
-    "The following summarizes major technology and digital capabilities within scope of this Agreement as of the reconciliation draft. Status reflects KXD's good-faith engineering assessment and is not a warranty of production readiness for every module.",
+    "The following summarizes major technology and digital capabilities within scope of this Agreement as of the reconciliation draft. Status reflects Kreate by Design's good-faith engineering assessment and is not a warranty of production readiness for every module.",
     "",
     ...PRIMAL_TECHNOLOGY_MODULES.filter((m) => m.status !== "proposed").map(
       (m) =>
@@ -216,6 +216,22 @@ export function buildClientFacingTechnologyInventorySummary(): string {
     "The founder-approved detailed inventory and acceptance criteria remain subject to pre-execution reconciliation [attach approved inventory].",
   ];
   return lines.join("\n");
+}
+
+export type ClientTechnologyInventoryRow = {
+  capability: string;
+  category: string;
+  status: string;
+  configuration: string;
+};
+
+export function buildClientFacingTechnologyInventoryTableRows(): ClientTechnologyInventoryRow[] {
+  return PRIMAL_TECHNOLOGY_MODULES.filter((m) => m.status !== "proposed").map((m) => ({
+    capability: m.name,
+    category: m.category,
+    status: statusLabel(m.status),
+    configuration: ownershipLabel(m.ownership),
+  }));
 }
 
 function statusLabel(s: PrimalTechStatus): string {
@@ -236,7 +252,7 @@ function statusLabel(s: PrimalTechStatus): string {
 function ownershipLabel(o: PrimalOwnershipClass): string {
   switch (o) {
     case "kxd-reusable-platform":
-      return "KXD platform with Primal configuration";
+      return "Kreate by Design platform with Primal configuration";
     case "client-exclusive-creative":
       return "Primal branding and client materials";
     case "shared-integration":

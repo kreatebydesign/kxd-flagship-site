@@ -1,10 +1,7 @@
 import React from "react";
 import { Document, Page, Text, View, Image, StyleSheet } from "@react-pdf/renderer";
-import {
-  AgreementPdfBodyFromText,
-  AgreementPdfPageFooter,
-  AgreementPdfSignatureBlock,
-} from "@/lib/agreement-presentation/pdf-document";
+import { AgreementPdfPageFooter } from "@/lib/agreement-presentation/pdf-document";
+import { parseAgreementInlineEmphasis } from "@/lib/agreement-presentation/inline-emphasis";
 import { resolveKxdReportLogoAsset } from "@/lib/kxd-report-engine/logos";
 import {
   ensureProposalPdfFonts,
@@ -13,133 +10,321 @@ import {
 } from "@/lib/proposal-builder/pdf-fonts";
 import type { TypedSignatureEvidence } from "@/lib/proposal-lifecycle/types";
 import type { StrategicMasterAgreementCommercial } from "./types";
+import { StrategicAgreementPdfBody } from "./strategic-agreement-pdf-body";
+import {
+  buildClientFacingTechnologyInventoryTableRows,
+  type ClientTechnologyInventoryRow,
+} from "./primal-v5/technology-inventory";
+import {
+  KREATE_AGREEMENT_LEGAL_ENTITY,
+  KREATE_AGREEMENT_LEGAL_NAME,
+  PRIMAL_AGREEMENT_COLLECTIVE_NAME,
+} from "./primal-v5/client-party-naming";
+import { resolvePrimalAgreementLogoAsset } from "./primal-brand-assets";
 
 ensureProposalPdfFonts();
 
-const GOLD = "#c2aa72";
+const GOLD = "#C2AA72";
 const INK = "#0c0b0a";
-const WARM_WHITE = "#f4efe6";
-const BODY_SURFACE = "#f7f3eb";
+const IVORY = "#f4efe6";
+const PAPER = "#f7f3eb";
 const BODY_INK = "#1f1c19";
+const MUTED = "rgba(31,28,25,0.55)";
 
 const styles = StyleSheet.create({
   coverPage: {
     backgroundColor: INK,
-    padding: 52,
+    paddingVertical: 64,
+    paddingHorizontal: 56,
     fontFamily: PROPOSAL_PDF_SANS,
-    color: WARM_WHITE,
+    color: IVORY,
     flex: 1,
+    justifyContent: "flex-end",
   },
-  coverLogo: { width: 56, height: 52, marginBottom: 28, objectFit: "contain" },
+  coverLogoRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 28,
+    marginBottom: 40,
+  },
+  coverLogoKxd: { width: 64, height: 60, objectFit: "contain" },
+  coverLogoPrimal: { width: 120, height: 36, objectFit: "contain" },
+  coverLogoDivider: {
+    width: 1,
+    height: 44,
+    backgroundColor: GOLD,
+    opacity: 0.55,
+  },
   coverEyebrow: {
-    fontSize: 8,
-    letterSpacing: 1.2,
+    fontSize: 7.5,
+    letterSpacing: 1.4,
     textTransform: "uppercase",
     color: GOLD,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   coverTitle: {
     fontFamily: PROPOSAL_PDF_SERIF,
-    fontSize: 22,
-    lineHeight: 1.25,
-    marginBottom: 14,
-    color: WARM_WHITE,
+    fontSize: 26,
+    lineHeight: 1.22,
+    marginBottom: 18,
+    color: IVORY,
+    maxWidth: 420,
   },
   coverParties: {
-    fontSize: 11,
-    lineHeight: 1.5,
-    color: "rgba(244,239,230,0.82)",
-    marginBottom: 8,
-  },
-  coverRule: { height: 1, backgroundColor: GOLD, width: 64, marginVertical: 16 },
-  coverMeta: { fontSize: 9, color: "rgba(244,239,230,0.62)", lineHeight: 1.45 },
-  bodyPage: {
-    paddingTop: 48,
-    paddingBottom: 88,
-    paddingHorizontal: 52,
-    fontFamily: PROPOSAL_PDF_SANS,
-    fontSize: 10,
-    backgroundColor: BODY_SURFACE,
-    color: BODY_INK,
-  },
-  bodyHeaderBar: {
-    backgroundColor: INK,
-    marginHorizontal: -52,
-    marginTop: -48,
-    paddingHorizontal: 52,
-    paddingVertical: 14,
-    marginBottom: 20,
-  },
-  bodyHeaderEyebrow: {
-    fontSize: 7,
-    letterSpacing: 0.9,
-    textTransform: "uppercase",
-    color: GOLD,
-  },
-  bodyHeaderTitle: {
     fontFamily: PROPOSAL_PDF_SERIF,
     fontSize: 12,
-    color: WARM_WHITE,
-    marginTop: 4,
+    lineHeight: 1.55,
+    color: "rgba(244,239,230,0.88)",
+    marginBottom: 4,
   },
-  sigPageHeader: {
-    backgroundColor: INK,
-    marginHorizontal: -52,
-    marginTop: -48,
-    paddingHorizontal: 52,
-    paddingVertical: 16,
-    marginBottom: 18,
+  coverRule: { height: 1, backgroundColor: GOLD, width: 72, marginVertical: 22 },
+  coverMeta: { fontSize: 8.5, color: "rgba(244,239,230,0.5)", letterSpacing: 0.3 },
+  pageChrome: {
+    position: "absolute",
+    top: 28,
+    left: 56,
+    right: 56,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
-  sigPageTitle: {
-    fontSize: 8,
-    letterSpacing: 0.85,
-    textTransform: "uppercase",
-    color: GOLD,
-  },
-  sigStack: { gap: 18 },
-  summaryPage: {
-    padding: 52,
-    fontFamily: PROPOSAL_PDF_SANS,
-    backgroundColor: BODY_SURFACE,
-    color: BODY_INK,
-    flex: 1,
-  },
-  summaryHeader: {
-    backgroundColor: INK,
-    marginHorizontal: -52,
-    marginTop: -52,
-    paddingHorizontal: 52,
-    paddingVertical: 20,
-    marginBottom: 24,
-  },
-  summaryTitle: {
-    fontFamily: PROPOSAL_PDF_SERIF,
-    fontSize: 16,
-    color: WARM_WHITE,
-  },
-  summaryEyebrow: {
+  pageChromeLeft: {
     fontSize: 7,
     letterSpacing: 0.9,
     textTransform: "uppercase",
-    color: GOLD,
-    marginBottom: 6,
+    color: MUTED,
   },
-  summaryRow: { fontSize: 10, lineHeight: 1.55, marginBottom: 6 },
-  summaryLabel: { color: "rgba(31,28,25,0.55)", fontSize: 8, textTransform: "uppercase" },
-  sigStaticPage: {
-    paddingTop: 48,
-    paddingBottom: 88,
-    paddingHorizontal: 52,
+  pageChromeRight: { fontSize: 7, color: MUTED },
+  bodyPage: {
+    paddingTop: 56,
+    paddingBottom: 72,
+    paddingHorizontal: 56,
     fontFamily: PROPOSAL_PDF_SANS,
-    fontSize: 10,
-    backgroundColor: BODY_SURFACE,
+    backgroundColor: PAPER,
     color: BODY_INK,
   },
-  sigFieldRow: { marginBottom: 22 },
-  sigFieldLabel: { fontSize: 8, color: "rgba(31,28,25,0.55)", marginBottom: 8 },
-  sigFieldLine: { borderBottomWidth: 1, borderBottomColor: GOLD, height: 28, marginBottom: 6 },
-  sigFieldMeta: { fontSize: 9 },
+  investmentPage: {
+    paddingTop: 56,
+    paddingBottom: 72,
+    paddingHorizontal: 56,
+    backgroundColor: PAPER,
+    flex: 1,
+  },
+  investmentHeader: { marginBottom: 28 },
+  investmentTitle: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 22,
+    color: BODY_INK,
+    marginBottom: 6,
+  },
+  investmentLead: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 10,
+    lineHeight: 1.55,
+    color: MUTED,
+    maxWidth: 400,
+  },
+  investmentGrid: { marginTop: 8 },
+  investmentRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: "#e5ddd0",
+  },
+  investmentLabel: {
+    fontSize: 8,
+    letterSpacing: 0.5,
+    textTransform: "uppercase",
+    color: MUTED,
+    width: "42%",
+    paddingRight: 12,
+  },
+  investmentValue: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 10,
+    lineHeight: 1.45,
+    color: BODY_INK,
+    width: "58%",
+    textAlign: "right",
+  },
+  execPage: {
+    paddingTop: 56,
+    paddingBottom: 72,
+    paddingHorizontal: 56,
+    backgroundColor: PAPER,
+    fontFamily: PROPOSAL_PDF_SANS,
+  },
+  execTitle: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 20,
+    color: BODY_INK,
+    marginBottom: 8,
+  },
+  execIntro: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 9.75,
+    lineHeight: 1.5,
+    color: MUTED,
+    marginBottom: 20,
+    maxWidth: 440,
+  },
+  execBlock: { marginBottom: 14 },
+  execOrg: {
+    fontFamily: PROPOSAL_PDF_SERIF,
+    fontSize: 13,
+    color: BODY_INK,
+    marginBottom: 2,
+  },
+  execName: { fontSize: 10, color: BODY_INK, marginBottom: 2 },
+  execNameTitle: { fontSize: 9, color: MUTED, marginBottom: 12 },
+  execFieldLabel: {
+    fontSize: 7.5,
+    letterSpacing: 0.45,
+    textTransform: "uppercase",
+    color: MUTED,
+    marginBottom: 6,
+  },
+  execSignLine: {
+    borderBottomWidth: 1,
+    borderBottomColor: GOLD,
+    height: 30,
+    marginBottom: 12,
+  },
+  execDateRow: { flexDirection: "row", gap: 12 },
+  execDateLine: {
+    borderBottomWidth: 1,
+    borderBottomColor: GOLD,
+    height: 20,
+    flex: 1,
+    marginBottom: 4,
+  },
 });
+
+function PublicationPageChrome(props: { version: string }) {
+  return (
+    <View style={styles.pageChrome} fixed>
+      <Text style={styles.pageChromeLeft}>Strategic partnership agreement</Text>
+      <Text style={styles.pageChromeRight}>Version {props.version}</Text>
+    </View>
+  );
+}
+
+function InvestmentOverview(props: {
+  commercial: StrategicMasterAgreementCommercial;
+  version: string;
+}) {
+  const c = props.commercial;
+  const rows: Array<{ label: string; value: string }> = [
+    {
+      label: "Annual commitment (combined)",
+      value: `USD $${c.annualStrategicServicesUsd.toLocaleString("en-US")} — joint and several (both client entities)`,
+    },
+    {
+      label: "Term",
+      value: `${c.termStartDate} through ${c.termEndDate}`,
+    },
+    ...c.installments.map((row) => ({
+      label: row.label,
+      value: `USD $${row.amountUsd.toLocaleString("en-US")}${row.dueDate ? ` · due ${row.dueDate}` : ""}`,
+    })),
+    {
+      label: "Development allocation (months 1–6)",
+      value: `Up to ${c.initialDevelopmentAllocationHours} dedicated hours (Schedule B)`,
+    },
+    {
+      label: "Development allocation (months 7–12)",
+      value: c.secondDevelopmentEntitlementNote.replace(/^Months seven through twelve:\s*/i, ""),
+    },
+    {
+      label: "Google Ads management",
+      value: "Included during the initial term; client-funded ad spend (Schedule F)",
+    },
+    {
+      label: "Managed hosting",
+      value: "Previously purchased annual coverage honored per Schedule A and F",
+    },
+  ];
+  if (c.combinedAccommodationUsd) {
+    const voided = c.invoiceAccommodations.every((row) => row.status === "void-completed");
+    rows.push({
+      label: "Prior services accommodation",
+      value: voided
+        ? `USD $${c.combinedAccommodationUsd.toLocaleString("en-US")} absorbed at no additional charge; separate charges canceled (Schedule F)`
+        : `USD $${c.combinedAccommodationUsd.toLocaleString("en-US")} (Schedule F)`,
+    });
+  }
+  return (
+    <Page size="LETTER" style={styles.investmentPage}>
+      <PublicationPageChrome version={props.version} />
+      <View style={styles.investmentHeader}>
+        <Text style={styles.investmentTitle}>Investment overview</Text>
+        <Text style={styles.investmentLead}>
+          Summary of the annual strategic partnership commitment between Kreate by Design and the
+          Primal client parties. Detailed terms appear in the articles and schedules that follow.
+        </Text>
+      </View>
+      <View style={styles.investmentGrid}>
+        {rows.map((row) => (
+          <View key={row.label} style={styles.investmentRow}>
+            <Text style={styles.investmentLabel}>{row.label}</Text>
+            <Text style={styles.investmentValue}>{row.value}</Text>
+          </View>
+        ))}
+      </View>
+      <AgreementPdfPageFooter label="Kreate by Design · Primal Motorsports" />
+    </Page>
+  );
+}
+
+function ExecutionSignatureBlock(props: {
+  org: string;
+  name: string;
+  title: string;
+}) {
+  return (
+    <View style={styles.execBlock}>
+      <Text style={styles.execOrg}>{props.org}</Text>
+      <Text style={styles.execName}>{props.name}</Text>
+      <Text style={styles.execNameTitle}>{props.title}</Text>
+      <Text style={styles.execFieldLabel}>Signature</Text>
+      <View style={styles.execSignLine} />
+      <Text style={styles.execFieldLabel}>Date</Text>
+      <View style={styles.execDateLine} />
+    </View>
+  );
+}
+
+function AcceptanceExecutionPage(props: { footerLabel: string; version: string }) {
+  return (
+    <Page size="LETTER" style={styles.execPage} wrap={false}>
+      <PublicationPageChrome version={props.version} />
+      <Text style={styles.execTitle}>Acceptance & Execution</Text>
+      <Text style={styles.execIntro}>
+        Each entity below executes only for itself. By signing, the parties acknowledge and agree
+        to the terms and schedules of this Agreement.
+      </Text>
+
+      <ExecutionSignatureBlock
+        org={KREATE_AGREEMENT_LEGAL_NAME}
+        name="Matthew Lunger"
+        title="Founder & CEO · Authorized commercial representative"
+      />
+      <ExecutionSignatureBlock
+        org="Primal Racing Group LLC"
+        name="JB Layman"
+        title="Chief Executive Officer / Authorized Signatory"
+      />
+      <ExecutionSignatureBlock
+        org="Primal Motorsports Inc."
+        name="JB Layman"
+        title="Authorized Signatory"
+      />
+
+      <AgreementPdfPageFooter label={props.footerLabel} />
+    </Page>
+  );
+}
 
 export function StrategicBlackGoldPdfDocument(props: {
   title: string;
@@ -151,104 +336,47 @@ export function StrategicBlackGoldPdfDocument(props: {
   kxdSignature?: TypedSignatureEvidence;
   clientSignature?: TypedSignatureEvidence;
   commercial?: StrategicMasterAgreementCommercial;
+  inventoryRows?: ClientTechnologyInventoryRow[];
 }) {
-  const logo = resolveKxdReportLogoAsset();
+  const kxdLogo = resolveKxdReportLogoAsset();
+  const primalLogo = resolvePrimalAgreementLogoAsset();
+  const clientName = props.clientDisplayName || PRIMAL_AGREEMENT_COLLECTIVE_NAME;
+  const inventoryRows = props.inventoryRows ?? buildClientFacingTechnologyInventoryTableRows();
+  const showStaticExecution = !props.kxdSignature && !props.clientSignature;
+
   return (
     <Document>
       <Page size="LETTER" style={styles.coverPage}>
-        {logo.exists ? (
-          <Image src={logo.absolutePath} style={styles.coverLogo} />
-        ) : null}
-        <Text style={styles.coverEyebrow}>Strategic partnership agreement</Text>
+        <View style={styles.coverLogoRow}>
+          {kxdLogo.exists ? (
+            <Image src={kxdLogo.absolutePath} style={styles.coverLogoKxd} />
+          ) : null}
+          {kxdLogo.exists && primalLogo.exists ? <View style={styles.coverLogoDivider} /> : null}
+          {primalLogo.exists ? (
+            <Image src={primalLogo.absolutePath} style={styles.coverLogoPrimal} />
+          ) : null}
+        </View>
+        <Text style={styles.coverEyebrow}>Strategic partnership</Text>
         <Text style={styles.coverTitle}>{props.title}</Text>
         <View style={styles.coverRule} />
-        <Text style={styles.coverParties}>Kreate by Design</Text>
-        <Text style={styles.coverParties}>{props.clientDisplayName}</Text>
-        <Text style={styles.coverMeta}>
-          Version {props.version} · {props.reviewStatusLabel}
-        </Text>
+        <Text style={styles.coverParties}>{KREATE_AGREEMENT_LEGAL_ENTITY}</Text>
+        <Text style={styles.coverParties}>{clientName}</Text>
+        <Text style={styles.coverMeta}>Version {props.version}</Text>
       </Page>
+
       {props.commercial ? (
-        <Page size="LETTER" style={styles.summaryPage}>
-          <View style={styles.summaryHeader}>
-            <Text style={styles.summaryEyebrow}>Commercial summary</Text>
-            <Text style={styles.summaryTitle}>Partnership investment overview</Text>
-          </View>
-          <Text style={styles.summaryLabel}>Annual commitment</Text>
-          <Text style={styles.summaryRow}>
-            USD ${props.commercial.annualStrategicServicesUsd.toLocaleString("en-US")}
-          </Text>
-          <Text style={styles.summaryLabel}>Initial term</Text>
-          <Text style={styles.summaryRow}>
-            {props.commercial.termStartDate} through {props.commercial.termEndDate}
-          </Text>
-          <Text style={styles.summaryLabel}>Installments</Text>
-          {props.commercial.installments.map((row) => (
-            <Text key={row.label} style={styles.summaryRow}>
-              {row.label}: USD ${row.amountUsd.toLocaleString("en-US")}
-            </Text>
-          ))}
-          <Text style={styles.summaryLabel}>Development allocation (first six months)</Text>
-          <Text style={styles.summaryRow}>
-            Up to {props.commercial.initialDevelopmentAllocationHours} dedicated hours (Schedule B)
-          </Text>
-          {props.commercial.combinedAccommodationUsd ? (
-            <>
-              <Text style={styles.summaryLabel}>Proposed accommodation (conditional)</Text>
-              <Text style={styles.summaryRow}>
-                Up to USD $
-                {props.commercial.combinedAccommodationUsd.toLocaleString("en-US")} upon mutual
-                execution (Schedule F)
-              </Text>
-            </>
-          ) : null}
-          <AgreementPdfPageFooter label={props.footerLabel} />
-        </Page>
+        <InvestmentOverview commercial={props.commercial} version={props.version} />
       ) : null}
+
       <Page size="LETTER" style={styles.bodyPage} wrap>
-        <View style={styles.bodyHeaderBar}>
-          <Text style={styles.bodyHeaderEyebrow}>Agreement text</Text>
-          <Text style={styles.bodyHeaderTitle}>{props.title}</Text>
-        </View>
-        <AgreementPdfBodyFromText body={props.body} />
+        <PublicationPageChrome version={props.version} />
+        <StrategicAgreementPdfBody body={props.body} inventoryRows={inventoryRows} />
         <AgreementPdfPageFooter label={props.footerLabel} />
       </Page>
-      {!props.kxdSignature && !props.clientSignature ? (
-        <Page size="LETTER" style={styles.sigStaticPage} wrap>
-          <View style={styles.sigPageHeader}>
-            <Text style={styles.sigPageTitle}>Execution (draft — not for signature)</Text>
-          </View>
-          <View style={styles.sigFieldRow}>
-            <Text style={styles.sigFieldLabel}>Kreate by Design — authorized representative</Text>
-            <View style={styles.sigFieldLine} />
-            <Text style={styles.sigFieldMeta}>Matthew Lunger · Title · Date</Text>
-          </View>
-          <View style={styles.sigFieldRow}>
-            <Text style={styles.sigFieldLabel}>{props.clientDisplayName} — authorized representative</Text>
-            <View style={styles.sigFieldLine} />
-            <Text style={styles.sigFieldMeta}>Name · Title · Date</Text>
-          </View>
-          <AgreementPdfPageFooter label={props.footerLabel} />
-        </Page>
+
+      {showStaticExecution ? (
+        <AcceptanceExecutionPage footerLabel={props.footerLabel} version={props.version} />
       ) : null}
-      {(props.kxdSignature || props.clientSignature) && (
-        <Page size="LETTER" style={styles.bodyPage} wrap>
-          <View style={styles.sigPageHeader}>
-            <Text style={styles.sigPageTitle}>Execution</Text>
-          </View>
-          <View style={styles.sigStack}>
-            <AgreementPdfSignatureBlock
-              title="Kreate by Design"
-              signature={props.kxdSignature!}
-            />
-            <AgreementPdfSignatureBlock
-              title={props.clientDisplayName}
-              signature={props.clientSignature!}
-            />
-          </View>
-          <AgreementPdfPageFooter label={props.footerLabel} />
-        </Page>
-      )}
     </Document>
   );
 }

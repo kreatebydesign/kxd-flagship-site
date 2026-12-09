@@ -3,9 +3,9 @@
 **Prepared:** 2026-12-05  
 **Stripe:** Independent live read-only verification complete (no mutations).  
 **Build:** PASS (exit 0).  
-**Agreement status:** Reconciliation draft — not for execution.
+**Agreement status:** **V5.8 frozen** for controlled preview (2026-12-08). Commercial cadence and hour allocations approved by founder on 2026-12-08 — see `PRIMAL-V58-FOUNDER-COMMERCIAL-APPROVALS-2026-12-08.md`.
 
-Only items requiring a genuine founder decision are listed. Recommended answers reflect KXD commercial drafting direction pending your final approval.
+Only items still requiring verification or evidence are listed below.
 
 ---
 
@@ -14,7 +14,7 @@ Only items requiring a genuine founder decision are listed. Recommended answers 
 | Item | Resolution |
 |------|------------|
 | PRIMAL-0024 first installment | $12,000 **paid in Stripe**, $0 remaining (`in_1UfiTjH7v7C2pv8kPp1njRAa`; `inpay_1UhcN1H7v7C2pv8k8EAfmTz8`) |
-| PRIMAL-0022 / JMENWKFQ-0021 | **Open**, fully unpaid (`in_1UbQF9H7v7C2pv8krL3s6eKz`, `in_1UbH4eH7v7C2pv8k1etGdFvA`) — eligible for conditional $6,250 accommodation |
+| PRIMAL-0022 / JMENWKFQ-0021 | **Void Dec 8, 2026** ($6,250 total) — absorbed into $24,000 partnership; internal books reconciliation only |
 | Second installment draft | $12,000 **draft, not issued** (`in_1UitzyH7v7C2pv8kx5wFVxTo`); service period May 25 – Nov 24, 2027 |
 | Credit notes on listed invoices | **None** recorded |
 | JMENWKFQ-0020 hosting | **$1,195 paid** — preserve through Nov 3, 2027 |
@@ -28,21 +28,15 @@ Only items requiring a genuine founder decision are listed. Recommended answers 
 
 ---
 
-## Unresolved decisions
+## Resolved founder decisions (2026-12-08)
 
-### 1. Second-period dedicated development hours (months 7–12)
-
-**Question:** What dedicated development capacity applies after the initial 120-hour period?
-
-**Recommended:** **Option A — up to 80 hours** dedicated development in months 7–12, with Driver Portal baseline treated as existing contractual commitment and ongoing portal continuity primarily under Schedule A maintenance. **Do not** grant a second automatic 120 hours.
-
-**Implications:** Sustainable margin on $24k annual; clear expectation with JB that major new builds may need change orders beyond 80h.
-
-**Alternatives:** (B) Same 80h with stricter portal-as-maintenance wording; (C) leave bracketed until hour ledger complete (blocks signing).
+Commercial terms for V5.8 (120h / up to 80h written allocation, two strategic meetings per month, monthly reporting, Oregon law, preservation of documented obligations) are **approved**. Detail: `PRIMAL-V58-FOUNDER-COMMERCIAL-APPROVALS-2026-12-08.md`.
 
 ---
 
-### 2. Engineering hour ledger (historical utilization)
+## Unresolved verification (not commercial renegotiation)
+
+### 1. Engineering hour ledger (historical utilization)
 
 **Question:** How many of the initial 120 hours are already consumed or committed before execution?
 

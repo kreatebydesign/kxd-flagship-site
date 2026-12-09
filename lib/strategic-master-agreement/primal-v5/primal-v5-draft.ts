@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { StrategicAgreementSchedule, StrategicMasterAgreementPackage } from "../types";
 import {
@@ -8,27 +8,33 @@ import {
   PRIMAL_V3_ARCHIVE_REFERENCE,
 } from "../primal-v4-draft";
 import { PRIMAL_V4_SOURCE_DOCUMENT_PATH } from "../primal-v4-content";
+import { PRIMAL_V5_SOURCE_DOCUMENT_PATH } from "./primal-v5-content";
 import {
-  PRIMAL_V5_EXECUTION_BLOCK,
-  PRIMAL_V5_LEGAL_REVIEW_BLOCKERS,
-  PRIMAL_V5_MASTER_ARTICLES,
-  PRIMAL_V5_PRE_EXECUTION,
-  PRIMAL_V5_SCHEDULES,
-  PRIMAL_V5_SOURCE_DOCUMENT_PATH,
-} from "./primal-v5-content";
+  PRIMAL_V58_EXECUTION_BLOCK,
+  PRIMAL_V58_EXECUTION_RELEASE_BLOCKERS,
+  PRIMAL_V58_FOUNDER_INTERNAL_CHECKLIST,
+  PRIMAL_V58_LEGAL_REVIEW_BLOCKERS,
+  PRIMAL_V58_MASTER_ARTICLES,
+  PRIMAL_V58_PRE_EXECUTION_FOUNDER,
+  PRIMAL_V58_SCHEDULES,
+  PRIMAL_V58_SOURCE_DOCUMENT_PATH,
+} from "./primal-v58-content";
 import { PRIMAL_TECHNOLOGY_MODULES } from "./technology-inventory";
 
 export const PRIMAL_STRATEGIC_AGREEMENT_V5_SEED_KEY =
   "primal-motorsports-master-strategic-v5";
 
 export function readPrimalV5SourceSha256(rootDir = process.cwd()): string {
-  const path = join(rootDir, PRIMAL_V5_SOURCE_DOCUMENT_PATH);
+  const path = join(rootDir, PRIMAL_V58_SOURCE_DOCUMENT_PATH);
+  if (!existsSync(path)) {
+    return createHash("sha256").update(`pending:${PRIMAL_V58_SOURCE_DOCUMENT_PATH}`).digest("hex");
+  }
   const buf = readFileSync(path);
   return createHash("sha256").update(buf).digest("hex");
 }
 
 function toSchedules(): StrategicAgreementSchedule[] {
-  return PRIMAL_V5_SCHEDULES.map((row) => ({
+  return PRIMAL_V58_SCHEDULES.map((row) => ({
     id: row.id as StrategicAgreementSchedule["id"],
     title: row.title,
     sections: [{ paragraphs: [row.body] }],
@@ -41,18 +47,54 @@ export function buildPrimalStrategicAgreementV5Package(
   return {
     schemaVersion: 1,
     seedKey: PRIMAL_STRATEGIC_AGREEMENT_V5_SEED_KEY,
-    agreementVersion: "5.0",
-    reviewStatusLabel: "V5.0 reconciliation draft — not for execution",
+    agreementVersion: "5.8",
+    reviewStatusLabel: "V5.8 publication execution copy",
+    multiClientPartyExecution: true,
     clientSlug: "primal-motorsports",
     clientDisplayName: "Primal Motorsports",
     title: PRIMAL_STRATEGIC_AGREEMENT_TITLE,
     portalReviewEnabled: false,
     signingConfigured: false,
     sourceDocument: {
-      path: PRIMAL_V5_SOURCE_DOCUMENT_PATH,
+      path: PRIMAL_V58_SOURCE_DOCUMENT_PATH,
       contentSha256: readPrimalV5SourceSha256(rootDir),
     },
     priorVersions: [
+      {
+        version: "5.7",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.7.md",
+      },
+      {
+        version: "5.6",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.6.md",
+      },
+      {
+        version: "5.5",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.5.md",
+      },
+      {
+        version: "5.4",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.4.md",
+      },
+      {
+        version: "5.3",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.3.md",
+      },
+      {
+        version: "5.2",
+        status: "archived-not-approved-for-execution",
+        archiveReference: "docs/legal-sources/primal-strategic-agreement-v5.2.md",
+      },
+      {
+        version: "5.1",
+        status: "archived-not-approved-for-execution",
+        archiveReference: PRIMAL_V5_SOURCE_DOCUMENT_PATH,
+      },
       {
         version: "4.0",
         status: "archived-not-approved-for-execution",
@@ -64,10 +106,14 @@ export function buildPrimalStrategicAgreementV5Package(
         archiveReference: PRIMAL_V3_ARCHIVE_REFERENCE,
       },
     ],
-    masterArticles: PRIMAL_V5_MASTER_ARTICLES,
-    preExecutionReconciliation: PRIMAL_V5_PRE_EXECUTION,
-    executionBlock: PRIMAL_V5_EXECUTION_BLOCK,
-    legalReviewBlockers: [...PRIMAL_V5_LEGAL_REVIEW_BLOCKERS],
+    masterArticles: PRIMAL_V58_MASTER_ARTICLES,
+    preExecutionReconciliation: PRIMAL_V58_PRE_EXECUTION_FOUNDER,
+    executionBlock: PRIMAL_V58_EXECUTION_BLOCK,
+    legalReviewBlockers: [...PRIMAL_V58_LEGAL_REVIEW_BLOCKERS],
+    executionReleaseBlockers: [...PRIMAL_V58_EXECUTION_RELEASE_BLOCKERS],
+    founderInternalChecklist: [...PRIMAL_V58_FOUNDER_INTERNAL_CHECKLIST],
+    founderCommercialTermsApproved: true,
+    executionWorkflowEnabled: false,
     commercialMilestones: PRIMAL_COMMERCIAL_MILESTONES,
     commercial: {
       annualStrategicServicesUsd: 24_000,
@@ -80,7 +126,7 @@ export function buildPrimalStrategicAgreementV5Package(
           label: "First installment",
           amountUsd: 12_000,
           dueDescription:
-            "Upon execution; satisfied by Stripe-paid PRIMAL-0024 ($0 remaining in Stripe as of 2026-12-05)",
+            "Recorded as paid (Stripe invoice PRIMAL-0024; $0 remaining as of 2026-12-08). Signing this Agreement does not constitute payment.",
           contingentOnRenewal: false,
           paymentStatus: "paid-verified-stripe",
           stripeInvoiceNumber: "PRIMAL-0024",
@@ -102,9 +148,9 @@ export function buildPrimalStrategicAgreementV5Package(
       ],
       initialDevelopmentAllocationHours: 120,
       initialDevelopmentAllocationNote:
-        "Initial six-month allocation up to 120 hours with transparent tracking (Schedule B). Historical utilization to be reconciled before execution.",
+        "Initial six months: up to 120 dedicated engineering hours with transparent tracking (Schedule B).",
       secondDevelopmentEntitlementNote:
-        "Second six-month allocation: Option A framework — recommended up to 80 dedicated development hours (not automatic 120). Founder final approval required before execution.",
+        "Months seven through twelve: up to 80 additional dedicated engineering hours under mutual written allocation (Schedule B).",
       googleAds: {
         includedDuringInitialTerm: true,
         managementFeeDuringInitialTerm:
@@ -119,14 +165,15 @@ export function buildPrimalStrategicAgreementV5Package(
         {
           reference: "JMENWKFQ-0021",
           amountUsd: 1_750,
-          status: "open-pending-execution",
-          description: "Black Friday landing page and advertising setup",
+          status: "void-completed",
+          description:
+            "Black Friday landing page and advertising setup (void authorized Dec 8, 2026)",
         },
         {
           reference: "PRIMAL-0022",
           amountUsd: 4_500,
-          status: "open-pending-execution",
-          description: "Stripe integration",
+          status: "void-completed",
+          description: "Stripe integration (void authorized Dec 8, 2026)",
         },
       ],
       combinedAccommodationUsd: 6_250,

@@ -13,7 +13,12 @@ export function StrategicAgreementSigningClient(props: {
   body: string;
   alreadySigned: boolean;
   pdfHref?: string;
+  multiEntity?: boolean;
+  clientParties?: Array<{ key: string; legalName: string; signed: boolean }>;
 }) {
+  const pendingParty =
+    props.clientParties?.find((row) => !row.signed) ?? props.clientParties?.[0] ?? null;
+  const [clientPartyKey, setClientPartyKey] = useState(pendingParty?.key ?? "");
   const [name, setName] = useState("");
   const [title, setTitle] = useState("");
   const [organization, setOrganization] = useState("");
@@ -24,7 +29,9 @@ export function StrategicAgreementSigningClient(props: {
   const [reviewed, setReviewed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [done, setDone] = useState(props.alreadySigned);
+  const allPartiesSigned =
+    !props.multiEntity || (props.clientParties?.every((row) => row.signed) ?? props.alreadySigned);
+  const [done, setDone] = useState(allPartiesSigned);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -43,11 +50,29 @@ export function StrategicAgreementSigningClient(props: {
           authorityConfirmed: authority,
           reviewedConfirmed: reviewed,
           electronicRecordsConsent: consent,
+          clientPartyKey: props.multiEntity ? clientPartyKey : undefined,
         }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        awaitingAdditionalClientParties?: boolean;
+      };
       if (!res.ok || !data.ok) throw new Error(data.error || "Unable to sign.");
-      setDone(true);
+      if (data.awaitingAdditionalClientParties) {
+        setDone(false);
+        setName("");
+        setTitle("");
+        setOrganization("");
+        setTyped("");
+        setAuthority(false);
+        setReviewed(false);
+        setConsent(false);
+        const next = props.clientParties?.find((row) => row.key !== clientPartyKey && !row.signed);
+        if (next) setClientPartyKey(next.key);
+      } else {
+        setDone(true);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Signing failed.");
     } finally {
@@ -73,13 +98,39 @@ export function StrategicAgreementSigningClient(props: {
         ) : null}
         {done ? (
           <p className="kxd-strat-client__meta">
-            Your signature is recorded. Kreate by Design will complete countersignature. You may close
-            this window.
+            Required Client Party signatures are recorded. Kreate by Design will complete
+            countersignature after review. You may close this window.
           </p>
         ) : (
           <form onSubmit={onSubmit}>
             <div className="kxd-strat-client__sign-block">
-              <h3>{props.clientDisplayName}</h3>
+              <h3>
+                {props.multiEntity && pendingParty
+                  ? pendingParty.legalName
+                  : props.clientDisplayName}
+              </h3>
+              {props.multiEntity && props.clientParties ? (
+                <div className="kxd-strat-client__field">
+                  <label htmlFor="sa-party">Client Party</label>
+                  <select
+                    id="sa-party"
+                    value={clientPartyKey}
+                    onChange={(e) => {
+                      setClientPartyKey(e.target.value);
+                      const row = props.clientParties?.find((p) => p.key === e.target.value);
+                      if (row) setOrganization(row.legalName);
+                    }}
+                    required
+                  >
+                    {props.clientParties.map((row) => (
+                      <option key={row.key} value={row.key} disabled={row.signed}>
+                        {row.legalName}
+                        {row.signed ? " (signed)" : ""}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
               <div className="kxd-strat-client__field">
                 <label htmlFor="sa-name">Legal name</label>
                 <input id="sa-name" value={name} onChange={(e) => setName(e.target.value)} required />
