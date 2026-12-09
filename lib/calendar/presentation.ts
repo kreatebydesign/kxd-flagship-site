@@ -1,5 +1,8 @@
 import type { CalendarAttention, CalendarEventRecord, CalendarEventType } from "./types";
 import { displayTitle } from "./authority";
+import { isPublishBlockedDraftMismatch } from "./publication-workflow";
+
+export { isPublishBlockedDraftMismatch };
 import { calendarEventTypeColorKey } from "./event-type-colors";
 
 export const EVENT_TYPE_LABELS: Record<CalendarEventType, string> = {
@@ -57,8 +60,22 @@ export function formatVenue(event: {
   return [event.venueName, event.venueCity, event.venueState].filter(Boolean).join(" · ");
 }
 
+/** Matches KXD public calendar projection (listed, not draft, not cancelled). */
+export function isEligibleForPublicCalendar(event: Pick<CalendarEventRecord, "listedOnWebsite" | "status">): boolean {
+  return (
+    event.listedOnWebsite && event.status !== "draft" && event.status !== "cancelled"
+  );
+}
+
+export function websitePublishStatusLabel(event: CalendarEventRecord): string {
+  if (isEligibleForPublicCalendar(event)) return "On website";
+  if (event.listedOnWebsite && event.status === "draft") return "Draft · not on website yet";
+  return STATUS_LABELS[event.status];
+}
+
 export function eventAttention(event: CalendarEventRecord): CalendarAttention {
   if (event.status === "cancelled") return "cancelled";
+  if (event.listedOnWebsite && event.status === "draft") return "publish_blocked_draft";
   if (event.sourcePresence === "missing_from_feed") return "missing_from_feed";
   if (!event.listedOnWebsite && event.status === "scheduled") return "unpublished";
   if (!event.venueName) return "needs_venue";
@@ -75,6 +92,8 @@ export function attentionLabel(attention: CalendarAttention): string | null {
       return "Not on website";
     case "needs_venue":
       return "Venue needed";
+    case "publish_blocked_draft":
+      return "Publish blocked (draft)";
     default:
       return null;
   }

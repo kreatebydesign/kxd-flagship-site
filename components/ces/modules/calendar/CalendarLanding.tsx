@@ -7,7 +7,6 @@ import type { CalendarEventRecord } from "@/lib/calendar/types";
 import {
   EVENT_TYPE_LABELS,
   SOURCE_LABELS,
-  STATUS_LABELS,
   attentionLabel,
   eventAttention,
   eventDateRailParts,
@@ -15,6 +14,9 @@ import {
   eventTypeChipClassName,
   formatEventDate,
   formatVenue,
+  isEligibleForPublicCalendar,
+  isPublishBlockedDraftMismatch,
+  websitePublishStatusLabel,
 } from "@/lib/calendar/presentation";
 import { fmtPortalDate } from "@/lib/portal/format";
 import { CesHero, CesPage } from "@/components/ces/primitives";
@@ -26,11 +28,19 @@ type Props = {
 
 function statusTone(event: CalendarEventRecord): "won" | "new" | "lost" {
   if (event.status === "cancelled") return "lost";
-  if (event.listedOnWebsite) return "won";
+  if (isEligibleForPublicCalendar(event)) return "won";
   return "new";
 }
 
-function CalendarEventCard({ event }: { event: CalendarEventRecord }) {
+function CalendarEventCard({
+  event,
+  onPublish,
+  publishingKey,
+}: {
+  event: CalendarEventRecord;
+  onPublish?: (eventKey: string) => void;
+  publishingKey?: string | null;
+}) {
   const attention = eventAttention(event);
   const rail = eventDateRailParts(event.startsOn, event.endsOn);
   const venue = formatVenue(event);
@@ -65,14 +75,26 @@ function CalendarEventCard({ event }: { event: CalendarEventRecord }) {
       </div>
       <div className="kxd-cal-event-card__aside">
         <span className={`kxd-ces-status kxd-ces-status--${statusTone(event)}`}>
-          {event.listedOnWebsite ? "On website" : STATUS_LABELS[event.status]}
+          {websitePublishStatusLabel(event)}
         </span>
-        <Link
-          href={`/portal/calendar/${event.eventKey}`}
-          className="kxd-ces-btn kxd-ces-btn--ghost kxd-cal-event-card__manage"
-        >
-          Manage
-        </Link>
+        <div className="kxd-cal-event-card__actions">
+          {isPublishBlockedDraftMismatch(event) && onPublish ? (
+            <button
+              type="button"
+              className="kxd-ces-btn kxd-ces-btn--primary kxd-cal-event-card__publish"
+              disabled={publishingKey === event.eventKey}
+              onClick={() => onPublish(event.eventKey)}
+            >
+              {publishingKey === event.eventKey ? "Publishing…" : "Publish to website"}
+            </button>
+          ) : null}
+          <Link
+            href={`/portal/calendar/${event.eventKey}`}
+            className="kxd-ces-btn kxd-ces-btn--ghost kxd-cal-event-card__manage"
+          >
+            Manage
+          </Link>
+        </div>
       </div>
     </li>
   );
@@ -85,6 +107,7 @@ export function CalendarLanding({ events: initial }: Props) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [publishingKey, setPublishingKey] = useState<string | null>(null);
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -120,12 +143,38 @@ export function CalendarLanding({ events: initial }: Props) {
 
   const nextEvent = upcoming[0] ?? null;
   const attentionCount = events.filter((event) => eventAttention(event) !== "none").length;
-  const publishedCount = events.filter((event) => event.listedOnWebsite).length;
+  const publishedCount = events.filter((event) => isEligibleForPublicCalendar(event)).length;
 
   const latestChange = useMemo(() => {
     const sorted = [...events].sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
     return sorted[0]?.updatedAt ? fmtPortalDate(sorted[0].updatedAt) : "—";
   }, [events]);
+
+  function publishToWebsite(eventKey: string) {
+    startTransition(async () => {
+      setError(null);
+      setNotice(null);
+      setPublishingKey(eventKey);
+      try {
+        const response = await fetch(`/api/portal/calendar/${eventKey}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ publicationIntent: "publish" }),
+        });
+        const data = await response.json();
+        if (!response.ok || !data.ok) {
+          setError(data.message || "Could not publish this event.");
+          return;
+        }
+        setEvents((rows) =>
+          rows.map((row) => (row.eventKey === eventKey ? (data.event as CalendarEventRecord) : row)),
+        );
+        setNotice("Event published to the website calendar.");
+      } finally {
+        setPublishingKey(null);
+      }
+    });
+  }
 
   function refresh() {
     startTransition(async () => {
@@ -283,7 +332,12 @@ export function CalendarLanding({ events: initial }: Props) {
           ) : (
             <ul className="kxd-cal-list">
               {filtered.map((event) => (
-                <CalendarEventCard key={event.id} event={event} />
+                <CalendarEventCard
+                  key={event.id}
+                  event={event}
+                  onPublish={publishToWebsite}
+                  publishingKey={publishingKey}
+                />
               ))}
             </ul>
           )}

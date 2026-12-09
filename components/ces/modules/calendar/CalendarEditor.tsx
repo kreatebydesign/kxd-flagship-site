@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { useRef, useState, useTransition } from "react";
-import { KxdToggle } from "@/components/os";
 import { CesPage } from "@/components/ces/primitives";
 import {
   calendarPricingFromFormState,
@@ -18,7 +17,15 @@ import {
   isCreatableCalendarEventType,
 } from "@/lib/calendar/event-type-colors";
 import type { CalendarEventInput, CalendarEventRecord, CalendarEventType } from "@/lib/calendar/types";
-import { EVENT_TYPE_LABELS, SOURCE_LABELS, STATUS_LABELS, formatEventDate } from "@/lib/calendar/presentation";
+import {
+  EVENT_TYPE_LABELS,
+  SOURCE_LABELS,
+  STATUS_LABELS,
+  formatEventDate,
+  isEligibleForPublicCalendar,
+  isPublishBlockedDraftMismatch,
+  websitePublishStatusLabel,
+} from "@/lib/calendar/presentation";
 import { sourceOwnedLockedMessage } from "@/lib/calendar/authority";
 
 type Props = {
@@ -28,7 +35,7 @@ type Props = {
 
 type FormState = CalendarEditorFormState;
 
-type SaveIntent = "save" | "saveNext";
+type SaveIntent = "save" | "saveNext" | "publish" | "unpublish";
 
 function SectionNum({ n }: { n: string }) {
   return (
@@ -79,15 +86,17 @@ export function CalendarEditor({ mode, initial }: Props) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  function toPayload(): CalendarEventInput {
+  function toPayload(intent: SaveIntent): CalendarEventInput {
+    const publicationIntent =
+      intent === "publish" ? "publish" : intent === "unpublish" ? "unpublish" : "save";
     return {
+      publicationIntent,
       titleOverride: form.titleOverride,
       sourceTitle: form.sourceTitle,
       startsOn: form.startsOn,
       endsOn: form.endsOn || null,
       eventType: form.eventType,
       status: form.status,
-      listedOnWebsite: form.listedOnWebsite,
       featured: form.featured,
       venueName: form.venueName,
       venueCity: form.venueCity,
@@ -136,7 +145,7 @@ export function CalendarEditor({ mode, initial }: Props) {
         const response = await fetch(url, {
           method: mode === "create" ? "POST" : "PATCH",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(toPayload()),
+          body: JSON.stringify(toPayload(intent)),
         });
         const data = await response.json();
         if (!response.ok || !data.ok) {
@@ -173,6 +182,11 @@ export function CalendarEditor({ mode, initial }: Props) {
       : sourceLocked
         ? `Official date and venue come from ${SOURCE_LABELS[initial!.sourceSystem]}. Primal notes and website publishing stay with you.`
         : "Manage event details, scheduling, and website visibility.";
+
+  const publishBlocked =
+    initial != null && isPublishBlockedDraftMismatch(initial);
+  const onWebsite = initial != null && isEligibleForPublicCalendar(initial);
+  const showUnpublish = initial?.listedOnWebsite && initial.status !== "cancelled";
 
   return (
     <CesPage className="kxd-cal-editor kxd-inv-editor">
@@ -527,14 +541,40 @@ export function CalendarEditor({ mode, initial }: Props) {
               <header className="kxd-inv-railcard__head">
                 <h2>Website publishing</h2>
               </header>
-              <KxdToggle
-                checked={form.listedOnWebsite}
-                onChange={(e) => patch("listedOnWebsite", e.currentTarget.checked)}
-                label="Publish to website"
-              />
-              <p className="kxd-inv-field__hint kxd-cal-publish-warning" role="note">
-                When published, the event description becomes public on the website calendar.
+              <p className={`kxd-ces-status kxd-ces-status--${onWebsite ? "won" : "new"}`}>
+                {initial ? websitePublishStatusLabel(initial) : "Draft · not published"}
               </p>
+              {publishBlocked ? (
+                <p className="kxd-inv-error" role="alert">
+                  Website visibility was enabled but this event is still a draft. Use{" "}
+                  <strong>Publish to website</strong> when you are ready to go live.
+                </p>
+              ) : null}
+              <p className="kxd-inv-field__hint kxd-cal-publish-warning" role="note">
+                Saving keeps the current publication state. Publishing sets status to Scheduled and
+                shows the event on primalmotorsports.com. Removing from the website does not delete
+                the event.
+              </p>
+              <div className="kxd-ces-hero__action-row">
+                <button
+                  type="button"
+                  className="kxd-ces-btn kxd-ces-btn--primary"
+                  disabled={saving || pending || initial?.status === "cancelled" || onWebsite}
+                  onClick={() => persist("publish")}
+                >
+                  {saving ? "Working…" : "Publish to website"}
+                </button>
+                {showUnpublish ? (
+                  <button
+                    type="button"
+                    className="kxd-ces-btn kxd-ces-btn--ghost"
+                    disabled={saving || pending}
+                    onClick={() => persist("unpublish")}
+                  >
+                    Remove from website
+                  </button>
+                ) : null}
+              </div>
             </div>
 
             {initial ? (

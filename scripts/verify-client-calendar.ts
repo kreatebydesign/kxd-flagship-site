@@ -142,6 +142,22 @@ function main() {
     !String(publicEvent?.registrationHref ?? "").startsWith("/register"),
   );
   check("cancelled events are not public", toPublicCalendarEvent({ ...existing, status: "cancelled" }) === null);
+  check(
+    "draft + website flag is not public",
+    toPublicCalendarEvent({ ...existing, status: "draft", listedOnWebsite: true }) === null,
+  );
+  check(
+    "explicit publication workflow module",
+    read("lib/calendar/publication-workflow.ts").includes("resolvePublicationState"),
+  );
+  check(
+    "save preserves publication state",
+    read("lib/calendar/publication-workflow.ts").includes("listedOnWebsite: existingListed"),
+  );
+  check(
+    "portal list label distinguishes draft publish",
+    read("lib/calendar/presentation.ts").includes("websitePublishStatusLabel"),
+  );
 
   check(
     "valid MSR URL validator accepts motorsportreg.com",
