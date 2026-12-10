@@ -54,10 +54,16 @@ const allSteps: { name: string; cmd: string }[] = [
   { name: "postgres-product-cert", cmd: "npm run verify:postgres-product-cert" },
 ];
 
-const steps =
-  process.env.KXD_PRODUCT_CERT_SKIP_FIXTURES === "1"
-    ? allSteps.filter((s) => s.name !== "ensure-product-certification-fixtures")
-    : allSteps;
+let steps = allSteps;
+if (process.env.KXD_PRODUCT_CERT_SKIP_FIXTURES === "1") {
+  steps = steps.filter((s) => s.name !== "ensure-product-certification-fixtures");
+}
+if (process.env.KXD_PRODUCT_CERT_SKIP_BUILD === "1") {
+  steps = steps.filter((s) => s.name !== "production-build");
+}
+if (process.env.KXD_PRODUCT_CERT_SKIP_TSC === "1") {
+  steps = steps.filter((s) => s.name !== "tsc");
+}
 
 const results: Array<{
   name: string;
