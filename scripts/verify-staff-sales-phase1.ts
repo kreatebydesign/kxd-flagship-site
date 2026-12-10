@@ -67,8 +67,7 @@ assert.ok(other);
 
 assert.equal(actorHasStaffCapability(tyler!, "staff.sales.read"), true);
 assert.equal(actorHasStaffCapability(tyler!, "staff.sales.manage"), true);
-assert.equal(actorHasStaffCapability(heather!, "staff.sales.read"), true);
-assert.equal(actorHasStaffCapability(heather!, "staff.sales.manage"), true);
+assert.equal(actorHasStaffCapability(heather!, "staff.sales.read"), false);
 assert.equal(actorHasStaffCapability(heather!, "admin.payroll.review"), false);
 
 assert.equal(

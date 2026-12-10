@@ -125,8 +125,6 @@ const OPERATIONS_COORDINATOR_CAPABILITIES: readonly StaffCapability[] = [
   "staff.documents.read",
   "staff.documents.acknowledge",
   "staff.documents.sign",
-  "staff.sales.read",
-  "staff.sales.manage",
   "staff.time.clock",
   "staff.time.read.self",
 ] as const;
