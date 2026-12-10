@@ -2,8 +2,10 @@
  * Production Postgres compatibility gate (staging only — never production main).
  */
 import { execSync } from "node:child_process";
+import { mergeCertEnvIntoProcess } from "./lib/load-gitignored-cert-env.ts";
 
 function main(): void {
+  mergeCertEnvIntoProcess();
   const certify = process.env.KXD_SALES_STAGING_POSTGRES_CERTIFY === "1";
   const stagingUrl =
     process.env.KXD_SALES_STAGING_DATABASE_URL?.trim() ||

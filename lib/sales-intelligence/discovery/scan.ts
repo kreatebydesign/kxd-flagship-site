@@ -72,7 +72,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
   });
 
   for (const doc of inquiries.docs) {
-    const row = doc as Record<string, unknown>;
+    const row = doc as unknown as Record<string, unknown>;
     if (!isInquiryEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.company ?? row.name ?? "").trim() || `Inquiry #${doc.id}`;
@@ -116,7 +116,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
   });
 
   for (const doc of projectInquiries.docs) {
-    const row = doc as Record<string, unknown>;
+    const row = doc as unknown as Record<string, unknown>;
     if (!isProjectInquiryEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.companyName ?? row.contactName ?? "").trim() ||
@@ -161,7 +161,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
   });
 
   for (const doc of audits.docs) {
-    const row = doc as Record<string, unknown>;
+    const row = doc as unknown as Record<string, unknown>;
     if (!isWebsiteAuditEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.company ?? row.name ?? "").trim() || `Audit #${doc.id}`;
@@ -205,7 +205,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
   });
 
   for (const doc of research.docs) {
-    const row = doc as Record<string, unknown>;
+    const row = doc as unknown as Record<string, unknown>;
     const companyName = String(row.businessName ?? "").trim() || `Research #${doc.id}`;
     const email = String(row.contactEmail ?? "").trim() || null;
     const website = String(row.opportunityUrl ?? "").trim() || null;
@@ -248,7 +248,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
   });
 
   for (const doc of radar.docs) {
-    const row = doc as Record<string, unknown>;
+    const row = doc as unknown as Record<string, unknown>;
     const companyName = String(row.businessName ?? "").trim() || `Radar #${doc.id}`;
     const qualification = qualifyDiscoveryCandidate({
       companyName,

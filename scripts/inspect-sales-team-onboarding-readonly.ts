@@ -93,7 +93,7 @@ async function main(): Promise<void> {
 
       console.log("staffDocuments:", docs.totalDocs);
       for (const doc of docs.docs) {
-        const d = doc as {
+        const d = doc as unknown as {
           id: number;
           title?: string;
           status?: string;
@@ -101,7 +101,7 @@ async function main(): Promise<void> {
           signingMode?: string;
           staffSignedAt?: string;
           operatorSignedAt?: string;
-          templateVersion?: string;
+          templateVersion?: string | number;
         };
         console.log({
           id: d.id,

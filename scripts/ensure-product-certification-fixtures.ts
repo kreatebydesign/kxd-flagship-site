@@ -896,11 +896,26 @@ async function ensureCertInventoryVehicle(
   }
 }
 
+function certFixtureProcessEnv(): NodeJS.ProcessEnv {
+  const sqlite =
+    process.env.PAYLOAD_SQLITE_PATH?.trim() ||
+    "file:./storage/qa/sales-intelligence-cert.sqlite";
+  return {
+    ...process.env,
+    KXD_SALES_DEV_ISOLATED: "1",
+    KXD_SERVER_ONLY_SHIM: "1",
+    DATABASE_URI: "",
+    DATABASE_URL: "",
+    PAYLOAD_SQLITE_PATH: sqlite,
+  };
+}
+
 async function main(): Promise<void> {
   assertSalesIntelligenceIsolatedDatabase();
 
-  execSync("npm run seed:sales-intelligence-dev", { stdio: "inherit" });
-  execSync("npm run seed:sales-intelligence-visual-review", { stdio: "inherit" });
+  const certEnv = certFixtureProcessEnv();
+  execSync("npm run seed:sales-intelligence-dev", { stdio: "inherit", env: certEnv });
+  execSync("npm run seed:sales-intelligence-visual-review", { stdio: "inherit", env: certEnv });
 
   const reviewPath =
     process.env.KXD_SALES_REVIEW_MANIFEST_PATH?.trim() ||

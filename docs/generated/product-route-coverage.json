@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-05T06:25:46.610Z",
+  "generatedAt": "2026-12-10T09:41:47.276Z",
   "approvedTag": "kxd-signature-design-approved-20261203",
   "approvedCommit": "d187e100",
   "summary": {
-    "totalDiscovered": 215,
-    "applicablePages": 187,
-    "composedVerified": 187,
-    "composedPendingVisual": 0,
+    "totalDiscovered": 221,
+    "applicablePages": 193,
+    "composedVerified": 191,
+    "composedPendingVisual": 1,
     "shellOnly": 0,
-    "unmigrated": 0,
+    "unmigrated": 1,
     "excluded": 28,
-    "reconciled": 215,
-    "apiRouteHandlers": 365
+    "reconciled": 221,
+    "apiRouteHandlers": 378
   },
   "composedRegistry": [
     "/admin/operations/staff/oversight/workspace-review",
@@ -179,6 +179,28 @@
     },
     {
       "path": "/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]",
+      "kind": "page",
+      "zone": "founder-operations",
+      "architecture": "record-detail",
+      "roleHint": "founder",
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
+      "path": "/admin/operations/client-command/[clientId]/commercial/strategic-agreement/[contractId]",
+      "kind": "page",
+      "zone": "founder-operations",
+      "architecture": "record-detail",
+      "roleHint": "founder",
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
+      "path": "/admin/operations/client-command/[clientId]/commercial/strategic-agreement/[contractId]/preview",
       "kind": "page",
       "zone": "founder-operations",
       "architecture": "record-detail",
@@ -1047,6 +1069,17 @@
       "notes": "Engineering verified (architecture family sample captures)"
     },
     {
+      "path": "/admin/operations/staff/sales/club",
+      "kind": "page",
+      "zone": "staff-operations",
+      "architecture": "other",
+      "roleHint": "staff",
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
       "path": "/admin/operations/staff/sales/earnings",
       "kind": "page",
       "zone": "staff-operations",
@@ -1322,6 +1355,17 @@
       "notes": "Engineering verified (architecture family sample captures)"
     },
     {
+      "path": "/admin/sales/leads/[id]",
+      "kind": "page",
+      "zone": "commercial",
+      "architecture": "record-detail",
+      "roleHint": "founder",
+      "migrationStatus": "composed-verified",
+      "visualVerified": true,
+      "visualVerificationKind": "engineering",
+      "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
       "path": "/admin/sales/lifecycle",
       "kind": "page",
       "zone": "commercial",
@@ -1485,6 +1529,16 @@
       "visualVerified": true,
       "visualVerificationKind": "engineering",
       "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
+      "path": "/agreement/sign/[publicToken]",
+      "kind": "page",
+      "zone": "other",
+      "architecture": "record-detail",
+      "roleHint": "mixed",
+      "migrationStatus": "unmigrated",
+      "visualVerified": false,
+      "visualVerificationKind": "pending"
     },
     {
       "path": "/contact",
@@ -2101,6 +2155,17 @@
       "visualVerified": true,
       "visualVerificationKind": "engineering",
       "notes": "Engineering verified (architecture family sample captures)"
+    },
+    {
+      "path": "/portal/strategic-agreement",
+      "kind": "page",
+      "zone": "client-portal",
+      "architecture": "portal-experience",
+      "roleHint": "client, partner",
+      "migrationStatus": "composed-pending-visual",
+      "visualVerified": false,
+      "visualVerificationKind": "pending",
+      "notes": "Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero)"
     },
     {
       "path": "/portal/team",

@@ -5,8 +5,10 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { acquireProductCertRunLock } from "./lib/product-cert-run-lock.ts";
+import { mergeCertEnvIntoProcess } from "./lib/load-gitignored-cert-env.ts";
 
 const ROOT = process.cwd();
+mergeCertEnvIntoProcess(ROOT);
 const OUT = path.join(ROOT, "storage/qa/product-route-certification");
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -87,7 +89,7 @@ for (const step of steps) {
         KXD_SERVER_ONLY_SHIM: process.env.KXD_SERVER_ONLY_SHIM ?? "1",
         PAYLOAD_SQLITE_PATH:
           process.env.PAYLOAD_SQLITE_PATH ??
-          "file:./storage/qa/sales-intelligence-s1.sqlite",
+          "file:./storage/qa/sales-intelligence-cert.sqlite",
         DATABASE_URI: "",
         DATABASE_URL: "",
         KXD_SALES_STAGING_POSTGRES_CERTIFY:

@@ -1,6 +1,6 @@
 # KXD OS product route coverage matrix
 
-Generated: 2026-12-05T06:25:46.610Z
+Generated: 2026-12-10T09:41:47.276Z
 
 Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e100`).
 
@@ -8,16 +8,16 @@ Approved reference: tag `kxd-signature-design-approved-20261203` (commit `d187e1
 
 | Category | Count |
 |----------|------:|
-| Page routes discovered | 215 |
+| Page routes discovered | 221 |
 | Legitimately excluded (marketing, Payload CMS) | 28 |
-| Applicable product pages | 187 |
-| **Composed + founder verified** | 187 |
-| **Composed, pending visual QA** | 0 |
+| Applicable product pages | 193 |
+| **Composed + founder verified** | 191 |
+| **Composed, pending visual QA** | 1 |
 | Shell-only (bridge CSS — transitional) | 0 |
-| Unmigrated | 0 |
-| API route handlers (non-visual) | 365 |
+| Unmigrated | 1 |
+| API route handlers (non-visual) | 378 |
 
-Reconciliation: 215 classified rows = 215 pages.
+Reconciliation: 221 classified rows = 221 pages.
 
 Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 
@@ -48,6 +48,8 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/operations/client-command` | founder-operations | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/client-command/[clientId]` | founder-operations | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/client-command/[clientId]/commercial/agreements/[contractId]` | founder-operations | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/admin/operations/client-command/[clientId]/commercial/strategic-agreement/[contractId]` | founder-operations | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/admin/operations/client-command/[clientId]/commercial/strategic-agreement/[contractId]/preview` | founder-operations | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/client-command/[clientId]/direct-agreement/new` | founder-operations | form-editor | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/client-command/backfill` | founder-operations | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/client-import` | founder-operations | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
@@ -126,6 +128,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/operations/staff/oversight/workspace-review` | staff-operations | other | staff | composed-verified | yes | Founder-approved signature screen |
 | `/admin/operations/staff/sales` | staff-operations | overview-dashboard | staff | composed-verified | yes | Founder-approved signature screen |
 | `/admin/operations/staff/sales/[leadId]` | staff-operations | record-detail | staff | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/admin/operations/staff/sales/club` | staff-operations | other | staff | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/staff/sales/earnings` | staff-operations | financial-workspace | staff | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/staff/sales/follow-ups` | staff-operations | activity-scheduling | staff | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/operations/staff/sales/meetings` | staff-operations | activity-scheduling | staff | composed-verified | yes | Engineering verified (architecture family sample captures) |
@@ -151,6 +154,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/sales/discover` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/forecast` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/leads` | commercial | record-directory | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/admin/sales/leads/[id]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/lifecycle` | commercial | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/meeting-prep/[leadId]` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/sales/meeting-prep/[leadId]/cheat-sheet` | commercial | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
@@ -166,6 +170,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/admin/work` | work-engine | record-directory | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/work/[workId]` | work-engine | record-detail | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/admin/work/scheduling` | work-engine | other | founder | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/agreement/sign/[publicToken]` | other | record-detail | mixed | unmigrated | no |  |
 | `/contact` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
 | `/contract/[publicToken]` | transactional | transactional-document | client | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/industries/construction` | public-marketing | other | public | excluded | no | Kreate marketing site — out of KXD OS product unification scope |
@@ -222,6 +227,7 @@ Composed routes registry: `lib/design-system/product-composed-routes.ts`.
 | `/portal/security/enroll` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/portal/settings` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/portal/settings/security` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
+| `/portal/strategic-agreement` | client-portal | portal-experience | client, partner | composed-pending-visual | no | Canonical operations primitives (KxdPage, OpsBriefing, OperationsPageHero) |
 | `/portal/team` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/portal/website-health` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |
 | `/portal/website-review` | client-portal | portal-experience | client, partner | composed-verified | yes | Engineering verified (architecture family sample captures) |

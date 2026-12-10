@@ -10,6 +10,7 @@ export type IsolatedDevCreds = {
     founder: { email: string; password: string };
     cds: { email: string; password: string };
     bds: { email: string; password: string };
+    unauthorized?: { email: string; password: string };
   };
 };
 
