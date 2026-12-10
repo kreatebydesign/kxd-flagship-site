@@ -35,6 +35,8 @@ assert.match(read("lib/sales/prospect-eligibility-guard.ts"), /evaluateProspectA
 assert.match(read("payload/collections/SalesProspectSuppressions.ts"), /sales-prospect-suppressions/);
 assert.match(read("lib/sales-intelligence/discovery/scan.ts"), /scanDiscoverableProspects/);
 assert.match(read("lib/staff/onboarding/sales-operational-gate.ts"), /employment-agreement/);
+assert.match(read("lib/staff/onboarding/sales-operational-gate.ts"), /salesOperationalGateBypassAllowed/);
+assert.match(read("lib/staff/onboarding/sales-operational-gate.ts"), /VERCEL_ENV === "production"/);
 assert.match(read("payload/collections/KxdServiceCatalogItems.ts"), /kxd-service-catalog-items/);
 assert.match(read("payload/collections/KxdBrandDocumentTemplates.ts"), /kxd-brand-document-templates/);
 

@@ -29,6 +29,24 @@ export function staffRoleRequiresSalesOperationalGate(role: StaffRoleId): boolea
   return SALES_OPERATOR_ROLES.has(role);
 }
 
+/** Certification / isolated dev only — never Vercel production. */
+export function salesOperationalGateBypassAllowed(): boolean {
+  if (process.env.KXD_PRODUCT_CERT_SKIP_SALES_GATE?.trim() !== "1") {
+    return false;
+  }
+  if (process.env.VERCEL_ENV === "production") {
+    return false;
+  }
+  if (process.env.KXD_SALES_DEV_ISOLATED === "1") {
+    return true;
+  }
+  const sqlite = process.env.PAYLOAD_SQLITE_PATH?.trim() ?? "";
+  if (sqlite.length > 0 && sqlite.includes("storage/qa/")) {
+    return true;
+  }
+  return false;
+}
+
 export async function evaluateSalesOperationalReadiness(
   actor: StaffActor,
 ): Promise<SalesOperationalGateResult> {
@@ -36,7 +54,7 @@ export async function evaluateSalesOperationalReadiness(
     return { ready: true, missingLabels: [], documentsPath: STAFF_DOCUMENTS_PATH };
   }
 
-  if (process.env.KXD_PRODUCT_CERT_SKIP_SALES_GATE?.trim() === "1") {
+  if (salesOperationalGateBypassAllowed()) {
     return { ready: true, missingLabels: [], documentsPath: STAFF_DOCUMENTS_PATH };
   }
 

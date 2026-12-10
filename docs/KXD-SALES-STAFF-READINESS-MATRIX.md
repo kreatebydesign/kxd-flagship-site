@@ -25,9 +25,11 @@ Excluded from inbound rotation and scoreboard unless explicitly granted BDS/CDS/
 Authorized shell only. Do not paste credentials into chat.
 
 ```bash
-cd .worktrees/feat-sales-intelligence-s1
+cd .worktrees/integration-sales-intelligence-20261209
 KXD_CONFIRM_PRODUCTION_READ=1 DATABASE_URI='<production-direct-uri>' \
-  npx tsx scripts/inspect-tyler-staff-documents-readonly.ts
+  npx tsx scripts/inspect-sales-team-onboarding-readonly.ts
 ```
+
+`KXD_PRODUCT_CERT_SKIP_SALES_GATE=1` only bypasses the gate in isolated dev or QA SQLite paths; it is ignored on Vercel production.
 
 Review stdout for executed employment/comp terms before changing assignment load or presenting December draft incentives.
