@@ -12,6 +12,8 @@ export type StaffRoleId =
   | "executive_operations_coordinator"
   | "operations_manager"
   | "business_development_specialist"
+  | "client_development_specialist"
+  | "business_development_coordinator"
   | "none";
 
 /** Deny-by-default capability grants for restricted staff. */

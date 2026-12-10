@@ -89,7 +89,6 @@ export const STAFF_SALES_CREATABLE_PATCH_KEYS = new Set([
   "opportunityUrl",
   "notes",
   "tags",
-  "probability",
   "status",
   "nextAction",
   "nextActionNote",

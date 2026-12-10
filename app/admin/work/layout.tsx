@@ -1,14 +1,14 @@
 /**
  * Standalone layout for /admin/work.
- * Mirrors /admin/operations document chrome so the route has a valid html/body root.
  */
 import type { Metadata } from "next";
 import { requireStaffAwarePage } from "@/lib/staff/guard";
-import { ThemeBootScript } from "@/components/os/ThemeBootScript";
+import { AdminProductDocumentLayout } from "@/components/os/product/AdminProductDocumentLayout";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
-import { StudioOperationsChrome } from "@/components/admin/operations/shared/StudioOperationsChrome";
+import "../../../design-system/os/flagship/index.css";
+import "../../../design-system/os/product/index.css";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -27,13 +27,8 @@ export default async function WorkEngineLayout({
   await requireStaffAwarePage("/admin/work");
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <ThemeBootScript />
-      </head>
-      <body className="antialiased">
-        <StudioOperationsChrome>{children}</StudioOperationsChrome>
-      </body>
-    </html>
+    <AdminProductDocumentLayout activeId="work" shell="founder">
+      {children}
+    </AdminProductDocumentLayout>
   );
 }

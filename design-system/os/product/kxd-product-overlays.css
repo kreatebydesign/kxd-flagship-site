@@ -1,0 +1,29 @@
+/* Notification + activity overlays under signature product */
+
+html.kxd-product-experience .kxd-notif-drawer,
+html.kxd-product-experience .kxd-activity-drawer {
+  font-family: var(--kxd-product-font-ui);
+  background: var(--kxd-product-surface);
+  color: var(--kxd-product-text-primary);
+  border-left: 1px solid var(--kxd-product-border-subtle);
+}
+
+html.kxd-product-experience .kxd-notif-drawer__head h2,
+html.kxd-product-experience .kxd-activity-drawer__head h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+html.kxd-product-experience .kxd-notif-drawer__head .kxd-os-meta,
+html.kxd-product-experience .kxd-activity-drawer__head .kxd-os-meta {
+  display: none;
+}
+
+html.kxd-product-experience .kxd-notif-overlay,
+html.kxd-product-experience .kxd-activity-overlay {
+  background: rgba(24, 25, 27, 0.28);
+}
+
+html.kxd-product-experience .kxd-command-palette {
+  font-family: var(--kxd-product-font-ui);
+}

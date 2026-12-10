@@ -3,8 +3,14 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { OpsKpiStrip } from "@/components/admin/operations/shared/OpsBriefing";
 import { ClientPortfolioFilters } from "@/components/admin/operations/client-portfolio/ClientPortfolioFilters";
 import { ClientPortfolioRoster } from "@/components/admin/operations/client-portfolio/ClientPortfolioRoster";
+import {
+  ProductPageHeader,
+  ProductWorkspacePage,
+} from "@/components/os/product/compositions/ProductWorkspacePage";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 import { filterPortfolioRows } from "@/lib/client-portfolio/filter-rows";
 import type { PortfolioFilterState, PortfolioRow } from "@/lib/client-portfolio/types";
 import { parsePortfolioSearchParams, portfolioHref } from "@/lib/client-portfolio/url-state";
@@ -127,49 +133,64 @@ export function ClientPortfolioWorkspace({
   const showAttentionReasons =
     state.view === "attention" || attentionCount > 0;
 
-  return (
-    <div className="kxd-founder-page kxd-founder-clients">
-      <header className="kxd-founder-clients__header">
-        <p className="kxd-founder-today__eyebrow">Clients</p>
-        <h1 className="kxd-founder-clients__title">Portfolio</h1>
-        <p className="kxd-founder-clients__lede">
-          Active relationships, revenue, health, and what matters next.
-        </p>
-      </header>
+  const product = useProductShellActive();
+  const kpiItems = [
+    {
+      label: "Portfolio coverage",
+      value: `${withProfiles} / ${activeCount}`,
+      sub: "Executive profiles among active clients",
+    },
+    {
+      label: "Active relationships",
+      value: String(activeCount),
+      sub: `${allRows.length} total in roster`,
+    },
+    {
+      label: "Portfolio MRR",
+      value: fmtExecutiveMoney(totalMRR),
+      sub: "Tracked monthly revenue",
+    },
+    {
+      label: "Growth potential",
+      value: fmtExecutiveMoney(totalPotential),
+      sub: "Estimated pipeline value",
+    },
+  ];
 
-      <div
-        className="kxd-founder-today__metrics kxd-founder-clients__metrics"
-        aria-label="Portfolio summary"
-      >
-        {[
-          {
-            label: "Portfolio coverage",
-            value: `${withProfiles} / ${activeCount}`,
-            sub: "Executive profiles among active clients",
-          },
-          {
-            label: "Active relationships",
-            value: String(activeCount),
-            sub: `${allRows.length} total in roster`,
-          },
-          {
-            label: "Portfolio MRR",
-            value: fmtExecutiveMoney(totalMRR),
-            sub: "Tracked monthly revenue",
-          },
-          {
-            label: "Growth potential",
-            value: fmtExecutiveMoney(totalPotential),
-            sub: "Estimated pipeline value",
-          },
-        ].map((kpi) => (
-          <div key={kpi.label} className="kxd-founder-metric">
-            <p className="kxd-founder-metric__label">{kpi.label}</p>
-            <p className="kxd-founder-metric__value">{kpi.value}</p>
-            {kpi.sub ? <p className="kxd-founder-metric__detail">{kpi.sub}</p> : null}
+  const inner = (
+    <>
+      {product ? (
+        <>
+          <ProductPageHeader
+            eyebrow="Clients"
+            title="Portfolio"
+            lede="Active relationships, revenue, health, and what matters next."
+          />
+          <OpsKpiStrip items={kpiItems} />
+        </>
+      ) : (
+        <>
+          <header className="kxd-founder-clients__header">
+            <p className="kxd-founder-today__eyebrow">Clients</p>
+            <h1 className="kxd-founder-clients__title">Portfolio</h1>
+            <p className="kxd-founder-clients__lede">
+              Active relationships, revenue, health, and what matters next.
+            </p>
+          </header>
+          <div
+            className="kxd-founder-today__metrics kxd-founder-clients__metrics"
+            aria-label="Portfolio summary"
+          >
+            {kpiItems.map((kpi) => (
+              <div key={kpi.label} className="kxd-founder-metric">
+                <p className="kxd-founder-metric__label">{kpi.label}</p>
+                <p className="kxd-founder-metric__value">{kpi.value}</p>
+                {kpi.sub ? <p className="kxd-founder-metric__detail">{kpi.sub}</p> : null}
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       <div className="kxd-founder-clients__controls">
         <div className="kxd-founder-clients__search-wrap">
@@ -243,14 +264,22 @@ export function ClientPortfolioWorkspace({
         <div className="kxd-founder-clients__actions">
           <Link
             href="/admin/operations/client-launch"
-            className="kxd-founder-btn kxd-founder-btn--primary"
+            className={
+              product ? "kxd-product-btn kxd-product-btn--primary" : "kxd-founder-btn kxd-founder-btn--primary"
+            }
           >
             Launch client
           </Link>
-          <Link href="/admin/operations/client-import" className="kxd-founder-btn">
+          <Link
+            href="/admin/operations/client-import"
+            className={product ? "kxd-product-btn kxd-product-btn--ghost" : "kxd-founder-btn"}
+          >
             Import client
           </Link>
-          <Link href="/admin/operations/events" className="kxd-founder-btn">
+          <Link
+            href="/admin/operations/events"
+            className={product ? "kxd-product-btn kxd-product-btn--ghost" : "kxd-founder-btn"}
+          >
             Events
           </Link>
           <Link
@@ -268,6 +297,12 @@ export function ClientPortfolioWorkspace({
         showAttentionReasons={showAttentionReasons && state.view === "attention"}
         portfolioTotal={allRows.length}
       />
-    </div>
+    </>
   );
+
+  if (product) {
+    return <ProductWorkspacePage>{inner}</ProductWorkspacePage>;
+  }
+
+  return <div className="kxd-founder-page kxd-founder-clients">{inner}</div>;
 }

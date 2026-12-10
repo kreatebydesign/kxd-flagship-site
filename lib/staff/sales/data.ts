@@ -41,6 +41,9 @@ import {
   STAFF_SALES_OPERATOR_ONLY_STATUSES,
 } from "./policy";
 import type { LeadStatus } from "@/lib/sales/types";
+import { resolveStaffSalesExperience } from "./experience";
+import { deriveStaffOpportunityIndicators } from "./indicators";
+import { evaluateStaffProspectIdentity, assertStaffOutreachIdentityLock } from "@/lib/sales/commercial-identity-guard";
 import type {
   StaffSalesDetailData,
   StaffSalesListData,
@@ -157,6 +160,7 @@ export async function loadStaffSalesList(
       p.attentionKind === "respond-today" ||
       isDueToday(p.nextFollowUp, now),
   );
+  const stalled = open.filter((p) => p.attentionKind === "stale");
 
   const attention = [...open]
     .filter((p) => p.attentionKind != null && p.attentionKind !== "scheduled")
@@ -175,6 +179,7 @@ export async function loadStaffSalesList(
     });
 
   return {
+    experience: resolveStaffSalesExperience(actor),
     prospects,
     attention,
     counts: {
@@ -182,6 +187,7 @@ export async function loadStaffSalesList(
       open: open.length,
       overdue: overdue.length,
       dueToday: dueToday.length,
+      stalled: stalled.length,
     },
     generatedAt: new Date().toISOString(),
   };
@@ -224,10 +230,7 @@ export async function loadStaffSalesDetail(
       industry: lead.industry ? String(lead.industry) : null,
       notes: staffVisibleLeadQualificationNotes(lead, actor),
       nextActionNote: lead.nextActionNote ? String(lead.nextActionNote) : null,
-      probability:
-        lead.probability != null && lead.probability !== ""
-          ? Number(lead.probability)
-          : null,
+      indicators: deriveStaffOpportunityIndicators(lead),
       createdAt: String(lead.createdAt ?? ""),
       isOperatorControlled: STAFF_SALES_OPERATOR_ONLY_STATUSES.has(
         status as LeadStatus,
@@ -276,69 +279,26 @@ export async function createStaffProspect(
     return { ok: false, status: 400, error: "Email is invalid." };
   }
 
-  const payload = await getPayload({ config });
-
-  if (email) {
-    const byEmail = await payload.find({
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      collection: COLLECTION as any,
-      limit: 1,
-      where: {
-        and: [
-          { email: { equals: email } },
-          { status: { not_in: ["won", "lost"] } },
-        ],
-      },
-      depth: 0,
-      overrideAccess: true,
-    });
-    const existing = byEmail.docs[0] as SalesLeadDoc | undefined;
-    if (existing) {
-      if (staffMayAccessSalesLead(actor, existing)) {
-        return {
-          ok: true,
-          id: Number(existing.id),
-          reusedExisting: true,
-        };
-      }
-      return {
-        ok: false,
-        status: 409,
-        error:
-          "An open prospect with this email already exists. Ask Matt if this should be assigned to you.",
-      };
-    }
-  }
-
-  const byCompany = await payload.find({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    collection: COLLECTION as any,
-    limit: 1,
-    where: {
-      and: [
-        { companyName: { equals: companyName } },
-        { status: { not_in: ["won", "lost"] } },
-      ],
-    },
-    depth: 0,
-    overrideAccess: true,
+  const identity = await evaluateStaffProspectIdentity({
+    actor,
+    email,
+    website: input.website,
+    companyName,
+    allowDuplicateCompany: input.allowDuplicateCompany,
   });
-  const companyHit = byCompany.docs[0] as SalesLeadDoc | undefined;
-  if (companyHit && input.allowDuplicateCompany !== true) {
-    if (staffMayAccessSalesLead(actor, companyHit)) {
-      return {
-        ok: true,
-        id: Number(companyHit.id),
-        reusedExisting: true,
-      };
+  if (!identity.ok) {
+    if (identity.error === "reuse" && identity.existingId) {
+      return { ok: true, id: identity.existingId, reusedExisting: true };
     }
     return {
       ok: false,
-      status: 409,
-      error: "An open prospect with this organization name already exists.",
+      status: identity.status,
+      error: identity.error,
+      existingId: identity.existingId,
     };
   }
 
+  const payload = await getPayload({ config });
   const displayName = actor.displayName?.trim() || actor.email;
   const record = await payload.create({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -358,7 +318,6 @@ export async function createStaffProspect(
       status: "new",
       nextAction: "respond-today",
       nextFollowUp: initialResponseDueAt().toISOString(),
-      probability: 25,
     },
     overrideAccess: true,
   });
@@ -459,11 +418,11 @@ export async function patchStaffProspect(
   if (body.notes !== undefined) data.notes = String(body.notes ?? "").trim() || null;
   if (body.tags !== undefined) data.tags = String(body.tags ?? "").trim() || null;
   if (body.probability !== undefined) {
-    const n = Number(body.probability);
-    if (!Number.isFinite(n) || n < 0 || n > 100) {
-      return { ok: false, status: 400, error: "Probability must be 0–100." };
-    }
-    data.probability = n;
+    return {
+      ok: false,
+      status: 403,
+      error: "Staff permission denied: close probability is operator-only.",
+    };
   }
 
   if (body.status != null) {
@@ -600,6 +559,11 @@ export async function logStaffProspectOutreach(
   const kind = input.kind;
   if (!OUTREACH[kind]) {
     return { ok: false, status: 400, error: "Invalid outreach kind." };
+  }
+
+  const outreachLock = await assertStaffOutreachIdentityLock(actor, lead, kind);
+  if (!outreachLock.ok) {
+    return { ok: false, status: 409, error: outreachLock.error };
   }
 
   const meta = OUTREACH[kind];

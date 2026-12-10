@@ -75,17 +75,20 @@ const OUTREACH_ACTIONS: Array<{ kind: OutreachKind; label: string }> = [
 export function OpportunityCard({
   card,
   focused,
+  variant = "default",
 }: {
   card: SalesOpportunityCard;
   focused?: boolean;
+  variant?: "default" | "product-detail";
 }) {
+  const productDetail = variant === "product-detail";
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingLost, setPendingLost] = useState(false);
   const [pendingWaiting, setPendingWaiting] = useState(false);
   const [waitingDate, setWaitingDate] = useState("");
-  const [storyOpen, setStoryOpen] = useState(Boolean(focused));
+  const [storyOpen, setStoryOpen] = useState(Boolean(focused) || productDetail);
   const [story, setStory] = useState<StoryItem[] | null>(null);
   const moves = WORKSPACE_MOVES[card.status] ?? [];
   const first = contactFirstName(card.contactName);
@@ -208,13 +211,18 @@ export function OpportunityCard({
   return (
     <article
       id={`opportunity-${card.id}`}
-      className="kxd-os-card"
+      className={productDetail ? "kxd-product-opp-detail-card" : "kxd-os-card"}
       data-opportunity-id={card.id}
-      style={{
-        marginBottom: "0.85rem",
-        outline: focused ? "1px solid rgba(194,170,114,0.45)" : undefined,
-        padding: "1.15rem 1.25rem",
-      }}
+      data-variant={variant}
+      style={
+        productDetail
+          ? undefined
+          : {
+              marginBottom: "0.85rem",
+              outline: focused ? "1px solid rgba(194,170,114,0.45)" : undefined,
+              padding: "1.15rem 1.25rem",
+            }
+      }
     >
       <div
         style={{

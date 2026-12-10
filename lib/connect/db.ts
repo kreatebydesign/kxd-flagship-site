@@ -7,6 +7,8 @@
 
 import "server-only";
 
+import { resolveConnectLocalDbTarget } from "@/lib/connect/local-fixture-guard";
+
 export type ConnectPgExecutable = {
   execute: (query: unknown) => Promise<unknown>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -17,6 +19,9 @@ export function getConnectPostgresExecutor(payload: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   db?: any;
 }): ConnectPgExecutable | null {
+  if (resolveConnectLocalDbTarget().kind === "sqlite") {
+    return null;
+  }
   const db = payload.db;
   if (!db) return null;
   if (db.drizzle && typeof db.drizzle.execute === "function") {

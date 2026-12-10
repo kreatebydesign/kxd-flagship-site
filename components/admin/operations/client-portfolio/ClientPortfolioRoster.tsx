@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { KxdBadge } from "@/components/os";
+import { OpsEmpty } from "@/components/admin/operations/shared/OpsBriefing";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 import { getAttentionReasonsForRow } from "@/lib/client-portfolio/filter-rows";
 import type { PortfolioRow } from "@/lib/client-portfolio/types";
 import {
@@ -33,23 +35,69 @@ export function ClientPortfolioRoster({
   showAttentionReasons: boolean;
   portfolioTotal: number;
 }) {
+  const product = useProductShellActive();
+
   if (portfolioTotal === 0) {
     return (
-      <div className="kxd-founder-panel">
-        <p className="kxd-founder-empty">
-          No clients in the portfolio yet. Import a client or launch one from your playbook to
-          begin.
-        </p>
-      </div>
+      <OpsEmpty message="No clients in the portfolio yet. Import a client or launch one from your playbook to begin." />
     );
   }
 
   if (rows.length === 0) {
     return (
-      <div className="kxd-founder-panel">
-        <p className="kxd-founder-empty">
-          No clients match your search or filters. Try clearing filters or broadening your search.
-        </p>
+      <OpsEmpty message="No clients match your search or filters. Try clearing filters or broadening your search." />
+    );
+  }
+
+  if (product) {
+    return (
+      <div className="kxd-product-section-block">
+        <table className="kxd-product-opp-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Tier / status</th>
+              <th>Monthly</th>
+              <th>Health</th>
+              <th>Next action</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const priority = row.internalPriority
+                ? EXECUTIVE_PRIORITY_LABEL[row.internalPriority]
+                : null;
+              return (
+                <tr key={row.clientId}>
+                  <td>
+                    <Link href={`/admin/operations/clients/${row.clientId}`}>{row.name}</Link>
+                    {!row.hasExecutiveProfile ? (
+                      <div className="kxd-product-table__secondary">Profile pending</div>
+                    ) : null}
+                  </td>
+                  <td className="kxd-product-table__secondary">
+                    {tierLabel(row)} · {statusLabel(row)}
+                    {priority ? ` · ${priority}` : ""}
+                  </td>
+                  <td style={{ fontVariantNumeric: "tabular-nums" }}>
+                    {fmtExecutiveMoney(row.monthlyRevenue)}
+                  </td>
+                  <td className="kxd-product-table__secondary">{row.healthScore ?? "—"}</td>
+                  <td className="kxd-product-table__secondary">{row.nextAction ?? "—"}</td>
+                  <td>
+                    <Link
+                      href={`/admin/operations/client-command/${row.clientId}`}
+                      className="kxd-product-btn kxd-product-btn--ghost"
+                    >
+                      Open
+                    </Link>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     );
   }

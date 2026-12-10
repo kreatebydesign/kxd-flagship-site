@@ -31,8 +31,11 @@ function readRedirectParam(searchParams?: LoginSearchParams): string | undefined
  */
 export function KxdAdminLoginForm({
   searchParams,
+  localFounderDevEmail,
 }: {
   searchParams?: LoginSearchParams;
+  /** Isolated sales-intelligence dev only — prefill email, not password. */
+  localFounderDevEmail?: string | null;
 }) {
   const router = useRouter();
   const { setUser } = useAuth();
@@ -182,6 +185,18 @@ export function KxdAdminLoginForm({
         </p>
       ) : null}
 
+      {localFounderDevEmail ? (
+        <button
+          type="button"
+          className="btn btn--style-secondary btn--size-small"
+          style={{ marginBottom: "0.75rem" }}
+          disabled={loading}
+          onClick={() => setEmail(localFounderDevEmail)}
+        >
+          Use local founder email
+        </button>
+      ) : null}
+
       <div className="login__form__inputWrap">
         <div className="field-type email">
           <label className="field-label" htmlFor="kxd-admin-login-email">
@@ -198,6 +213,7 @@ export function KxdAdminLoginForm({
             disabled={loading}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            onInput={(event) => setEmail(event.currentTarget.value)}
             aria-required="true"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "kxd-admin-login-error" : undefined}
@@ -218,6 +234,7 @@ export function KxdAdminLoginForm({
             disabled={loading}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
+            onInput={(event) => setPassword(event.currentTarget.value)}
             aria-required="true"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "kxd-admin-login-error" : undefined}
