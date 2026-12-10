@@ -79,8 +79,8 @@ export function FounderSignatureCommandCenter({
   const boardSections = data.sections
     .filter(
       (s) =>
-        s.id === "needs-response" ||
-        s.id === "in-conversation" ||
+        s.id === "new-leads" ||
+        s.id === "contacting" ||
         s.id === "proposal-decision",
     )
     .map(sectionForReview);

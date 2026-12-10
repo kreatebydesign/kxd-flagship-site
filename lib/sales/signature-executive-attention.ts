@@ -23,9 +23,9 @@ export function isImmediateExecutiveItem(card: SalesOpportunityCard): boolean {
   return card.attentionKind !== "scheduled";
 }
 
-/** Founder-facing open pipeline rows in needs-response and new-leads (review set). */
+/** Founder-facing open pipeline rows in new intake and active outreach (review set). */
 export function executiveNeedsYouLeads(data: SalesWorkspaceData): SalesOpportunityCard[] {
-  const sectionIds = ["needs-response", "new-leads"] as const;
+  const sectionIds = ["new-leads", "contacting"] as const;
   const merged: SalesOpportunityCard[] = [];
   for (const id of sectionIds) {
     const section = data.sections.find((s) => s.id === id);

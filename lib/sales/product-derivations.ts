@@ -28,8 +28,8 @@ export type SalesProductDerivations = {
 
 const PIPELINE_SECTION_IDS = [
   "new-leads",
-  "needs-response",
-  "in-conversation",
+  "contacting",
+  "qualified",
   "proposal-decision",
 ] as const;
 

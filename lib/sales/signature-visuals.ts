@@ -22,8 +22,8 @@ export function pipelineStageVisuals(data: SalesWorkspaceData): PipelineStageVis
   const stages = data.sections.filter(
     (s) =>
       s.id === "new-leads" ||
-      s.id === "needs-response" ||
-      s.id === "in-conversation" ||
+      s.id === "contacting" ||
+      s.id === "qualified" ||
       s.id === "proposal-decision",
   );
   const total = stages.reduce((n, s) => n + s.count, 0) || 1;

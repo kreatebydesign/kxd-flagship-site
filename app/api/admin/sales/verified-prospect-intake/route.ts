@@ -47,6 +47,13 @@ export async function POST(request: Request) {
   }
 
   const actor = staffActorFromUser(admin.user);
+  if (!actor) {
+    return NextResponse.json(
+      { success: false, error: "Staff actor could not be resolved for this session." },
+      { status: 403 },
+    );
+  }
+
   const created = await createManualRadarReview({
     businessName,
     evidenceSummary,

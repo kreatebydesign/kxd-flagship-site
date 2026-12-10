@@ -73,7 +73,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
 
   for (const doc of inquiries.docs) {
     const row = doc as Record<string, unknown>;
-    if (!isInquiryEligibleForPromotion(row)) continue;
+    if (!isInquiryEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.company ?? row.name ?? "").trim() || `Inquiry #${doc.id}`;
     const email = String(row.email ?? "").trim() || null;
@@ -117,7 +117,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
 
   for (const doc of projectInquiries.docs) {
     const row = doc as Record<string, unknown>;
-    if (!isProjectInquiryEligibleForPromotion(row)) continue;
+    if (!isProjectInquiryEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.companyName ?? row.contactName ?? "").trim() ||
       `Project inquiry #${doc.id}`;
@@ -162,7 +162,7 @@ export async function scanDiscoverableProspects(limitPerSource = 40): Promise<Di
 
   for (const doc of audits.docs) {
     const row = doc as Record<string, unknown>;
-    if (!isWebsiteAuditEligibleForPromotion(row)) continue;
+    if (!isWebsiteAuditEligibleForPromotion(String(row.status ?? ""))) continue;
     const companyName =
       String(row.company ?? row.name ?? "").trim() || `Audit #${doc.id}`;
     const email = String(row.email ?? "").trim() || null;
