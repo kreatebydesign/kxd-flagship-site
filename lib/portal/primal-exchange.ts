@@ -1,5 +1,17 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
+export const PRIMAL_PORTAL_EXCHANGE_ISSUER = "primal-motorsports-platform";
+export const PRIMAL_PORTAL_EXCHANGE_AUDIENCE = "kxd-client-portal";
+
+export type PrimalPortalExchangeClaims = {
+  iss: string;
+  aud: string;
+  email: string;
+  staffId: string;
+  exp: number;
+  nonce: string;
+};
+
 export function resolvePrimalPortalExchangeSecret(): string {
   const secret =
     process.env.PRIMAL_KXD_PORTAL_EXCHANGE_SECRET?.trim() ||
@@ -12,20 +24,14 @@ export function resolvePrimalPortalExchangeSecret(): string {
   return secret;
 }
 
-/** Token: base64url(email).expiresUnix.nonce.signature (issued by Primal OS). */
 export function parsePrimalPortalExchangeToken(
   token: string,
-): { email: string; expiresAt: number; nonce: string } | null {
+): PrimalPortalExchangeClaims | null {
   if (!token?.trim()) return null;
   const parts = token.trim().split(".");
-  if (parts.length !== 4) return null;
-  const [emailB64, expiresRaw, nonce, sig] = parts;
-  if (!emailB64 || !expiresRaw || !nonce || !sig) return null;
-  const expiresAt = Number(expiresRaw);
-  if (!Number.isFinite(expiresAt) || expiresAt < Math.floor(Date.now() / 1000)) {
-    return null;
-  }
-  const payload = `${emailB64}.${expiresRaw}.${nonce}`;
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  if (!payload || !sig) return null;
   const expected = createHmac("sha256", resolvePrimalPortalExchangeSecret())
     .update(payload)
     .digest("hex");
@@ -36,14 +42,25 @@ export function parsePrimalPortalExchangeToken(
   } catch {
     return null;
   }
-  let email: string;
+  let claims: PrimalPortalExchangeClaims;
   try {
-    email = Buffer.from(emailB64, "base64url").toString("utf8").trim().toLowerCase();
+    claims = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as PrimalPortalExchangeClaims;
   } catch {
     return null;
   }
-  if (!email.includes("@")) return null;
-  return { email, expiresAt, nonce };
+  if (claims.iss !== PRIMAL_PORTAL_EXCHANGE_ISSUER) return null;
+  if (claims.aud !== PRIMAL_PORTAL_EXCHANGE_AUDIENCE) return null;
+  if (!claims.email?.includes("@") || !claims.staffId?.trim()) return null;
+  if (!claims.nonce?.trim()) return null;
+  if (!Number.isFinite(claims.exp) || claims.exp < Math.floor(Date.now() / 1000)) {
+    return null;
+  }
+  return {
+    ...claims,
+    email: claims.email.trim().toLowerCase(),
+    staffId: claims.staffId.trim(),
+    nonce: claims.nonce.trim(),
+  };
 }
 
 export function isSafePortalReturnPath(path: string): boolean {
