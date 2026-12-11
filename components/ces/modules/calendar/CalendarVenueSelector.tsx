@@ -34,6 +34,7 @@ export function CalendarVenueSelector({
 }: Props) {
   const matched = useMemo(
     () => matchCalendarVenueFromFields({ venueName, venueCity, venueState }),
+    [venueName, venueCity, venueState],
   );
   const initialMode: "registry" | "custom" = matched ? "registry" : "custom";
   const [mode, setMode] = useState<"registry" | "custom">(initialMode);
