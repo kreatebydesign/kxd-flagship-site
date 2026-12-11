@@ -1,4 +1,12 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import {
+  isPrimalManagementBridgeQuery,
+  PRIMAL_BUSINESS_MGMT_RETURN_COOKIE,
+  PRIMAL_BUSINESS_MGMT_SESSION_COOKIE,
+  primalBusinessManagementCookieOptions,
+  resolvePrimalBusinessManagementReturnUrl,
+} from "@/lib/portal/primal-management-bridge";
 import { createPortalSession } from "@/lib/portal/session";
 import {
   isSafePortalReturnPath,
@@ -37,7 +45,19 @@ export async function GET(request: Request) {
     }
 
     await createPortalSession(redeemed.portalUserId);
-    return NextResponse.redirect(new URL(returnPath, url.origin), 302);
+
+    const returnUrl = new URL(returnPath, url.origin);
+    if (isPrimalManagementBridgeQuery(returnUrl.searchParams)) {
+      const managementReturn = resolvePrimalBusinessManagementReturnUrl();
+      const cookieStore = await cookies();
+      const options = primalBusinessManagementCookieOptions();
+      cookieStore.set(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE, "1", options);
+      if (managementReturn) {
+        cookieStore.set(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE, managementReturn, options);
+      }
+    }
+
+    return NextResponse.redirect(returnUrl, 302);
   } catch {
     return NextResponse.json(
       { error: "Primal portal exchange unavailable." },
