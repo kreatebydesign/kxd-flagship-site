@@ -60,13 +60,24 @@
 }
 
 .kxd-agreement-doc-card__scroll {
-  max-height: min(62vh, 560px);
+  max-height: min(70vh, 640px);
   overflow: auto;
-  padding: 1.15rem 1.35rem 1.5rem;
+  padding: 1.25rem 1.5rem 1.65rem;
   -webkit-overflow-scrolling: touch;
   outline-offset: 2px;
   background-color: var(--kxd-agreement-surface) !important;
   color: var(--kxd-agreement-ink) !important;
+  scroll-behavior: smooth;
+}
+
+.kxd-strategic-agreement .kxd-agreement-doc-card__scroll {
+  max-width: 42rem;
+}
+
+.kxd-strategic-agreement .kxd-agreement-doc--workspace {
+  max-width: 42rem;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .kxd-agreement-doc {

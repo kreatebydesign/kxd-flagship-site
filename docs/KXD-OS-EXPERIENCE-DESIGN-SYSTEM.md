@@ -86,12 +86,26 @@ Agreement workspaces add `design-system/agreement/*` scoped under `.kxd-strategi
 
 Persistent layout pages must **not** force `showQuickActions: true` via chrome patch when the prop is omitted.
 
-## 7. File ownership
+## 7. Composition primitives (Phase 2)
+
+| Concern | Classes |
+|---------|---------|
+| Page / record header | `.kxd-os-page-header`, `.kxd-os-page-header__title` |
+| Breadcrumbs | `.kxd-os-breadcrumbs` |
+| Metadata / money | `.kxd-os-meta-row`, `.kxd-os-amount` |
+| Support copy | `.kxd-os-prose--support` |
+| Tables | `.kxd-os-table--experience` |
+| Empty / loading / error | `.kxd-os-state-panel` |
+
+Source: `design-system/os/styles/experience-composition.css` (loaded in operations, sales, work layouts).
+
+## 8. File ownership
 
 | Concern | Owner file |
 |---------|------------|
 | Global OS tokens + primitives | `design-system/os/styles/kxd-os.css` |
 | Founder profile | `design-system/os/styles/founder-hybrid.css` |
+| Experience composition | `design-system/os/styles/experience-composition.css` |
 | TS token exports | `design-system/os/tokens/` |
 | KHIG narrative | `design-system/khig/` |
 | Strategic agreement presentation | `design-system/agreement/` |
