@@ -19,7 +19,10 @@ import {
 import { getEditionOperationsNavGroups } from "@/lib/editions/navigation";
 import { StaffSignOutButton } from "@/components/admin/operations/staff/StaffSignOutButton";
 import { useStaffNavContext } from "@/components/admin/operations/staff/StaffNavContext";
-import { useOperationsChromeContext } from "./OperationsChromeContext";
+import {
+  useOperationsChromeContext,
+  type OperationsChromeState,
+} from "./OperationsChromeContext";
 
 /**
  * Restricted-staff chrome — Portfolio, Relationship Events, and Timeline stay out.
@@ -221,13 +224,16 @@ export function OperationsShell(props: OperationsShellProps) {
 
   useLayoutEffect(() => {
     if (chrome?.mode !== "layout") return;
-    chrome.patch({
+    const partial: Partial<OperationsChromeState> = {
       activeId: props.activeId,
-      dateDisplay: props.dateDisplay,
-      clientId: props.clientId,
       variant: props.variant ?? "full",
-      showQuickActions: props.showQuickActions ?? true,
-    });
+    };
+    if (props.dateDisplay !== undefined) partial.dateDisplay = props.dateDisplay;
+    if (props.clientId !== undefined) partial.clientId = props.clientId;
+    if (props.showQuickActions !== undefined) {
+      partial.showQuickActions = props.showQuickActions;
+    }
+    chrome.patch(partial);
   }, [
     chrome,
     props.activeId,

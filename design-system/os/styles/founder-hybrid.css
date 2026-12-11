@@ -18,12 +18,54 @@
   --kxd-os-bg-page: var(--kxd-founder-workspace-bg);
   --kxd-os-bg-canvas: var(--kxd-founder-workspace-bg);
   --kxd-os-bg-surface: var(--kxd-founder-surface);
+  --kxd-os-bg-elevated: #ffffff;
+  --kxd-os-bg-floating: var(--kxd-founder-surface);
+  --kxd-os-bg-panel: color-mix(in srgb, var(--kxd-founder-workspace-bg) 55%, var(--kxd-founder-surface));
   --kxd-os-text-primary: var(--kxd-founder-text);
   --kxd-os-text-secondary: var(--kxd-founder-text-muted);
   --kxd-os-text-muted: var(--kxd-founder-text-muted);
+  --kxd-os-text-faint: color-mix(in srgb, var(--kxd-founder-text-muted) 88%, var(--kxd-founder-text));
+  --kxd-os-border-default: var(--kxd-founder-border);
+  --kxd-os-border-divider: color-mix(in srgb, var(--kxd-founder-border) 75%, transparent);
   --kxd-os-accent: var(--kxd-founder-sidebar-accent);
   --kxd-os-accent-hover: #d0b984;
+  --kxd-os-intel-input-bg: #ffffff;
+  color-scheme: light;
   --kxd-os-font-display: Georgia, "Iowan Old Style", Palatino, serif;
+}
+
+/*
+ * Founder hybrid is a fixed light workspace surface.
+ * Global html[data-theme="dark"] retargets OS tokens; re-assert workspace + control tokens here
+ * so forms stay readable (dark fields + dark text was a production defect).
+ */
+html[data-theme="dark"] .kxd-founder-hybrid {
+  --kxd-os-bg-page: var(--kxd-founder-workspace-bg);
+  --kxd-os-bg-canvas: var(--kxd-founder-workspace-bg);
+  --kxd-os-bg-surface: var(--kxd-founder-surface);
+  --kxd-os-bg-elevated: #ffffff;
+  --kxd-os-bg-floating: var(--kxd-founder-surface);
+  --kxd-os-bg-panel: color-mix(in srgb, var(--kxd-founder-workspace-bg) 55%, var(--kxd-founder-surface));
+  --kxd-os-text-primary: var(--kxd-founder-text);
+  --kxd-os-text-secondary: var(--kxd-founder-text-muted);
+  --kxd-os-text-muted: var(--kxd-founder-text-muted);
+  --kxd-os-text-faint: color-mix(in srgb, var(--kxd-founder-text-muted) 88%, var(--kxd-founder-text));
+  --kxd-os-border-default: var(--kxd-founder-border);
+  --kxd-os-border-divider: color-mix(in srgb, var(--kxd-founder-border) 75%, transparent);
+  --kxd-os-intel-input-bg: #ffffff;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-input,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-select {
+  background-color: var(--kxd-os-bg-elevated);
+  color: var(--kxd-os-text-primary);
+}
+
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-input::placeholder,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
+  color: var(--kxd-os-text-faint);
 }
 
 .kxd-founder-hybrid .kxd-os-sidebar {
@@ -45,6 +87,11 @@
   display: none;
 }
 
+/* Insights lives in the founder rail — hide duplicate Intelligence trigger in the header. */
+.kxd-founder-hybrid .kxd-exec-header .kxd-exec-header__intel {
+  display: none;
+}
+
 .kxd-founder-hybrid .kxd-exec-header {
   border-bottom: 1px solid var(--kxd-founder-border);
   background: var(--kxd-founder-surface);
@@ -54,6 +101,21 @@
 .kxd-founder-hybrid .kxd-os-sidebar__ritual-link,
 .kxd-founder-hybrid .kxd-os-sidebar__cms {
   color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__date,
+.kxd-founder-hybrid .kxd-os-sidebar__cms {
+  color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__cms:hover {
+  color: var(--kxd-founder-sidebar-active);
 }
 
 .kxd-founder-sidebar {
