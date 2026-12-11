@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AgreementDocumentBody } from "@/components/agreement/AgreementDocumentBody";
+import { StrategicAgreementPublicationBody } from "@/components/strategic-agreement/StrategicAgreementPublicationBody";
 import { KxdAgreementDocument } from "@/components/agreement/KxdAgreementDocument";
 import "@/design-system/agreement/kxd-strategic-agreement-client.css";
 
@@ -59,7 +59,7 @@ export function StrategicAgreementClientReader(props: {
       <div className="kxd-strat-client__doc-wrap" id="agreement-text">
         <div className="kxd-strat-client__doc-inner">
           <KxdAgreementDocument variant="signing" eyebrow="Agreement" showDocumentFooter={false}>
-            <AgreementDocumentBody text={props.body} variant="signing" />
+            <StrategicAgreementPublicationBody text={props.body} variant="signing" />
           </KxdAgreementDocument>
         </div>
       </div>

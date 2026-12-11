@@ -1,6 +1,8 @@
 import "@/design-system/agreement/kxd-agreement-document.css";
 import "@/design-system/agreement/kxd-strategic-agreement-review.css";
 import { AgreementDocumentBody } from "@/components/agreement/AgreementDocumentBody";
+import { StrategicAgreementPublicationBody } from "@/components/strategic-agreement/StrategicAgreementPublicationBody";
+import { strategicPublicationBodyNeedsTechnologyTable } from "@/lib/strategic-master-agreement/normalize-publication-body";
 import { KxdAgreementDocument } from "@/components/agreement/KxdAgreementDocument";
 import {
   composeStrategicMasterAgreementBody,
@@ -40,7 +42,11 @@ function AgreementDocSection(props: {
       >
         <div className="kxd-agreement-doc-card__scroll">
           <KxdAgreementDocument variant="workspace" eyebrow={props.label}>
-            <AgreementDocumentBody text={props.body} variant="workspace" />
+            {strategicPublicationBodyNeedsTechnologyTable(props.body) ? (
+              <StrategicAgreementPublicationBody text={props.body} variant="workspace" />
+            ) : (
+              <AgreementDocumentBody text={props.body} variant="workspace" />
+            )}
           </KxdAgreementDocument>
         </div>
       </div>
