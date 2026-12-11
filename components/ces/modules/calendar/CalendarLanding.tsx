@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
 import type { ResolvedExperienceProfile } from "@/lib/ces";
 import type { CalendarEventRecord } from "@/lib/calendar/types";
+import { calendarTodayDateKey } from "@/lib/calendar/date-key";
 import {
   EVENT_TYPE_LABELS,
   SOURCE_LABELS,
@@ -103,13 +104,13 @@ function CalendarEventCard({
 export function CalendarLanding({ events: initial }: Props) {
   const [events, setEvents] = useState(initial);
   const [query, setQuery] = useState("");
-  const [status, setStatus] = useState("upcoming");
+  const [status, setStatus] = useState("all");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [publishingKey, setPublishingKey] = useState<string | null>(null);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = calendarTodayDateKey();
 
   const upcoming = useMemo(
     () =>
@@ -144,6 +145,9 @@ export function CalendarLanding({ events: initial }: Props) {
   const nextEvent = upcoming[0] ?? null;
   const attentionCount = events.filter((event) => eventAttention(event) !== "none").length;
   const publishedCount = events.filter((event) => isEligibleForPublicCalendar(event)).length;
+  const pastActiveCount = events.filter(
+    (event) => (event.endsOn || event.startsOn) < today && event.status !== "cancelled",
+  ).length;
 
   const latestChange = useMemo(() => {
     const sorted = [...events].sort((a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""));
@@ -249,6 +253,10 @@ export function CalendarLanding({ events: initial }: Props) {
         </div>
         <ul className="kxd-cal-command__metrics">
           <li>
+            <span className="kxd-cal-command__metric-label">All records</span>
+            <span className="kxd-cal-command__metric-value">{events.length}</span>
+          </li>
+          <li>
             <span className="kxd-cal-command__metric-label">Upcoming</span>
             <span className="kxd-cal-command__metric-value">{upcoming.length}</span>
           </li>
@@ -322,6 +330,18 @@ export function CalendarLanding({ events: initial }: Props) {
             <p className="kxd-cal-toolbar__count">
               {filtered.length} event{filtered.length === 1 ? "" : "s"}
             </p>
+            {status === "upcoming" && pastActiveCount > 0 ? (
+              <p className="kxd-cal-toolbar__hint" role="status">
+                {pastActiveCount} past event{pastActiveCount === 1 ? "" : "s"} not shown in Upcoming. Use All
+                events for the full season.
+              </p>
+            ) : null}
+            {status === "website" && publishedCount < events.length ? (
+              <p className="kxd-cal-toolbar__hint" role="status">
+                {events.length - publishedCount} record{events.length - publishedCount === 1 ? "" : "s"} not on the
+                public website (draft, unpublished, cancelled, or past).
+              </p>
+            ) : null}
           </div>
 
           {filtered.length === 0 ? (
