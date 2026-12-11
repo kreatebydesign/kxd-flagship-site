@@ -17,16 +17,34 @@ export async function POST(
   const contractId = Number(idParam);
   const loaded = await loadStrategicMasterAgreementById(contractId);
   if (!loaded) return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
+  const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
+  if (denied) return denied;
   if (isPrimalStrategicSigningBlocked(loaded.pkg.seedKey, loaded.pkg)) {
     return NextResponse.json(
       { ok: false, error: "Signing links are disabled for Primal strategic agreement drafts in review." },
       { status: 403 },
     );
   }
-  const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
-  if (denied) return denied;
 
-  const body = (await request.json()) as { recipientName?: string; recipientEmail?: string };
+  const body = (await request.json()) as {
+    recipientName?: string;
+    recipientEmail?: string;
+    confirmReissue?: boolean;
+  };
+
+  const activeToken = Boolean(loaded.lifecycle.signingTokenHash);
+  const revoked = Boolean(loaded.lifecycle.signingTokenRevokedAt);
+  if (activeToken && !revoked && !body.confirmReissue) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "An active signing link already exists for this agreement. Set confirmReissue to replace it (the previous link will stop working).",
+      },
+      { status: 409 },
+    );
+  }
+
   try {
     const result = await issueStrategicSigningLink({
       contractId,

@@ -9,6 +9,7 @@ import {
 } from "@/lib/strategic-master-agreement/parse-package";
 import { renderStrategicMasterAgreementPdf } from "@/lib/strategic-master-agreement/export-pdf";
 import { resolveStrategicMasterAgreementClientFacingBody } from "@/lib/strategic-master-agreement/resolve-client-facing";
+import { resolveStrategicClientReviewStatusLabel } from "@/lib/strategic-master-agreement/workspace-presentation";
 
 export const dynamic = "force-dynamic";
 
@@ -41,10 +42,14 @@ export async function GET(
   if (!pkg) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
   const body = resolveStrategicMasterAgreementClientFacingBody(contract);
+  const reviewStatusLabel = resolveStrategicClientReviewStatusLabel({
+    pkg,
+    contractStatus: String(contract.status ?? "sent-for-signature"),
+  });
   const pdf = await renderStrategicMasterAgreementPdf({
     title: pkg.title,
     version: pkg.agreementVersion,
-    reviewStatusLabel: pkg.reviewStatusLabel,
+    reviewStatusLabel,
     clientDisplayName: pkg.clientDisplayName,
     body,
     variant: "black-gold",
