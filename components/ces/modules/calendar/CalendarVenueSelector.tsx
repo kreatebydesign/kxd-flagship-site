@@ -25,6 +25,26 @@ type Props = {
 
 const CUSTOM_REGISTRY_ID = "__custom__";
 
+function LocationPinIcon() {
+  return (
+    <svg
+      className="kxd-cal-venue-selector__curated-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden
+    >
+      <path
+        d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11Z"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
+  );
+}
+
 export function CalendarVenueSelector({
   venueName,
   venueCity,
@@ -60,6 +80,14 @@ export function CalendarVenueSelector({
         v.city.toLowerCase().includes(q),
     );
   }, [stateFilter, cityFilter, trackQuery]);
+
+  function enterCuratedMode() {
+    setMode("registry");
+    const m = matchCalendarVenueFromFields({ venueName, venueCity, venueState });
+    if (m) {
+      selectRegistryVenue(m.id);
+    }
+  }
 
   function selectRegistryVenue(id: string) {
     if (id === CUSTOM_REGISTRY_ID) {
@@ -102,6 +130,18 @@ export function CalendarVenueSelector({
 
   return (
     <div className="kxd-cal-venue-selector">
+      {mode === "custom" ? (
+        <button
+          type="button"
+          className="kxd-ces-btn kxd-ces-btn--primary kxd-cal-venue-selector__curated-cta"
+          onClick={() => enterCuratedMode()}
+          disabled={disabled}
+        >
+          <LocationPinIcon />
+          Choose from curated venues
+        </button>
+      ) : null}
+
       <div className="kxd-inv-form__grid">
         <label className="kxd-inv-field">
           <span className="kxd-inv-field__label">State</span>
@@ -190,32 +230,16 @@ export function CalendarVenueSelector({
           </label>
         </>
       ) : (
-        <>
-          <button
-            type="button"
-            className="kxd-cal-venue-selector__switch"
-            onClick={() => {
-              setMode("registry");
-              const m = matchCalendarVenueFromFields({ venueName, venueCity, venueState });
-              if (m) {
-                selectRegistryVenue(m.id);
-              }
-            }}
+        <label className="kxd-inv-field kxd-inv-field--wide">
+          <span className="kxd-inv-field__label">Venue name</span>
+          <input
+            className="kxd-inv-input"
+            value={venueName}
+            onChange={(e) => onPatch({ venueName: e.target.value })}
             disabled={disabled}
-          >
-            Choose from curated venues
-          </button>
-          <label className="kxd-inv-field kxd-inv-field--wide">
-            <span className="kxd-inv-field__label">Venue name</span>
-            <input
-              className="kxd-inv-input"
-              value={venueName}
-              onChange={(e) => onPatch({ venueName: e.target.value })}
-              disabled={disabled}
-              placeholder="Track or venue name"
-            />
-          </label>
-        </>
+            placeholder="Track or venue name"
+          />
+        </label>
       )}
     </div>
   );

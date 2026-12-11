@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import {
   isPrimalManagementBridgeQuery,
+  PRIMAL_BUSINESS_MGMT_DEST_COOKIE,
   PRIMAL_BUSINESS_MGMT_RETURN_COOKIE,
   PRIMAL_BUSINESS_MGMT_SESSION_COOKIE,
+  normalizePrimalManagementDestPath,
   primalBusinessManagementCookieOptions,
   resolvePrimalBusinessManagementReturnUrl,
 } from "@/lib/portal/primal-management-bridge";
@@ -58,6 +60,10 @@ export async function GET(request: Request) {
       const managementReturn = resolvePrimalBusinessManagementReturnUrl();
       const options = primalBusinessManagementCookieOptions();
       response.cookies.set(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE, "1", options);
+      const destPath = normalizePrimalManagementDestPath(returnPath);
+      if (destPath) {
+        response.cookies.set(PRIMAL_BUSINESS_MGMT_DEST_COOKIE, destPath, options);
+      }
       if (managementReturn) {
         response.cookies.set(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE, managementReturn, options);
       }

@@ -15,10 +15,11 @@ import { PrimalManagementBridgeBar } from "@/components/portal/PrimalManagementB
 import {
   PRIMAL_BUSINESS_MGMT_RETURN_COOKIE,
   PRIMAL_BUSINESS_MGMT_SESSION_COOKIE,
+  resolvePrimalBusinessManagementReturnUrl,
 } from "@/lib/portal/primal-management-bridge";
 import { getPortalSession } from "@/lib/portal/session";
 import { cookies } from "next/headers";
-import { needsPortalWelcome } from "@/lib/portal/welcome";
+import { completePortalWelcome, needsPortalWelcome } from "@/lib/portal/welcome";
 import { userRequiresSecurityEnrollment } from "@/lib/portal/identity/mfa-store";
 import {
   isRobinColeClient,
@@ -73,13 +74,19 @@ export default async function PortalAppLayout({ children }: { children: React.Re
     redirect(session.accessMode === "partner" ? "/portal/partner" : "/portal/login");
   }
 
+  const cookieStore = await cookies();
+  const primalMgmtSession =
+    cookieStore.get(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE)?.value === "1";
+
   // Operator preview skips client MFA enrollment and welcome rituals.
   if (!session.isOperatorPreview) {
     if (await userRequiresSecurityEnrollment(session.portalUserId)) {
       redirect("/portal/security/enroll");
     }
 
-    if (needsPortalWelcome(session)) {
+    if (primalMgmtSession && needsPortalWelcome(session)) {
+      await completePortalWelcome(session.portalUserId);
+    } else if (!primalMgmtSession && needsPortalWelcome(session)) {
       redirect("/portal/welcome");
     }
   }
@@ -103,9 +110,10 @@ export default async function PortalAppLayout({ children }: { children: React.Re
 
   const signatureArmingEnabled = !session.isOperatorPreview && session.clientId > 0;
 
-  const cookieStore = await cookies();
-  const primalMgmtSession = cookieStore.get(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE)?.value === "1";
-  const primalMgmtReturn = cookieStore.get(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE)?.value?.trim();
+  const primalMgmtReturn =
+    cookieStore.get(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE)?.value?.trim() ||
+    resolvePrimalBusinessManagementReturnUrl() ||
+    "";
 
   return (
     <CesProfileProvider

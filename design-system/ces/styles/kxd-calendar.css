@@ -340,6 +340,12 @@
   --kxd-cal-type-border: #ca8a04;
 }
 
+.kxd-cal-chip--type-radical-cup {
+  --kxd-cal-type-fill: #16a34a;
+  --kxd-cal-type-text: #ffffff;
+  --kxd-cal-type-border: #15803d;
+}
+
 .kxd-cal-type-picker {
   display: flex;
   align-items: center;
@@ -537,5 +543,35 @@
   .kxd-cal-toolbar__search,
   .kxd-cal-toolbar__view {
     flex: 1 1 100%;
+  }
+}
+
+.kxd-cal-venue-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.kxd-cal-venue-selector__curated-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  width: 100%;
+  max-width: 28rem;
+  min-height: 2.75rem;
+  margin: 0;
+}
+
+.kxd-cal-venue-selector__curated-icon {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+@media (max-width: 480px) {
+  .kxd-cal-venue-selector__curated-cta {
+    max-width: none;
   }
 }
