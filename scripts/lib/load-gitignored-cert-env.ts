@@ -6,11 +6,20 @@ const DEFAULT_REL = ".credentials/kxd-sales-staging-cert.env";
 /**
  * Load KEY=VALUE lines from a gitignored cert env file (no logging of values).
  */
+function resolveCertEnvPath(root: string, rel: string): string {
+  if (path.isAbsolute(rel)) return rel;
+  const local = path.join(root, rel);
+  if (fs.existsSync(local)) return local;
+  const shared = path.join(root, "../../.credentials/kxd-sales-staging-cert.env");
+  if (fs.existsSync(shared)) return shared;
+  return local;
+}
+
 export function loadGitignoredCertEnv(
   root = process.cwd(),
   rel = process.env.KXD_CERT_ENV_FILE?.trim() || DEFAULT_REL,
 ): Record<string, string> {
-  const abs = path.isAbsolute(rel) ? rel : path.join(root, rel);
+  const abs = resolveCertEnvPath(root, rel);
   if (!fs.existsSync(abs)) return {};
   const out: Record<string, string> = {};
   const raw = fs.readFileSync(abs, "utf8");
@@ -30,7 +39,7 @@ export function mergeCertEnvIntoProcess(
   root = process.cwd(),
 ): { loaded: boolean; path: string } {
   const rel = process.env.KXD_CERT_ENV_FILE?.trim() || DEFAULT_REL;
-  const abs = path.isAbsolute(rel) ? rel : path.join(root, rel);
+  const abs = resolveCertEnvPath(root, rel);
   const vars = loadGitignoredCertEnv(root, rel);
   if (!Object.keys(vars).length) return { loaded: false, path: abs };
   for (const [k, v] of Object.entries(vars)) {
