@@ -28,7 +28,7 @@ export async function seedStrategicAgreementSigningFixture() {
         name: "Northline Performance Group (QA)",
         slug,
         status: "active",
-      },
+      } as never,
       overrideAccess: true,
     })) as { id: number };
     clientId = created.id;

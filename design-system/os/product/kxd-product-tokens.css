@@ -1,0 +1,115 @@
+/**
+ * KXD Product — signature semantic tokens (light).
+ * Scoped to html.kxd-product-experience only.
+ */
+
+html.kxd-product-experience {
+  /* Palette */
+  --kxd-product-canvas: #f6f6f4;
+  --kxd-product-surface: #ffffff;
+  --kxd-product-surface-secondary: #f0f0ee;
+  --kxd-product-text-primary: #18191b;
+  --kxd-product-text-secondary: #62666d;
+  --kxd-product-text-muted: #777b82;
+  --kxd-product-border-subtle: #e5e6e3;
+  --kxd-product-border-strong: #d5d7d4;
+  --kxd-product-gold: #c2aa72;
+  --kxd-product-gold-text: #7a6640;
+  --kxd-product-gold-tint: rgba(194, 170, 114, 0.12);
+  --kxd-product-ink: var(--kxd-product-text-primary);
+  --kxd-product-ink-secondary: var(--kxd-product-text-secondary);
+  --kxd-product-ink-muted: var(--kxd-product-text-muted);
+  --kxd-product-hairline: var(--kxd-product-border-subtle);
+  --kxd-product-hairline-strong: var(--kxd-product-border-strong);
+  --kxd-product-rail: var(--kxd-product-surface);
+  --kxd-product-action: #18191b;
+  --kxd-product-action-hover: #2c2e32;
+
+  /* Typography — display for titles; system UI for dense content */
+  --kxd-product-font-display: var(
+    --kxd-os-font-display,
+    "Iowan Old Style",
+    "Palatino Linotype",
+    "Book Antiqua",
+    Georgia,
+    serif
+  );
+  --kxd-product-font-ui: var(
+    --kxd-os-font-sans,
+    "SF Pro Text",
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    system-ui,
+    sans-serif
+  );
+
+  --kxd-product-text-page-title: clamp(2rem, 2.4vw + 1rem, 2.625rem);
+  --kxd-product-text-section: 1.125rem;
+  --kxd-product-text-section-sm: 0.9375rem;
+  --kxd-product-text-metric: clamp(1.75rem, 1.5vw + 1rem, 2.375rem);
+  --kxd-product-text-body: 0.9375rem;
+  --kxd-product-text-nav: 0.875rem;
+  --kxd-product-text-table: 0.875rem;
+  --kxd-product-text-meta: 0.8125rem;
+  --kxd-product-text-caption: 0.75rem;
+
+  --kxd-product-leading-tight: 1.15;
+  --kxd-product-leading-body: 1.5;
+  --kxd-product-tracking-title: -0.022em;
+
+  /* Spatial scale: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 */
+  --kxd-product-space-1: 0.25rem;
+  --kxd-product-space-2: 0.5rem;
+  --kxd-product-space-3: 0.75rem;
+  --kxd-product-space-4: 1rem;
+  --kxd-product-space-5: 1.25rem;
+  --kxd-product-space-6: 1.5rem;
+  --kxd-product-space-8: 2rem;
+  --kxd-product-space-10: 2.5rem;
+  --kxd-product-space-12: 3rem;
+  --kxd-product-space-16: 4rem;
+
+  --kxd-product-rail-width: 15.5rem;
+  --kxd-product-header-height: 4.25rem;
+  --kxd-product-content-max: 95rem;
+  --kxd-product-content-gutter: clamp(1.25rem, 2.5vw, 3rem);
+  --kxd-product-radius-control: 10px;
+  --kxd-product-control-height: 2.5rem;
+
+  /* Bridge to shared OS tokens */
+  --kxd-os-bg-canvas: var(--kxd-product-canvas);
+  --kxd-os-bg-page: var(--kxd-product-canvas);
+  --kxd-os-bg-surface: var(--kxd-product-surface);
+  --kxd-os-bg-elevated: var(--kxd-product-surface);
+  --kxd-os-bg-muted: var(--kxd-product-surface-secondary);
+  --kxd-os-text-primary: var(--kxd-product-text-primary);
+  --kxd-os-text-secondary: var(--kxd-product-text-secondary);
+  --kxd-os-text-muted: var(--kxd-product-text-muted);
+  --kxd-os-border-divider: var(--kxd-product-border-subtle);
+  --kxd-os-border-default: var(--kxd-product-border-strong);
+  --kxd-os-accent: var(--kxd-product-gold);
+  --kxd-os-accent-hover: #b39a63;
+  --kxd-os-accent-subtle: var(--kxd-product-gold-tint);
+  --kxd-os-gold: var(--kxd-product-gold);
+}
+
+html.kxd-product-experience,
+html.kxd-product-experience body {
+  background: var(--kxd-product-canvas);
+  color: var(--kxd-product-text-primary);
+  font-family: var(--kxd-product-font-ui);
+  font-size: var(--kxd-product-text-body);
+  line-height: var(--kxd-product-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.kxd-product-experience .kxd-os-metric,
+html.kxd-product-experience .kxd-os-card,
+html.kxd-product-experience .kxd-founder-metric {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}

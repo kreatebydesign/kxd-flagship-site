@@ -227,7 +227,12 @@ function main() {
       // Logout destroys the session cookie — must remain callable without
       // requirePayloadAdminApi so restricted staff can always sign out.
       if (rel === "app/api/admin/auth/logout/route.ts") continue;
+      const strategicOperatorGate =
+        rel.includes("app/api/admin/operations/strategic-agreement/") &&
+        src.includes("getPayloadAdminUser") &&
+        src.includes("denyUnlessOperatorClientAccess");
       if (
+        !strategicOperatorGate &&
         !src.includes("requirePayloadAdminApi") &&
         !src.includes("requireStaffCapabilityApi") &&
         !src.includes("requireStaffCapabilityReadApi") &&

@@ -1,0 +1,219 @@
+/* KXD ELITE — founder command center layout (concept exploration only) */
+
+.kxd-elite-command {
+  --kxd-elite-gold: #c2aa72;
+  --kxd-elite-monogram: #c5a65c;
+  --kxd-elite-radius: 6px;
+  --kxd-elite-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kxd-elite-focus: 0 0 0 2px color-mix(in srgb, var(--kxd-elite-gold) 55%, transparent);
+}
+
+.kxd-elite-command a:focus-visible,
+.kxd-elite-command button:focus-visible {
+  outline: none;
+  box-shadow: var(--kxd-elite-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kxd-elite-command * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.kxd-elite-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--kxd-elite-radius);
+  font-size: 0.8125rem;
+}
+
+.kxd-elite-picker__link {
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: border-color 0.15s var(--kxd-elite-ease), background 0.15s var(--kxd-elite-ease);
+}
+
+.kxd-elite-picker__link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.kxd-elite-command__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kxd-elite-command__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.kxd-elite-command__lead {
+  margin: 0.35rem 0 0;
+  max-width: 42ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.kxd-elite-instrument {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-radius: var(--kxd-elite-radius);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .kxd-elite-instrument {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kxd-elite-instrument__cell {
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kxd-elite-instrument__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kxd-elite-instrument__value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.kxd-elite-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.75fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .kxd-elite-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kxd-elite-panel {
+  border-radius: var(--kxd-elite-radius);
+  padding: 1rem 1.1rem;
+}
+
+.kxd-elite-panel__title {
+  margin: 0 0 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kxd-elite-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.kxd-elite-row:last-child {
+  border-bottom: none;
+}
+
+.kxd-elite-row__company {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.kxd-elite-row__meta {
+  font-size: 0.8125rem;
+  opacity: 0.78;
+  margin-top: 0.15rem;
+}
+
+.kxd-elite-row__actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.kxd-elite-row__btn {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s var(--kxd-elite-ease);
+}
+
+.kxd-elite-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(200px, 1fr));
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.kxd-elite-board__col {
+  min-width: 200px;
+}
+
+.kxd-elite-board__head {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.kxd-elite-board__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kxd-elite-board__card {
+  padding: 0.55rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.12s var(--kxd-elite-ease);
+}
+
+.kxd-elite-board__card:hover {
+  transform: translateY(-1px);
+}
+
+.kxd-elite-empty {
+  font-size: 0.875rem;
+  opacity: 0.75;
+  padding: 0.75rem 0;
+}

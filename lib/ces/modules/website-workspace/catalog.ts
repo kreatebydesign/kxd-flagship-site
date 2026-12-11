@@ -286,10 +286,28 @@ const PRIMAL_PAGES: WebsiteWorkspacePageDefinition[] = [
   },
 ];
 
+/** Isolated product-cert fixture client (smoke only). */
+const DEV_CERT_CLIENT_SLUG = "dev-cert-harbor-wellness";
+
+const DEV_CERT_PAGES: WebsiteWorkspacePageDefinition[] = [
+  {
+    slug: "home",
+    title: "Home",
+    description: "Certification fixture page for isolated portal smoke.",
+    path: "/",
+    lastUpdated: "2026-12-04",
+    sections: [],
+  },
+];
+
 const SITE_CATALOGS: Record<string, WebsiteWorkspaceSiteDefinition> = {
   [PRIMAL_CLIENT_SLUG]: {
     clientSlug: PRIMAL_CLIENT_SLUG,
     pages: PRIMAL_PAGES,
+  },
+  [DEV_CERT_CLIENT_SLUG]: {
+    clientSlug: DEV_CERT_CLIENT_SLUG,
+    pages: DEV_CERT_PAGES,
   },
 };
 

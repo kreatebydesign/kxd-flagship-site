@@ -1,11 +1,11 @@
 /**
  * Standalone layout for /admin/connect — staff messaging UI (Batch C2).
- * Loads KXD OS CSS outside Payload admin chrome. No global Connect nav.
  */
 import type { Metadata } from "next";
-import { ThemeBootScript } from "@/components/os/ThemeBootScript";
+import { AdminProductDocumentLayout } from "@/components/os/product/AdminProductDocumentLayout";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
+import "../../../design-system/os/product/index.css";
 import "./connect.css";
 
 export const dynamic = "force-dynamic";
@@ -26,17 +26,8 @@ export default async function ConnectLayout({
   await requireStaffAwarePage("/admin/connect");
 
   return (
-    <html lang="en" suppressHydrationWarning data-theme="dark">
-      <head>
-        <ThemeBootScript />
-        <meta
-          httpEquiv="Cache-Control"
-          content="no-store, no-cache, must-revalidate"
-        />
-      </head>
-      <body className="antialiased">
-        {children}
-      </body>
-    </html>
+    <AdminProductDocumentLayout activeId="staff" shell="staff">
+      <div className="kxd-product-page">{children}</div>
+    </AdminProductDocumentLayout>
   );
 }

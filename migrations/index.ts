@@ -133,6 +133,9 @@ import * as migration_20261109_staff_wage_external_payments from './20261109_sta
 import * as migration_20261201_staff_wage_partial_allocations from './20261201_staff_wage_partial_allocations';
 import * as migration_20261202_staff_employee_advances from './20261202_staff_employee_advances';
 import * as migration_20261203_staff_cash_disbursements from './20261203_staff_cash_disbursements';
+import * as migration_20261203_sales_intelligence_s2_s3_radar from './20261203_sales_intelligence_s2_s3_radar';
+import * as migration_20261205_sales_stage_b_c_closure from './20261205_sales_stage_b_c_closure';
+import * as migration_20261209_sales_prospect_suppressions from './20261209_sales_prospect_suppressions';
 import * as migration_20261027_platform_economics_snapshots from './20261027_platform_economics_snapshots';
 import * as migration_20261028_phase17_project_inquiry_attribution from './20261028_phase17_project_inquiry_attribution';
 import * as migration_20261029_staff_sales_activity_staff_recording from './20261029_staff_sales_activity_staff_recording';
@@ -880,6 +883,21 @@ export const migrations = [
     up: migration_20261203_staff_cash_disbursements.up,
     down: migration_20261203_staff_cash_disbursements.down,
     name: '20261203_staff_cash_disbursements',
+  },
+  {
+    up: migration_20261203_sales_intelligence_s2_s3_radar.up,
+    down: migration_20261203_sales_intelligence_s2_s3_radar.down,
+    name: '20261203_sales_intelligence_s2_s3_radar',
+  },
+  {
+    up: migration_20261205_sales_stage_b_c_closure.up,
+    down: migration_20261205_sales_stage_b_c_closure.down,
+    name: '20261205_sales_stage_b_c_closure',
+  },
+  {
+    up: migration_20261209_sales_prospect_suppressions.up,
+    down: migration_20261209_sales_prospect_suppressions.down,
+    name: '20261209_sales_prospect_suppressions',
   },
   {
     // Platform Economics V1 — founder-only valuation snapshots.

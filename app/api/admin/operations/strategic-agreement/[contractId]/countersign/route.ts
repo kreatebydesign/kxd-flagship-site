@@ -17,11 +17,11 @@ export async function POST(
   const contractId = Number(idParam);
   const loaded = await loadStrategicMasterAgreementById(contractId);
   if (!loaded) return NextResponse.json({ ok: false, error: "Not found" }, { status: 404 });
+  const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
+  if (denied) return denied;
   if (isPrimalStrategicSigningBlocked(loaded.pkg.seedKey, loaded.pkg)) {
     return NextResponse.json({ ok: false, error: "Forbidden for Primal strategic drafts in review." }, { status: 403 });
   }
-  const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
-  if (denied) return denied;
 
   const body = (await request.json()) as {
     legalName?: string;
