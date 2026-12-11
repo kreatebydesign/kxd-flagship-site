@@ -53,6 +53,7 @@
     "seed:strategic-agreement-signing-fixture": "KXD_SERVER_ONLY_SHIM=1 tsx --import ./scripts/shims/register-server-only.mjs scripts/seed-strategic-agreement-signing-fixture.ts",
     "verify:strategic-agreement-signing-flow": "KXD_SERVER_ONLY_SHIM=1 tsx --import ./scripts/shims/register-server-only.mjs scripts/verify-strategic-agreement-signing-flow.ts",
     "verify:strategic-signing-issuance": "tsx scripts/verify-strategic-signing-issuance.ts",
+    "verify:strategic-agreement-publication-rendering": "tsx scripts/verify-strategic-agreement-publication-rendering.ts",
     "seed:primal-multi-signing-fixture": "KXD_SERVER_ONLY_SHIM=1 tsx --import ./scripts/shims/register-server-only.mjs scripts/seed-primal-multi-signing-fixture.ts",
     "verify:primal-multi-party-signing-flow": "KXD_SERVER_ONLY_SHIM=1 tsx --import ./scripts/shims/register-server-only.mjs scripts/verify-primal-multi-party-signing-flow.ts",
     "sync:primal-v57-legal-source": "tsx scripts/sync-primal-v57-legal-source.ts",
