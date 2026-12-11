@@ -239,6 +239,19 @@ function main() {
     read("components/ces/modules/calendar/CalendarLanding.tsx").includes("kxd-cal-schedule"),
   );
   check(
+    "portal upcoming filter explains hidden past events",
+    read("components/ces/modules/calendar/CalendarLanding.tsx").includes("kxd-cal-toolbar__hint"),
+  );
+  check(
+    "calendar management defaults to all events",
+    read("components/ces/modules/calendar/CalendarLanding.tsx").includes('useState("all")'),
+  );
+  check(
+    "calendar today uses Eastern date key",
+    read("lib/calendar/date-key.ts").includes("America/New_York") &&
+      read("components/ces/modules/calendar/CalendarLanding.tsx").includes("calendarTodayDateKey"),
+  );
+  check(
     "editor edit lead copy",
     read("components/ces/modules/calendar/CalendarEditor.tsx").includes(
       "Manage event details, scheduling, and website visibility.",

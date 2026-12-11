@@ -13,6 +13,7 @@ export const EVENT_TYPE_LABELS: Record<CalendarEventType, string> = {
   prep: "Prep",
   school: "School",
   race: "Race",
+  radical_cup: "Radical Cup",
   briefing: "Briefing",
   private: "Private",
   support: "Support",

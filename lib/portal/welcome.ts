@@ -5,6 +5,7 @@ import config from "@payload-config";
 import type { PortalSession } from "./session";
 
 export function needsPortalWelcome(session: PortalSession): boolean {
+  if (session.isOperatorPreview) return false;
   return !session.welcomeCompletedAt;
 }
 

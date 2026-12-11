@@ -69,8 +69,14 @@ describe("track_day event type", () => {
     assert.equal(EVENT_TYPE_LABELS.track_day, "Trackday");
   });
 
-  it("exposes four creatable portal types", () => {
-    assert.deepEqual([...CALENDAR_CREATABLE_EVENT_TYPES], ["school", "race", "track_day", "other"]);
+  it("exposes five creatable portal types including Radical Cup", () => {
+    assert.deepEqual([...CALENDAR_CREATABLE_EVENT_TYPES], [
+      "school",
+      "race",
+      "track_day",
+      "radical_cup",
+      "other",
+    ]);
   });
 
   it("passes portal validation", () => {

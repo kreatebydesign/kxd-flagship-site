@@ -11,7 +11,13 @@ import { resolvePortalCommercialNavAvailable } from "@/lib/portal/commercial";
 import { resolvePortalWebsiteEditorUrl } from "@/lib/portal/website-editor";
 import { getPortalEditionBranding } from "@/lib/portal/nav";
 import { canAccessDonYourSpace } from "@/lib/portal/don-your-space";
+import { PrimalManagementBridgeBar } from "@/components/portal/PrimalManagementBridgeBar";
+import {
+  PRIMAL_BUSINESS_MGMT_RETURN_COOKIE,
+  PRIMAL_BUSINESS_MGMT_SESSION_COOKIE,
+} from "@/lib/portal/primal-management-bridge";
 import { getPortalSession } from "@/lib/portal/session";
+import { cookies } from "next/headers";
 import { needsPortalWelcome } from "@/lib/portal/welcome";
 import { userRequiresSecurityEnrollment } from "@/lib/portal/identity/mfa-store";
 import {
@@ -97,12 +103,19 @@ export default async function PortalAppLayout({ children }: { children: React.Re
 
   const signatureArmingEnabled = !session.isOperatorPreview && session.clientId > 0;
 
+  const cookieStore = await cookies();
+  const primalMgmtSession = cookieStore.get(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE)?.value === "1";
+  const primalMgmtReturn = cookieStore.get(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE)?.value?.trim();
+
   return (
     <CesProfileProvider
       profile={experienceProfile}
       shell={resolvePortalHomeShell(experienceProfile)}
     >
       <KxdSignatureArmingInline clientId={session.clientId} enabled={signatureArmingEnabled} />
+      {primalMgmtSession && primalMgmtReturn ? (
+        <PrimalManagementBridgeBar returnUrl={primalMgmtReturn} />
+      ) : null}
       <ClientHqAppShell
         companyName={session.clientName}
         editionBranding={editionBranding}

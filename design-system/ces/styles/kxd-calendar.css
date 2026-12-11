@@ -170,6 +170,14 @@
   white-space: nowrap;
 }
 
+.kxd-cal-toolbar__hint {
+  flex: 1 1 100%;
+  margin: 0 0 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--kxd-os-text-muted);
+}
+
 /* —— Event list —— */
 
 .kxd-cal-list {
