@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
   isPrimalManagementBridgeQuery,
@@ -7,13 +6,14 @@ import {
   primalBusinessManagementCookieOptions,
   resolvePrimalBusinessManagementReturnUrl,
 } from "@/lib/portal/primal-management-bridge";
-import { createPortalSession } from "@/lib/portal/session";
+import { applyPortalSessionCookie } from "@/lib/portal/session";
 import {
   isSafePortalReturnPath,
   parsePrimalPortalExchangeToken,
 } from "@/lib/portal/primal-exchange";
 import { consumePrimalExchangeNonce } from "@/lib/portal/primal-exchange-replay";
 import { redeemPrimalPortalExchangeForEmail } from "@/lib/portal/primal-exchange-redeem";
+import { completePortalWelcome } from "@/lib/portal/welcome";
 
 export const dynamic = "force-dynamic";
 
@@ -44,20 +44,26 @@ export async function GET(request: Request) {
       return NextResponse.redirect(login, 302);
     }
 
-    await createPortalSession(redeemed.portalUserId);
-
     const returnUrl = new URL(returnPath, url.origin);
-    if (isPrimalManagementBridgeQuery(returnUrl.searchParams)) {
+    const primalManagementBridge = isPrimalManagementBridgeQuery(returnUrl.searchParams);
+
+    if (primalManagementBridge) {
+      await completePortalWelcome(redeemed.portalUserId);
+    }
+
+    const response = NextResponse.redirect(returnUrl, 302);
+    await applyPortalSessionCookie(response, redeemed.portalUserId);
+
+    if (primalManagementBridge) {
       const managementReturn = resolvePrimalBusinessManagementReturnUrl();
-      const cookieStore = await cookies();
       const options = primalBusinessManagementCookieOptions();
-      cookieStore.set(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE, "1", options);
+      response.cookies.set(PRIMAL_BUSINESS_MGMT_SESSION_COOKIE, "1", options);
       if (managementReturn) {
-        cookieStore.set(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE, managementReturn, options);
+        response.cookies.set(PRIMAL_BUSINESS_MGMT_RETURN_COOKIE, managementReturn, options);
       }
     }
 
-    return NextResponse.redirect(returnUrl, 302);
+    return response;
   } catch {
     return NextResponse.json(
       { error: "Primal portal exchange unavailable." },
