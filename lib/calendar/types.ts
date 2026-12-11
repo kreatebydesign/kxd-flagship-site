@@ -8,6 +8,7 @@ export const CALENDAR_EVENT_TYPES = [
   "prep",
   "school",
   "race",
+  "radical_cup",
   "briefing",
   "private",
   "support",

@@ -1,7 +1,13 @@
 import type { CalendarEventType } from "./types";
 
 /** JB-approved creatable event types (database value for Trackday is track_day). */
-export const CALENDAR_CREATABLE_EVENT_TYPES = ["school", "race", "track_day", "other"] as const;
+export const CALENDAR_CREATABLE_EVENT_TYPES = [
+  "school",
+  "race",
+  "track_day",
+  "radical_cup",
+  "other",
+] as const;
 
 export type CalendarCreatableEventType = (typeof CALENDAR_CREATABLE_EVENT_TYPES)[number];
 
@@ -17,6 +23,7 @@ export const EVENT_TYPE_COLORS: Record<
   school: { fill: "#2563EB", text: "#FFFFFF", border: "#1D4ED8" },
   race: { fill: "#DC2626", text: "#FFFFFF", border: "#B91C1C" },
   track_day: { fill: "#FFFFFF", text: "#0B0B0B", border: "#D4D4D8" },
+  radical_cup: { fill: "#16A34A", text: "#FFFFFF", border: "#15803D" },
   other: { fill: "#EAB308", text: "#0B0B0B", border: "#CA8A04" },
 };
 

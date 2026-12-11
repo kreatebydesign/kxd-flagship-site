@@ -21,6 +21,16 @@ import { resolvePortalGreetingName } from "./greeting";
 
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
+export function portalSessionCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: SESSION_MAX_AGE,
+  };
+}
+
 export type PortalSession = {
   portalUserId: number;
   /**
@@ -203,16 +213,33 @@ async function resolveOperatorPreviewSession(): Promise<PortalSession | null> {
   }
 }
 
+export async function buildSignedPortalSessionCookieValue(
+  portalUserId: number,
+): Promise<string> {
+  const secret = await getPayloadSecret();
+  return signPortalUserId(portalUserId, secret);
+}
+
+/** Prefer on redirect responses — `cookies().set` may not attach before `NextResponse.redirect`. */
+export async function applyPortalSessionCookie(
+  response: NextResponse,
+  portalUserId: number,
+): Promise<void> {
+  response.cookies.set(
+    PORTAL_SESSION_COOKIE,
+    await buildSignedPortalSessionCookieValue(portalUserId),
+    portalSessionCookieOptions(),
+  );
+}
+
 export async function createPortalSession(portalUserId: number): Promise<void> {
   const secret = await getPayloadSecret();
   const cookieStore = await cookies();
-  cookieStore.set(PORTAL_SESSION_COOKIE, signPortalUserId(portalUserId, secret), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_MAX_AGE,
-  });
+  cookieStore.set(
+    PORTAL_SESSION_COOKIE,
+    signPortalUserId(portalUserId, secret),
+    portalSessionCookieOptions(),
+  );
 }
 
 export async function destroyPortalSession(): Promise<void> {
