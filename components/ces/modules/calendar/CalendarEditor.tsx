@@ -27,6 +27,7 @@ import {
   websitePublishStatusLabel,
 } from "@/lib/calendar/presentation";
 import { sourceOwnedLockedMessage } from "@/lib/calendar/authority";
+import { CalendarVenueSelector } from "./CalendarVenueSelector";
 
 type Props = {
   mode: "create" | "edit";
@@ -264,7 +265,10 @@ export function CalendarEditor({ mode, initial }: Props) {
                   </p>
                 ) : null}
                 <div className="kxd-inv-form__grid">
-                  <Field label="Type" hint="School, Race, Trackday, and Other appear on the public website.">
+                  <Field
+                    label="Type"
+                    hint="School, Race, Trackday, Radical Cup, and Other appear on the public website."
+                  >
                     <div className="kxd-cal-type-picker">
                       <span
                         className="kxd-cal-type-swatch"
@@ -342,32 +346,17 @@ export function CalendarEditor({ mode, initial }: Props) {
                     />
                   </Field>
                 </div>
-                <Field label="Venue" wide>
-                  <input
-                    className="kxd-inv-input"
-                    value={form.venueName}
-                    onChange={(e) => patch("venueName", e.target.value)}
-                    disabled={sourceLocked}
-                  />
-                </Field>
-                <div className="kxd-inv-form__grid">
-                  <Field label="City">
-                    <input
-                      className="kxd-inv-input"
-                      value={form.venueCity}
-                      onChange={(e) => patch("venueCity", e.target.value)}
-                      disabled={sourceLocked}
-                    />
-                  </Field>
-                  <Field label="State">
-                    <input
-                      className="kxd-inv-input"
-                      value={form.venueState}
-                      onChange={(e) => patch("venueState", e.target.value)}
-                      disabled={sourceLocked}
-                    />
-                  </Field>
-                </div>
+                <CalendarVenueSelector
+                  venueName={form.venueName}
+                  venueCity={form.venueCity}
+                  venueState={form.venueState}
+                  disabled={sourceLocked}
+                  onPatch={(partial) => {
+                    if (partial.venueName !== undefined) patch("venueName", partial.venueName);
+                    if (partial.venueCity !== undefined) patch("venueCity", partial.venueCity);
+                    if (partial.venueState !== undefined) patch("venueState", partial.venueState);
+                  }}
+                />
               </div>
             </section>
 
