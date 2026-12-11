@@ -37,15 +37,17 @@ async function main() {
     throw new Error(`Unresolved placeholders after display normalization: ${unresolved.join(", ")}`);
   }
 
+  const publicationBody = React.createElement(StrategicAgreementPublicationBody, {
+    text: clientFacing,
+    variant: "signing",
+  });
   const markup = renderToStaticMarkup(
-    React.createElement(
-      KxdAgreementDocument,
-      { variant: "signing", eyebrow: "Agreement", showDocumentFooter: false },
-      React.createElement(StrategicAgreementPublicationBody, {
-        text: clientFacing,
-        variant: "signing",
-      }),
-    ),
+    React.createElement(KxdAgreementDocument, {
+      variant: "signing",
+      eyebrow: "Agreement",
+      showDocumentFooter: false,
+      children: publicationBody,
+    }),
   );
 
   const outDir = join(process.cwd(), "storage/qa-screenshots/primal-strategic-agreement-v58-publication");

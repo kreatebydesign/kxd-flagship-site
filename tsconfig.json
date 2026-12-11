@@ -52,6 +52,7 @@
     "scripts/verify-staff-sales-preview-release.ts",
     "scripts/apply-production-tyler-november-wage-reconciliation.ts",
     "scripts/verify-production-tyler-november-reconciliation-readonly.ts",
+    "scripts/capture-strategic-agreement-v58-publication-qa.ts",
     "storage/staff-documents-preview/**"
   ]
 }
