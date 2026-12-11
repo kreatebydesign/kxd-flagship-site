@@ -15,7 +15,11 @@ export function resolveStrategicClientReviewStatusLabel(input: {
   const status = String(input.contractStatus ?? "internal-review");
 
   if (pkg.executionWorkflowEnabled && pkg.signingConfigured) {
-    if (status === "approved-for-signature" || status === "sent-for-signature") {
+    if (
+      status === "approved-for-signature" ||
+      status === "sent-for-signature" ||
+      status === "partially-signed"
+    ) {
       return `Version ${pkg.agreementVersion} — approved for client signature`;
     }
     return `Version ${pkg.agreementVersion} — execution workflow enabled`;

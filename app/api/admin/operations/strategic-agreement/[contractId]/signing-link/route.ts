@@ -26,7 +26,25 @@ export async function POST(
   const denied = await denyUnlessOperatorClientAccess(user, loaded.clientId);
   if (denied) return denied;
 
-  const body = (await request.json()) as { recipientName?: string; recipientEmail?: string };
+  const body = (await request.json()) as {
+    recipientName?: string;
+    recipientEmail?: string;
+    confirmReissue?: boolean;
+  };
+
+  const activeToken = Boolean(loaded.lifecycle.signingTokenHash);
+  const revoked = Boolean(loaded.lifecycle.signingTokenRevokedAt);
+  if (activeToken && !revoked && !body.confirmReissue) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          "An active signing link already exists for this agreement. Set confirmReissue to replace it (the previous link will stop working).",
+      },
+      { status: 409 },
+    );
+  }
+
   try {
     const result = await issueStrategicSigningLink({
       contractId,
