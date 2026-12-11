@@ -32,6 +32,8 @@ import {
   notifyStrategicExecutionComplete,
 } from "./notifications";
 import { resolveAppPublicOrigin } from "@/lib/app-url";
+import { resolveStrategicClientReviewStatusLabel } from "../workspace-presentation";
+import { normalizeStrategicSigningRecipient } from "./recipient";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyDoc = Record<string, any>;
@@ -141,6 +143,11 @@ export async function issueStrategicSigningLink(input: {
     throw new Error(gate.reasons.join(" "));
   }
 
+  const recipient = normalizeStrategicSigningRecipient({
+    recipientName: input.recipientName,
+    recipientEmail: input.recipientEmail,
+  });
+
   const rawToken = generatePublicToken();
   const tokenHash = hashPublicToken(rawToken);
   const base = (input.baseUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(
@@ -164,8 +171,8 @@ export async function issueStrategicSigningLink(input: {
           ? "primal-entities-then-kxd"
           : "client-first",
       }),
-      intendedSignerEmail: input.recipientEmail.trim().toLowerCase(),
-      intendedSignerName: input.recipientName.trim(),
+      intendedSignerEmail: recipient.recipientEmail,
+      intendedSignerName: recipient.recipientName,
     },
   };
   next = appendAudit(next, {
@@ -177,8 +184,8 @@ export async function issueStrategicSigningLink(input: {
   if (process.env.STRATEGIC_SIGNING_SEND_CLIENT_INVITE === "1") {
     next = await notifyStrategicClientSigningInvitation({
       lifecycle: next,
-      recipientEmail: input.recipientEmail,
-      recipientName: input.recipientName,
+      recipientEmail: recipient.recipientEmail,
+      recipientName: recipient.recipientName,
       clientDisplayName: pkg.clientDisplayName,
       agreementVersion: pkg.agreementVersion,
       signingUrl,
@@ -192,8 +199,8 @@ export async function issueStrategicSigningLink(input: {
     id: input.contractId,
     data: {
       status: "sent-for-signature",
-      signerName: input.recipientName,
-      signerEmail: input.recipientEmail,
+      signerName: recipient.recipientName,
+      signerEmail: recipient.recipientEmail,
       signingTokenHash: tokenHash,
       lifecyclePackage: next,
     } as never,
@@ -498,6 +505,7 @@ export async function loadStrategicSigningContext(rawToken: string) {
   const contract = await findContractBySigningToken(rawToken);
   if (!contract) return null;
   const { pkg, lifecycle, clientFacingBody } = await loadStrategicContract(Number(contract.id));
+  const contractStatus = String(contract.status ?? "");
   const multi = isPrimalMultiEntityStrategicPackage(pkg);
   const partySigs = getClientPartySignatures(lifecycle);
   try {
@@ -508,13 +516,17 @@ export async function loadStrategicSigningContext(rawToken: string) {
   if (lifecycle.clientSignature && lifecycle.operatorSignature) {
     return { unavailable: true as const, completed: true as const };
   }
+  const reviewStatusLabel = resolveStrategicClientReviewStatusLabel({
+    pkg,
+    contractStatus,
+  });
   return {
     unavailable: false as const,
     contractId: Number(contract.id),
     title: pkg.title,
     clientDisplayName: pkg.clientDisplayName,
     agreementVersion: pkg.agreementVersion,
-    reviewStatusLabel: pkg.reviewStatusLabel,
+    reviewStatusLabel,
     body: clientFacingBody,
     alreadySigned: Boolean(lifecycle.clientSignature),
     multiEntity: multi,
@@ -529,11 +541,15 @@ export async function loadStrategicSigningContext(rawToken: string) {
 }
 
 export async function renderStrategicDraftPdf(contractId: number): Promise<Buffer> {
-  const { pkg, clientFacingBody } = await loadStrategicContract(contractId);
+  const { contract, pkg, clientFacingBody } = await loadStrategicContract(contractId);
+  const reviewStatusLabel = resolveStrategicClientReviewStatusLabel({
+    pkg,
+    contractStatus: String(contract.status ?? "internal-review"),
+  });
   return renderStrategicMasterAgreementPdf({
     title: pkg.title,
     version: pkg.agreementVersion,
-    reviewStatusLabel: pkg.reviewStatusLabel,
+    reviewStatusLabel,
     clientDisplayName: pkg.clientDisplayName,
     body: clientFacingBody,
     variant: "black-gold",
