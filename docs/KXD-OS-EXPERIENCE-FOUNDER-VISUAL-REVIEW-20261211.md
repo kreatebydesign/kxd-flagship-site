@@ -6,7 +6,7 @@
 |------|--------|
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
-| Commits | `bc76e951` Phase 2 → `a24409c0` Team blockers → *(pending)* founder corrective pass |
+| Commits | `bc76e951` Phase 2 → `a24409c0` Team blockers → `61a4cbda` founder corrective pass |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
@@ -74,7 +74,11 @@ QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-founder-chrome-routes.t
 
 **`verify-founder-chrome-routes` (11 Dec PM):** 8/8 routes HTTP 200, correct header label, `quickActions=0`, sidebar `rgb(12, 11, 10)`, no script-tag console error.
 
-**PNG re-capture:** `KXD_CAPTURE_LABEL=after-founder-corrective-pass` → `storage/perf/experience-certification-20261210/<stamp>/after-founder-corrective-pass/` (48 PNGs when complete). Payroll route may show SQLite notice only (expected pass for chrome, not ledger data).
+**PNG re-capture (after):** `storage/perf/experience-certification-20261210/2026-12-12T00-39-47-173Z/after-founder-corrective-pass/` (48 PNGs) + `manifest.json`.
+
+**Before (Phase 2):** `.../2026-12-11T23-53-53-299Z/after-p0-phase2/`
+
+Automated manifest: **34/48** checks passed. Expected failures: strategic agreement fixture/breadcrumbs locally; Insights desktop DOM still counts hidden intel node; staff-home is not founder chrome. Founder primary routes passed quick-action and header checks.
 
 ## Dependencies (unchanged holds)
 
