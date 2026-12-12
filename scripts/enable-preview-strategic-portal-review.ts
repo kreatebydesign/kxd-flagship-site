@@ -61,7 +61,7 @@ async function main(): Promise<void> {
   assert.ok(Number.isFinite(clientId), `Client ${PRIMAL_CLIENT_SLUG} missing on preview`);
 
   const beforePkg = (await loadStrategicMasterAgreementById(PREVIEW_CERT_CONTRACT_ID, clientId))?.pkg;
-  const hashBefore = beforePkg?.documentHashPreview ?? beforePkg?.documentHash ?? null;
+  const hashBefore = beforePkg?.documentHashPreview ?? null;
 
   const contract = (await payload.findByID({
     collection: "contracts" as never,
@@ -96,7 +96,7 @@ async function main(): Promise<void> {
 
   const after = await loadPortalStrategicMasterAgreement(clientId);
   assert.ok(after, "Portal strategic agreement still unavailable after enable");
-  const hashAfter = after.pkg.documentHashPreview ?? after.pkg.documentHash ?? null;
+  const hashAfter = after.pkg.documentHashPreview ?? null;
   assert.equal(hashBefore, hashAfter, "portalReviewEnabled must not mutate frozen document hash");
 
   console.log(

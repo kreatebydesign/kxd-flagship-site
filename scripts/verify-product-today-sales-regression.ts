@@ -13,6 +13,7 @@ import {
   launchPreviewContext,
   loginPreviewBds,
   loginPreviewOperator,
+  reopenPreviewDeploymentProtection,
 } from "./lib/playwright-preview-session.ts";
 
 const PREVIEW = isPreviewProductCert();
@@ -62,6 +63,7 @@ async function ensureRole(
   if (current.role === role) return;
   await context.clearCookies();
   if (PREVIEW) {
+    await reopenPreviewDeploymentProtection(context);
     if (role === "bds") await loginPreviewBds(context);
     else await loginPreviewOperator(context);
   } else {
@@ -99,6 +101,10 @@ async function main(): Promise<void> {
     previewSession?.context ??
     (await browser.newContext({ viewport: { width: 1440, height: 900 } }));
   const page = await context.newPage();
+  if (PREVIEW) {
+    page.setDefaultNavigationTimeout(120_000);
+    page.setDefaultTimeout(120_000);
+  }
   const session = { role: null as "founder" | "bds" | null };
 
   const outDir = path.join(process.cwd(), "storage/qa/product-regression-latest");

@@ -22,6 +22,7 @@ import {
   launchPreviewContext,
   loginPreviewBds,
   loginPreviewOperator,
+  reopenPreviewDeploymentProtection,
 } from "./lib/playwright-preview-session.ts";
 
 const PREVIEW = isPreviewProductCert();
@@ -304,6 +305,7 @@ async function main(): Promise<void> {
   async function ensureRole(role: CertRole): Promise<void> {
     if (sessionRole === role) return;
     await context.clearCookies();
+    if (PREVIEW) await reopenPreviewDeploymentProtection(context);
     await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" }).catch(() => undefined);
 
     if (role === "portal_client" && cert?.portal.clientUser) {
@@ -346,6 +348,7 @@ async function main(): Promise<void> {
 
     if (role === "portal_public" || role === "admin_login") {
       await context.clearCookies();
+      if (PREVIEW) await reopenPreviewDeploymentProtection(context);
       sessionRole = null;
     } else {
       await ensureRole(role);
@@ -436,6 +439,7 @@ async function main(): Promise<void> {
     for (const vp of VIEWPORTS) {
       if (role === "portal_public" || role === "admin_login") {
         await context.clearCookies();
+        if (PREVIEW) await reopenPreviewDeploymentProtection(context);
       } else {
         await ensureRole(role);
       }

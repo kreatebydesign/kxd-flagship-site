@@ -11,6 +11,7 @@ import {
   launchPreviewContext,
   loginPreviewBds,
   loginPreviewOperator,
+  reopenPreviewDeploymentProtection,
 } from "./lib/playwright-preview-session.ts";
 
 const PREVIEW = isPreviewProductCert();
@@ -114,6 +115,7 @@ async function main(): Promise<void> {
     if (session !== check.role) {
       await context.clearCookies();
       if (PREVIEW) {
+        await reopenPreviewDeploymentProtection(context);
         if (check.role === "bds") await loginPreviewBds(context);
         else await loginPreviewOperator(context);
       } else {

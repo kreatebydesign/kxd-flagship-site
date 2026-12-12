@@ -20,6 +20,21 @@ export function loadPreviewQaUsers(): PreviewUsers {
   return raw.users ?? {};
 }
 
+async function establishPreviewDeploymentProtection(context: BrowserContext): Promise<void> {
+  const share = vercelShareUrl();
+  if (!share) return;
+  const page = await context.newPage();
+  await page.goto(share, { waitUntil: "domcontentloaded", timeout: 120_000 });
+  await page.close();
+}
+
+/** Re-run after `context.clearCookies()` so Vercel deployment protection still allows API login. */
+export async function reopenPreviewDeploymentProtection(
+  context: BrowserContext,
+): Promise<void> {
+  await establishPreviewDeploymentProtection(context);
+}
+
 export async function launchPreviewContext(viewport?: {
   width: number;
   height: number;
@@ -28,12 +43,7 @@ export async function launchPreviewContext(viewport?: {
   const context = await browser.newContext(
     viewport ? { viewport } : { viewport: { width: 1440, height: 900 } },
   );
-  const share = vercelShareUrl();
-  if (share) {
-    const page = await context.newPage();
-    await page.goto(share, { waitUntil: "domcontentloaded", timeout: 120_000 });
-    await page.close();
-  }
+  await establishPreviewDeploymentProtection(context);
   return { browser, context };
 }
 
