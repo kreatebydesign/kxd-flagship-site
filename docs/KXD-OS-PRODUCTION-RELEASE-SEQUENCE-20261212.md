@@ -13,7 +13,7 @@
 
 1. **Freeze production deploy trigger**
    - Pause Vercel auto-production deploy for `main`, or merge with deployment protection / manual promote only.
-   - Record current production deployment ID: `____________` (from Vercel production aliases).
+   - Record current production deployment ID: `dpl_GMusWGieKoBh5WmLyCvzvSNT68Q5` (`main` @ `46e7ced`, READY, rollback candidate).
 
 2. **Database recovery point**
    - Create Neon snapshot on branch `main` (`br-tiny-morning-afqn555m`).
