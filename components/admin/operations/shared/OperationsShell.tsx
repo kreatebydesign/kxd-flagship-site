@@ -139,6 +139,12 @@ export function OperationsShellFrame({
     return () => document.documentElement.classList.remove("kxd-founder-mobile-nav-open");
   }, [mobileNavOpen]);
 
+  useEffect(() => {
+    if (!founderHybrid) return;
+    document.documentElement.classList.add("kxd-founder-hybrid-root");
+    return () => document.documentElement.classList.remove("kxd-founder-hybrid-root");
+  }, [founderHybrid]);
+
   const appClass = [
     "kxd-os-app",
     founderHybrid && mobileNavOpen ? "kxd-os-app--mobile-nav-open" : "",

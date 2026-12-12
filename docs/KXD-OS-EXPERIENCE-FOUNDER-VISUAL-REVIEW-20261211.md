@@ -6,16 +6,14 @@
 |------|--------|
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
-| Founder verdict | **NOT APPROVED** for production (Matt, 11 Dec). Obsidian sidebar direction **approved**. |
-| Commits | through `8c68f529` + consolidated correction *(pending commit)* |
+| Founder verdict | **NOT APPROVED** for production until Matt re-reviews post-P1. Obsidian sidebar direction **approved**. |
+| Commits | `c46b54e5` consolidated nav → **P1 completion commit pending** (`git log -1` after pull) |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
 ## Local login (Matt)
 
-**Database:** Local SQLite only (no `DATABASE_URL` / `DATABASE_URI` in `.env.local`). Shared via symlinks from primary.
-
-**Do not commit or paste passwords.**
+**Database:** Local SQLite only. No production merge or DB mutation from this branch.
 
 ```bash
 cd .worktrees/kxd-os-experience-optimization-20261210
@@ -34,84 +32,71 @@ Sign in: **http://localhost:3014/admin/login**
 | Client workspace | http://localhost:3014/admin/operations/client-command/1 |
 | Strategic agreement | http://localhost:3014/admin/operations/client-command/1/commercial/strategic-agreement/9 |
 | Sales | http://localhost:3014/admin/sales |
-| Finance | http://localhost:3014/admin/operations/accounts |
+| Finance overview | http://localhost:3014/admin/operations/accounts |
+| Money Moves | http://localhost:3014/admin/operations/money-moves |
+| Agreements | http://localhost:3014/admin/operations/commercial-agreements |
 | Payroll | http://localhost:3014/admin/operations/staff/oversight#payroll-review |
 | Team | http://localhost:3014/admin/operations/staff/oversight |
 | Insights | http://localhost:3014/admin/operations/intelligence |
 | Settings | http://localhost:3014/admin/operations/settings |
 
-Founder workspace stays light-locked; **obsidian sidebar** on all persistent founder routes. Theme: Settings or system preference.
+## P1 completion (12 Dec 2026)
 
-## Consolidated correction (Matt directive)
+Coordinated design-system pass from `c46b54e5`:
 
-Shared-system pass addressing recurring defects (not one-off page patches):
+| Area | Delivered |
+|------|-----------|
+| Global DS | Didot/display stack; 22px gold monogram (`KxdOsLogo` exec mark); gold primaries; founder tokens on `html.kxd-founder-hybrid-root` for portaled Work composer; finance notice component |
+| Nav / chrome | Payroll header from hash; Money moves + Agreements headers; Insights duplicate intel removed; Team/Payroll quick actions off; exec logo sizing on Clients and all routes |
+| Finance | Tracked vs verified MRR labels on Overview; `FounderFinanceDataNotice`; Money Moves + Agreements founder heroes; no fabricated reconciliation |
+| Work | Composer gold submit + field styling via founder root hook |
+| Payroll | Dedicated payroll mode styling; SQLite unavailable copy unchanged; no payroll engine changes |
+| Certification | Desktop + mobile capture with money-moves + agreements routes |
 
-| Area | Change |
-|------|--------|
-| Navigation + scroll | Section changes scroll `.kxd-os-app__main` to top; hash-aware Payroll vs Team; Money Moves nav id; finance subnav only when finance context active; removed redundant horizontal finance nav; normalized payroll hash hrefs |
-| Global chrome | 22px monogram; sticky header + scroll padding; gold primaries in hybrid shell; composer founder styling |
-| Today | Coming up row ellipsis / min-width; tighter panels |
-| Work | “Work queue” title (not Today greeting) |
-| Payroll | `#payroll-review` anchor + Payroll hero under Finance when hash active; SQLite notice unchanged |
+**Representative screenshots (local, not in git):**
 
-**Open P1:** Clients portfolio + logo QA, Sales density, Finance subpage heroes + MRR source labels, Create Work fixture QA, mobile pass, Sales PR #152 reconciliation note only.
+`storage/perf/experience-certification-20261210/2026-12-12T01-21-51-968Z/after-p1-completion/`
 
-## Commits (verified)
+Suggested tiles for Matt (no need to re-shot every page):
 
-### `a24409c0` — Team blockers
+- `clients__light__desktop.png`, `finance__light__desktop.png`, `money-moves__light__desktop.png`
+- `payroll__light__desktop.png`, `work__light__desktop.png`, `today__light__desktop.png`
+- `settings__light__mobile.png`, `insights__light__mobile.png`
 
-- React 19 theme boot via `next/script` `beforeInteractive`
-- Obsidian sidebar `!important` under shell polish
-- SQLite payroll guards (`isPayloadPostgresConfigured`) + Team notice
-- Staff oversight in persistent founder chrome
-- `scripts/verify-team-oversight-browser.ts`
-
-### Founder corrective pass (same branch)
-
-Centralized chrome and copy (no payroll engine changes):
-
-| Area | Change |
-|------|--------|
-| Global | Executive header titles from founder rail (Clients, Finance, Insights, Settings, Team); quick-action grid off on all persistent founder routes; gold tokens `#C2AA72` |
-| Today | Time-aware posture; calendar-unavailable vs open-day copy; momentum line does not imply all-clear when signal is thin |
-| Work | Wider desktop column (`72rem`); prominent **Create work** in hero |
-| Finance | Overview hero + horizontal Finance subnav; no quick actions |
-| Insights | Page hero; health-score dependency note; Platform Status card padding/rows; no quick actions |
-| Settings | Dedicated preferences panel; header **Settings**; no quick actions |
-| Team | Unchanged from `a24409c0` + payroll Postgres dependency |
-
-## Authenticated browser certification
+## Verification (automated)
 
 ```bash
-QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-team-oversight-browser.ts
 QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-founder-chrome-routes.ts
+QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-team-oversight-browser.ts
+QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-work-composer-founder.ts
+KXD_CAPTURE_LABEL=after-p1-completion QA_BASE_URL=http://localhost:3014 npx tsx scripts/capture-experience-certification-phase2.ts
 ```
 
-**`verify-founder-chrome-routes` (11 Dec PM):** 8/8 routes HTTP 200, correct header label, `quickActions=0`, sidebar `rgb(12, 11, 10)`, no script-tag console error.
+| Check | Result |
+|-------|--------|
+| `npx tsc --noEmit` | Pass |
+| `npm run build` | Pass (12 Dec 2026) |
+| Founder chrome smoke | 11 routes incl. payroll hash + money-moves + agreements; monogram 22px |
+| Team oversight | Pass (SQLite payroll notice) |
+| Work composer | Pass (gold submit `rgb(194, 170, 114)`) |
+| Certification manifest | **52/56** pass; **4** failures (all strategic-agreement breadcrumbs — local fixture / contract `9` data, not chrome) |
 
-**PNG re-capture (after):** `storage/perf/experience-certification-20261210/2026-12-12T00-39-47-173Z/after-founder-corrective-pass/` (48 PNGs) + `manifest.json`.
+**Minor watch:** intermittent React script-tag console error on payroll route during HMR; logged, not blocking smoke.
 
-**Before (Phase 2):** `.../2026-12-11T23-53-53-299Z/after-p0-phase2/`
+## Remaining genuine blockers (not waived)
 
-Automated manifest: **34/48** checks passed. Expected failures: strategic agreement fixture/breadcrumbs locally; Insights desktop DOM still counts hidden intel node; staff-home is not founder chrome. Founder primary routes passed quick-action and header checks.
+| Blocker | Type | Note |
+|---------|------|------|
+| Strategic agreement fixture | Data / QA | Contract `9` breadcrumbs absent in local DB for certification deep link; fix fixture ID or seed agreement before treating as product defect |
+| Primal $1,200 vs $24k agreement | Commercial ops | Out of scope; see `docs/KXD-OS-EXPERIENCE-QA-DATA-NOTES.md` |
+| Payroll ledger | Integration | Postgres + `chore/payroll-release-20261201`; SQLite shows explicit unavailable state only |
+| Sales PR #152 | Integration | Experience branch does not duplicate; reconcile when merging intelligence workstream |
+| Production approval | Process | Matt sign-off after spot-checking screenshot packet above |
 
-## Dependencies (unchanged holds)
+## Dependencies (holds)
 
-| Item | Note |
-|------|------|
-| Payroll ledger | Postgres + `chore/payroll-release-20261201` integration |
-| Primal $1,200 vs $24k agreement | Reconcile outside this branch — see `docs/KXD-OS-EXPERIENCE-QA-DATA-NOTES.md` |
-| Sales PR #152 | No duplication; experience branch only |
-| Production / merge | After founder sign-off |
-
-## Remaining (P1, not blocking chrome)
-
-1. Sales pipeline density / Research Desk spacing (presentation only, no PR #152 features).
-2. Clients portfolio card hierarchy and health presentation polish.
-3. Money Moves + Agreements pages: Finance subnav + hero parity with Overview.
-4. Mobile spot-check of Finance subnav and Insights grid on Matt’s device.
-5. Typography roll-forward of `experience-composition.css` primitives on legacy markup.
+No production merge, deploy, or payroll worktree changes from this branch.
 
 ## Dev server
 
-`npm run dev -- -p 3014` from experience worktree. Keep running until review completes.
+`npm run dev -- -p 3014` from experience worktree until founder sign-off.

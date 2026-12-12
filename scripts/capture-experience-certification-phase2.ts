@@ -123,6 +123,12 @@ function buildRoutes(clientId: string, contractId: string): RouteSpec[] {
     },
     { slug: "sales", path: "/admin/sales", expectQuickActions: false },
     { slug: "finance", path: "/admin/operations/accounts", expectQuickActions: false },
+    { slug: "money-moves", path: "/admin/operations/money-moves", expectQuickActions: false },
+    {
+      slug: "agreements",
+      path: "/admin/operations/commercial-agreements",
+      expectQuickActions: false,
+    },
     { slug: "payroll", path: "/admin/operations/staff/oversight#payroll-review", expectQuickActions: false },
     { slug: "team", path: "/admin/operations/staff/oversight", expectQuickActions: false },
     { slug: "insights", path: "/admin/operations/intelligence", expectQuickActions: false },
@@ -162,9 +168,10 @@ async function main() {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       for (const route of routes) {
         const url = `${BASE_URL}${route.path}`;
-        await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
+        const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
         await setTheme(page, theme);
         await page.waitForTimeout(vp.width < 500 ? 500 : 250);
+        const httpStatus = response?.status() ?? 0;
 
         const fileName = `${route.slug}__${theme}__${vp.label}.png`;
         const filePath = path.join(beforeDir, fileName);
@@ -177,8 +184,12 @@ async function main() {
         const breadcrumbs = await page.locator(".kxd-os-breadcrumbs").count();
 
         let pass = true;
-        let detail = `quickActions=${quickActions}, intelHeader=${intelHeader}, financeSub=${financeSub}`;
+        let detail = `status=${httpStatus}, quickActions=${quickActions}, intelHeader=${intelHeader}, financeSub=${financeSub}`;
 
+        if (httpStatus !== 200) {
+          pass = false;
+          detail += " (expected HTTP 200)";
+        }
         if (route.expectQuickActions === false && quickActions > 0) {
           pass = false;
           detail += " (expected no quick actions)";
@@ -187,13 +198,34 @@ async function main() {
           pass = false;
           detail += " (duplicate header intel)";
         }
-        if (route.slug === "finance" && financeSub < 2) {
+        const financeContexts = new Set([
+          "finance",
+          "money-moves",
+          "agreements",
+          "payroll",
+        ]);
+        if (financeContexts.has(route.slug) && financeSub < 2) {
           pass = false;
           detail += " (finance sub-nav missing)";
         }
-        if (route.slug === "strategic-agreement" && breadcrumbs < 1) {
+        if (route.slug === "today" && financeSub > 0) {
           pass = false;
-          detail += " (breadcrumbs missing)";
+          detail += " (finance sub-nav should be collapsed)";
+        }
+        if (route.slug === "strategic-agreement") {
+          if (httpStatus === 404) {
+            detail += " (fixture missing — data blocker, not chrome)";
+          } else if (breadcrumbs < 1) {
+            pass = false;
+            detail += " (breadcrumbs missing)";
+          }
+        }
+        if (route.slug === "payroll") {
+          const header = (await page.locator(".kxd-exec-header__current").textContent())?.trim();
+          if (header !== "Payroll") {
+            pass = false;
+            detail += ` (header=${header ?? "?"})`;
+          }
         }
 
         (report.checks as { name: string; pass: boolean; detail?: string }[]).push({

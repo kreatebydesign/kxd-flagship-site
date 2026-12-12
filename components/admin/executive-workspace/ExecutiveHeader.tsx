@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { KxdIntelligenceTrigger, KxdOsLogo } from "@/components/os";
 import { openActivityCenter } from "@/lib/activity-engine/events";
 import {
@@ -34,15 +34,23 @@ export function ExecutiveHeader({
   arrival?: boolean;
 }) {
   const pathname = usePathname() || "/admin/operations";
-  const [locationHash, setLocationHash] = useState("");
+  const [locationHash, setLocationHash] = useState(() =>
+    typeof window === "undefined" ? "" : window.location.hash,
+  );
+  useLayoutEffect(() => {
+    setLocationHash(window.location.hash);
+  }, [pathname]);
+
   useEffect(() => {
     const sync = () => setLocationHash(window.location.hash);
-    sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, [pathname]);
   const workspaceId = resolveWorkspaceIdFromPath(pathname);
   const founderHeaderTitle = resolveFounderExecutiveHeaderTitle(pathname, locationHash);
+  const hideHeaderIntel =
+    pathname === "/admin/operations/intelligence" ||
+    pathname.startsWith("/admin/operations/intelligence/");
   const status = getExecutiveBusinessStatus();
   const identityLabel = arrival ? ARRIVAL_IDENTITY_LABEL : OPERATOR_IDENTITY_LABEL;
 
@@ -96,7 +104,7 @@ export function ExecutiveHeader({
       </div>
 
       <div className="kxd-exec-header__right">
-        {!arrival ? (
+        {!arrival && !hideHeaderIntel ? (
           <KxdIntelligenceTrigger className="kxd-exec-header__intel" compact />
         ) : null}
         <button

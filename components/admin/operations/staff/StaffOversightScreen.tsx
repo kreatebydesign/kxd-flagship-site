@@ -335,7 +335,9 @@ export function StaffOversightScreen({
   const [respOwnerId, setRespOwnerId] = useState<string>(String(firstMemberId));
   const [respCadence, setRespCadence] = useState("weekdays");
   const [respApproval, setRespApproval] = useState(false);
-  const [locationHash, setLocationHash] = useState("");
+  const [locationHash, setLocationHash] = useState(() =>
+    typeof window === "undefined" ? "" : window.location.hash,
+  );
 
   useEffect(() => {
     const sync = () => setLocationHash(window.location.hash);
@@ -454,11 +456,12 @@ export function StaffOversightScreen({
   }
 
   return (
-    <OperationsShell activeId={shellActiveId}>
+    <OperationsShell activeId={shellActiveId} showQuickActions={false}>
       <KxdPage
         className={[
           "kxd-os-page--ops kxd-os-page--staff",
           FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-team" : "",
+          payrollReview ? "kxd-founder-payroll-mode" : "",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -512,7 +515,7 @@ export function StaffOversightScreen({
           </section>
         ) : null}
 
-        <section aria-label="Team members">
+        <section aria-label="Team members" className="kxd-founder-team-operations">
           <OpsSectionHead label="Team members" count={data.members.length} />
           <OpsCard>
             {data.members.length === 0 ? (

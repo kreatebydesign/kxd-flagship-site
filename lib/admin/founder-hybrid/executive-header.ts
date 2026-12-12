@@ -3,7 +3,10 @@ import {
   FOUNDER_PRIMARY_NAV,
   FOUNDER_SETTINGS_HREFS,
 } from "@/lib/admin/founder-hybrid/nav";
-import { resolveFounderActiveNavId } from "@/lib/admin/founder-hybrid/navigation";
+import {
+  isFounderPayrollReviewHash,
+  resolveFounderActiveNavId,
+} from "@/lib/admin/founder-hybrid/navigation";
 
 /**
  * Founder hybrid center header title (replaces generic "Intelligence" on operations routes).
@@ -14,10 +17,17 @@ export function resolveFounderExecutiveHeaderTitle(
 ): string | null {
   if (!FOUNDER_HYBRID_SHELL_ENABLED) return null;
 
+  if (
+    pathname.startsWith("/admin/operations/staff/oversight") &&
+    isFounderPayrollReviewHash(hash)
+  ) {
+    return "Payroll";
+  }
+
   const activeId = resolveFounderActiveNavId(pathname, hash);
   if (activeId === "staff-payroll") return "Payroll";
-  if (activeId === "money-moves") return "Finance";
-  if (activeId === "commercial-agreements") return "Finance";
+  if (activeId === "money-moves") return "Money moves";
+  if (activeId === "commercial-agreements") return "Agreements";
   if (activeId === "accounts") return "Finance";
 
   if (pathname.startsWith("/admin/operations/client-command/")) {
