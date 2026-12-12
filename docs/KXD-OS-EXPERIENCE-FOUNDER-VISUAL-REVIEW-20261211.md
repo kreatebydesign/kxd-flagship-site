@@ -6,7 +6,8 @@
 |------|--------|
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
-| Commits | `bc76e951` Phase 2 → `a24409c0` Team blockers → `61a4cbda` founder corrective pass |
+| Founder verdict | **NOT APPROVED** for production (Matt, 11 Dec). Obsidian sidebar direction **approved**. |
+| Commits | through `8c68f529` + consolidated correction *(pending commit)* |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
@@ -40,6 +41,20 @@ Sign in: **http://localhost:3014/admin/login**
 | Settings | http://localhost:3014/admin/operations/settings |
 
 Founder workspace stays light-locked; **obsidian sidebar** on all persistent founder routes. Theme: Settings or system preference.
+
+## Consolidated correction (Matt directive)
+
+Shared-system pass addressing recurring defects (not one-off page patches):
+
+| Area | Change |
+|------|--------|
+| Navigation + scroll | Section changes scroll `.kxd-os-app__main` to top; hash-aware Payroll vs Team; Money Moves nav id; finance subnav only when finance context active; removed redundant horizontal finance nav; normalized payroll hash hrefs |
+| Global chrome | 22px monogram; sticky header + scroll padding; gold primaries in hybrid shell; composer founder styling |
+| Today | Coming up row ellipsis / min-width; tighter panels |
+| Work | “Work queue” title (not Today greeting) |
+| Payroll | `#payroll-review` anchor + Payroll hero under Finance when hash active; SQLite notice unchanged |
+
+**Open P1:** Clients portfolio + logo QA, Sales density, Finance subpage heroes + MRR source labels, Create Work fixture QA, mobile pass, Sales PR #152 reconciliation note only.
 
 ## Commits (verified)
 

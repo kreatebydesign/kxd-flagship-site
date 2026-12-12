@@ -104,7 +104,10 @@ function resolveFounderPrimaryNavId(pathname: string): OperationsNavId | null {
       const nested = pathname.startsWith(`${nav.href}/`);
       if (!exact && !nested) continue;
       if (!match || nav.href.length > match.href.length) {
-        match = { href: nav.href, id: primaryId };
+        match = {
+          href: nav.href,
+          id: FOUNDER_HYBRID_SHELL_ENABLED ? nav.id : primaryId,
+        };
       }
     }
   }

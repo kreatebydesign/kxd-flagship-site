@@ -10,9 +10,12 @@ import {
   FOUNDER_PRIMARY_NAV,
   FOUNDER_SETTINGS_HREFS,
   getFounderAdvancedNavGroups,
-  isFounderFinanceSectionActive,
   isFounderPrimaryNavActive,
 } from "@/lib/admin/founder-hybrid/nav";
+import {
+  isFounderPayrollReviewHash,
+  shouldExpandFounderFinanceSubnav,
+} from "@/lib/admin/founder-hybrid/navigation";
 
 export interface FounderHybridSidebarNavProps {
   activeId: OperationsNavId;
@@ -41,7 +44,7 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
           {FOUNDER_PRIMARY_NAV.map((item) => {
             const isActive = isFounderPrimaryNavActive(activeId, item);
             const showFinanceSub = item.id === "accounts";
-            const financeOpen = showFinanceSub && isFounderFinanceSectionActive(activeId);
+            const financeOpen = showFinanceSub && shouldExpandFounderFinanceSubnav(activeId);
             return (
               <li key={item.id} className={showFinanceSub ? "kxd-founder-sidebar__item--finance" : undefined}>
                 <OperatorNavLink
@@ -56,7 +59,7 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
                 >
                   {item.label}
                 </OperatorNavLink>
-                {showFinanceSub ? (
+                {showFinanceSub && financeOpen ? (
                   <ul
                     className={[
                       "kxd-founder-sidebar__sub",
@@ -71,7 +74,7 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
                         activeId === sub.id ||
                         (sub.id === "staff-payroll" &&
                           pathname.startsWith("/admin/operations/staff/oversight") &&
-                          locationHash === "#payroll-review");
+                          isFounderPayrollReviewHash(locationHash));
                       return (
                         <li key={sub.id}>
                           <OperatorNavLink

@@ -220,9 +220,11 @@ export function WorkPlanningClient({
             <header className="kxd-os-work-engine__hero kxd-founder-work__hero">
               <div className="kxd-founder-work__hero-main">
                 <p className="kxd-founder-today__eyebrow">Work</p>
-                <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">{greeting}</h1>
+                <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">Work queue</h1>
                 <p className="kxd-os-work-engine__lede kxd-founder-work__lede">
-                  {dateDisplay}. Plan the day. Move what matters. Leave the rest.
+                  {embeddedInFounderChrome
+                    ? `${dateDisplay}. Plan execution, filters, and what moves next.`
+                    : `${greeting} ${dateDisplay}. Plan the day. Move what matters.`}
                 </p>
                 <p className="kxd-os-work-engine__stats">{statsLine}</p>
               </div>

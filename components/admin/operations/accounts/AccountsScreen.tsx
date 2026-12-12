@@ -14,7 +14,6 @@ import {
   KxdTableRow,
   type KxdBadgeVariant,
 } from "@/components/os";
-import { FounderFinanceSubnav } from "@/components/admin/founder-hybrid/FounderFinanceSubnav";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
@@ -155,7 +154,6 @@ export function AccountsScreen({
           .filter(Boolean)
           .join(" ")}
       >
-        {FOUNDER_HYBRID_SHELL_ENABLED ? <FounderFinanceSubnav activeId="accounts" /> : null}
         <OperationsPageHero
           eyebrow={FOUNDER_HYBRID_SHELL_ENABLED ? "Finance" : "KXD OS · Strategic Account Intelligence"}
           title={FOUNDER_HYBRID_SHELL_ENABLED ? "Overview" : "Account Intelligence"}

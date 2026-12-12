@@ -27,6 +27,7 @@ const ROUTES: Array<{ path: string; header: string; statusMax?: number }> = [
   { path: "/admin/operations/clients", header: "Clients" },
   { path: "/admin/sales", header: "Sales" },
   { path: "/admin/operations/accounts", header: "Finance" },
+  { path: "/admin/operations/money-moves", header: "Finance" },
   { path: "/admin/operations/intelligence", header: "Insights" },
   { path: "/admin/operations/settings", header: "Settings" },
   { path: "/admin/operations/staff/oversight", header: "Team" },

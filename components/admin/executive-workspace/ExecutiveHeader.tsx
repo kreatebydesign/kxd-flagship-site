@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { KxdIntelligenceTrigger, KxdOsLogo } from "@/components/os";
 import { openActivityCenter } from "@/lib/activity-engine/events";
 import {
@@ -33,8 +34,15 @@ export function ExecutiveHeader({
   arrival?: boolean;
 }) {
   const pathname = usePathname() || "/admin/operations";
+  const [locationHash, setLocationHash] = useState("");
+  useEffect(() => {
+    const sync = () => setLocationHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
   const workspaceId = resolveWorkspaceIdFromPath(pathname);
-  const founderHeaderTitle = resolveFounderExecutiveHeaderTitle(pathname);
+  const founderHeaderTitle = resolveFounderExecutiveHeaderTitle(pathname, locationHash);
   const status = getExecutiveBusinessStatus();
   const identityLabel = arrival ? ARRIVAL_IDENTITY_LABEL : OPERATOR_IDENTITY_LABEL;
 
@@ -45,7 +53,7 @@ export function ExecutiveHeader({
       data-experience={arrival ? "held" : undefined}
     >
       <div className="kxd-exec-header__left">
-        <KxdOsLogo height={18} className="kxd-exec-header__brand" />
+        <KxdOsLogo height={22} className="kxd-exec-header__brand" />
         <nav
           className="kxd-exec-header__workspaces"
           aria-label="Workspaces"

@@ -438,6 +438,7 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.875rem;
+  align-items: start;
 }
 
 .kxd-founder-panel--span {
@@ -454,9 +455,11 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
   background: var(--kxd-founder-surface);
   border: 1px solid var(--kxd-founder-border);
   border-radius: 8px;
-  min-height: 12rem;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kxd-founder-panel__head {
@@ -539,7 +542,7 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
 
 .kxd-founder-schedule__row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 5rem);
   gap: 0.5rem;
   align-items: baseline;
   padding: 0.4rem 0.35rem;
@@ -547,6 +550,7 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
   text-decoration: none;
   color: var(--kxd-founder-text);
   border-radius: 4px;
+  min-width: 0;
 }
 
 .kxd-founder-schedule__row:hover {
@@ -558,10 +562,21 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
   color: var(--kxd-founder-text-muted);
 }
 
+.kxd-founder-schedule__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .kxd-founder-schedule__meta {
   font-size: 0.6875rem;
   color: var(--kxd-founder-text-muted);
   text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .kxd-founder-today__footer {
@@ -1706,4 +1721,64 @@ html.kxd-founder-mobile-nav-open {
     justify-content: space-between;
     width: 100%;
   }
+}
+
+/* Workspace scroll + sticky header clearance */
+
+.kxd-founder-hybrid .kxd-os-app {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.kxd-founder-hybrid .kxd-os-app__main {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 1rem;
+}
+
+.kxd-founder-hybrid .kxd-exec-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__brand {
+  display: inline-flex;
+  align-items: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__brand img,
+.kxd-founder-hybrid .kxd-exec-header__brand svg {
+  max-height: 22px;
+  width: auto;
+  display: block;
+}
+
+.kxd-founder-hybrid .kxd-founder-clients__header {
+  overflow: visible;
+}
+
+/* Create Work composer — founder gold, not default blue */
+
+.kxd-founder-hybrid .kxd-os-work-composer__footer .kxd-os-btn--primary {
+  background: var(--kxd-founder-gold);
+  border-color: color-mix(in srgb, var(--kxd-founder-gold) 55%, #141312);
+  color: #141312;
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer {
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer__title,
+.kxd-founder-hybrid .kxd-os-work-composer__description,
+.kxd-founder-hybrid .kxd-os-work-composer select,
+.kxd-founder-hybrid .kxd-os-work-composer input:not([type="checkbox"]) {
+  border-color: var(--kxd-founder-border);
+  background: #ffffff;
+  color: var(--kxd-founder-text);
 }
