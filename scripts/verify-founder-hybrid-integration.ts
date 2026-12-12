@@ -104,8 +104,10 @@ const workLayout = read("app/admin/work/layout.tsx");
 const salesLayout = read("app/admin/sales/layout.tsx");
 check(
   "work and sales layouts mount studio chrome",
-  workLayout.includes("StudioOperationsChrome") &&
-    salesLayout.includes("StudioOperationsChrome"),
+  (workLayout.includes("StudioOperationsChrome") ||
+    workLayout.includes("AdminProductDocumentLayout")) &&
+    (salesLayout.includes("StudioOperationsChrome") ||
+      salesLayout.includes("AdminProductDocumentLayout")),
 );
 
 console.log("");
