@@ -7,7 +7,7 @@
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
 | Founder verdict | **NOT APPROVED** for production until Matt re-reviews post-P1. Obsidian sidebar direction **approved**. |
-| Commits | `c27b9893` P1 → **scroll correction commit pending** |
+| Commits | `c27b9893` P1 → `c29314e0` scroll restoration |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
