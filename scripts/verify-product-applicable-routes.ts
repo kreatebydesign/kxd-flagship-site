@@ -32,7 +32,25 @@ const BASE = PREVIEW
 const COVERAGE = path.join(process.cwd(), "docs/generated/product-route-coverage.json");
 const OUT_DIR = path.join(process.cwd(), "storage/qa/product-route-certification");
 const NAV_TIMEOUT_MS = Number(process.env.KXD_PRODUCT_ROUTE_NAV_MS ?? "45_000");
+const ROUTE_DEADLINE_MS = Number(
+  process.env.KXD_PRODUCT_ROUTE_DEADLINE_MS ?? String(NAV_TIMEOUT_MS * 3),
+);
 const PORTAL_CATCHALL_PROBE = "/portal/__product-cert-unmatched-path__";
+
+async function withRouteDeadline<T>(promise: Promise<T>, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error(`route deadline exceeded (${ROUTE_DEADLINE_MS}ms): ${label}`)),
+      ROUTE_DEADLINE_MS,
+    );
+  });
+  try {
+    return await Promise.race([promise, timeout]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 type RouteRow = {
   path: string;
@@ -339,10 +357,32 @@ async function main(): Promise<void> {
     });
   }
 
+  if (PREVIEW) {
+    console.log(
+      `Preview route cert: ${desktopRoutes.length} desktop routes (manifest portal users are SQLite-isolated; client/partner sessions skipped).`,
+    );
+  }
+
   for (const row of desktopRoutes) {
     const role = roleForRoute(row);
     if (role === "excluded") {
       results.push({ path: row.path, resolved: row.resolved, status: "skipped", reason: "excluded" });
+      continue;
+    }
+
+    if (
+      PREVIEW &&
+      (role === "portal_client" || role === "portal_partner")
+    ) {
+      results.push({
+        path: row.path,
+        resolved: row.resolved,
+        role,
+        status: "skipped",
+        reason: "preview-portal-manifest-isolated",
+        detail: "Portal session routes use SQLite cert manifest; covered by preview staff-doc / portal-auth cert.",
+        viewport: "desktop",
+      });
       continue;
     }
 
@@ -356,9 +396,13 @@ async function main(): Promise<void> {
 
     let status = "pass";
     let detail = "";
+    const routeStartedAt = Date.now();
     try {
       process.stdout.write(`desktop ${row.path} → ${row.resolved} (${role})\n`);
-      const res = await gotoCertPath(page, `${BASE}${row.resolved}`, role, ensureRole);
+      const res = await withRouteDeadline(
+        gotoCertPath(page, `${BASE}${row.resolved}`, role, ensureRole),
+        row.resolved,
+      );
       const code = res?.status() ?? 0;
       const http = classifyHttpResult(code, role, row, {
         expectNotFound: row.expectNotFound,
@@ -422,6 +466,8 @@ async function main(): Promise<void> {
       status = "fail";
       detail = e instanceof Error ? e.message : String(e);
     }
+    const routeMs = Date.now() - routeStartedAt;
+    process.stdout.write(`  done ${status} ${routeMs}ms${detail ? ` — ${detail}` : ""}\n`);
     results.push({
       path: row.path,
       resolved: row.resolved,
@@ -429,6 +475,7 @@ async function main(): Promise<void> {
       status,
       detail,
       viewport: "desktop",
+      durationMs: routeMs,
     });
   }
 
@@ -436,6 +483,7 @@ async function main(): Promise<void> {
   for (const row of archSamples) {
     const role = roleForRoute(row);
     if (role === "excluded") continue;
+    if (PREVIEW && (role === "portal_client" || role === "portal_partner")) continue;
     for (const vp of VIEWPORTS) {
       if (role === "portal_public" || role === "admin_login") {
         await context.clearCookies();

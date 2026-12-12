@@ -6,14 +6,23 @@
 
 - Successor integration SHA certified on preview (`dpl_*` @ merge candidate).
 - Founder authorization for production.
-- Documented production rollback deployment ID (current production Vercel deployment before promote).
+- Documented production rollback deployment ID (current live KXD production before promote).
 - Neon snapshot / PITR recovery point on `kxd-flagship-db` **main** immediately before migrations.
+
+## Production baseline (12 Dec 2026)
+
+| System | SHA | Vercel deployment |
+|--------|-----|-------------------|
+| **KXD OS (live production)** | `721446dd` | `dpl_2w6UBFyyDqjrZjSAxybPCYPkE3rU` |
+| **Primal (released separately)** | `84a6564` | `dpl_4WbAVR9bjyTZFEPypjTsksqtoZ1c` |
+
+Contract **9** on production main already has `portalReviewEnabled: true` (read-only verified). Do not run production portal-enable scripts during this release.
 
 ## Sequence (single coordinated release)
 
 1. **Freeze production deploy trigger**
    - Pause Vercel auto-production deploy for `main`, or merge with deployment protection / manual promote only.
-   - Record current production deployment ID: `dpl_GMusWGieKoBh5WmLyCvzvSNT68Q5` (`main` @ `46e7ced`, READY, rollback candidate).
+   - Record current production deployment ID: `dpl_2w6UBFyyDqjrZjSAxybPCYPkE3rU` (`721446dd`, READY).
 
 2. **Database recovery point**
    - Create Neon snapshot on branch `main` (`br-tiny-morning-afqn555m`).
@@ -28,17 +37,11 @@
    - Verify `payload_migrations` rows and `sales_leads` columns (`location`, `internal_priority`, `founder_meeting_state`, `proposal_readiness`).
    - Run read-only privacy scripts against production config if available.
 
-4. **Primal contract 9 — portal visibility only**
-   - Run `scripts/enable-production-strategic-portal-review.ts` (founder-gated).
-   - Mutates **only** `portalReviewEnabled: true` on contract **9**.
-   - Verify frozen hash, signing link, recipient, signatures, payment terms unchanged.
-   - Ensure `PRIMAL_KXD_PORTAL_EXCHANGE_SECRET` and portal auth env vars are set.
-
-5. **Merge integration PR to `main`**
+4. **Merge integration PR to `main`**
    - Merge #156 (or successor) **after** migrations succeed.
-   - Trigger **one** production Vercel deployment from `main`.
+   - Trigger **one** production Vercel deployment from `main**.
 
-6. **Post-release smoke (production)**
+5. **Post-release smoke (production)**
    - Staff document template POST (operator).
    - `/admin/sales` 200 (founder).
    - Staff sales routes (BDS).
@@ -51,7 +54,7 @@
 |------|--------|
 | App | Redeploy prior production Vercel deployment ID from step 1. |
 | DB | Migrations are additive; **do not** restore full DB unless catastrophic schema failure. Forward-fix preferred. |
-| Primal | Revert `portalReviewEnabled` only via controlled script if required; never revert hash/signing state without counsel. |
+| Primal | Independent Primal deployment (`84a6564`); roll back via its deployment ID if needed. |
 
 ## Explicitly not in default rollback
 

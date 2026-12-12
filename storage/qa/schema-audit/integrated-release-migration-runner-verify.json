@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-12-12T13:43:02.401Z",
+  "runner": "npm run migrate:production",
+  "salesLeadsBefore": 45,
+  "salesLeadsAfter": 45,
+  "sampleLeadIdsBefore": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "migrationsBefore": [],
+  "migrationsAfter": [
+    "20261203_sales_intelligence_s2_s3_radar",
+    "20261205_sales_stage_b_c_closure",
+    "20261209_sales_prospect_suppressions",
+    "20261212_sales_leads_intelligence_qualification_fields"
+  ],
+  "salesLeadsColumnsPresent": [
+    "founder_meeting_state",
+    "internal_priority",
+    "location",
+    "proposal_readiness"
+  ],
+  "recordsPreserved": true,
+  "pass": true
+}
