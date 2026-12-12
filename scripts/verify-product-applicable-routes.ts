@@ -443,14 +443,20 @@ async function main(): Promise<void> {
       }
 
       if (status === "pass" && role !== "admin_login") {
-        const layout = await page.evaluate(() => ({
-          product: document.documentElement.classList.contains("kxd-product-experience"),
-          portal: document.documentElement.classList.contains("kxd-product-family-portal"),
-          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        }));
+        const layout = await page.evaluate(() => {
+          const root = document.documentElement;
+          if (!root) return { product: false, portal: false, overflow: 0 };
+          return {
+            product: root.classList.contains("kxd-product-experience"),
+            portal: root.classList.contains("kxd-product-family-portal"),
+            hybrid: root.classList.contains("kxd-founder-hybrid-root"),
+            overflow: root.scrollWidth - root.clientWidth,
+          };
+        });
         if (
           !layout.product &&
           !layout.portal &&
+          !layout.hybrid &&
           row.zone !== "transactional" &&
           row.zone !== "client-portal"
         ) {

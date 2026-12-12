@@ -61,10 +61,14 @@ async function main(): Promise<void> {
   delete process.env.PAYLOAD_SQLITE_PATH;
   process.env.KXD_CONFIRM_PRODUCTION_MIGRATE = "1";
 
-  process.env.KXD_SERVER_ONLY_SHIM = "1";
-  process.env.NODE_ENV = "production";
-  process.env.PAYLOAD_MIGRATING = "true";
-  process.env.CI = "true";
+  const migrateEnv = {
+    ...process.env,
+    KXD_SERVER_ONLY_SHIM: "1",
+    NODE_ENV: "production",
+    PAYLOAD_MIGRATING: "true",
+    CI: "true",
+    NODE_OPTIONS: "--no-deprecation",
+  };
   const migrate = spawnSync(
     "node",
     [
@@ -77,7 +81,7 @@ async function main(): Promise<void> {
     ],
     {
       cwd: process.cwd(),
-      env: { ...process.env, NODE_OPTIONS: "--no-deprecation" },
+      env: migrateEnv,
       stdio: ["pipe", "inherit", "inherit"],
       shell: false,
       input: "y\n",
