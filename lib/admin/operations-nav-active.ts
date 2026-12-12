@@ -57,7 +57,12 @@ export function isStudioPersistentChromeRoute(pathname: string): boolean {
  */
 export function isFounderPersistentChromeRoute(pathname: string): boolean {
   if (!FOUNDER_HYBRID_SHELL_ENABLED) return false;
-  if (pathname.startsWith("/admin/operations/staff")) return false;
+  if (
+    pathname.startsWith("/admin/operations/staff") &&
+    !pathname.startsWith("/admin/operations/staff/oversight")
+  ) {
+    return false;
+  }
   if (isStudioRitualRoute(pathname)) return false;
 
   if (pathname.startsWith("/admin/operations/")) return true;

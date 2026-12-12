@@ -1,14 +1,18 @@
 /**
  * Flash-prevention boot script for authenticated KXD OS / portal html shells.
- * Must run before paint; keeps preference device-local (cookie + localStorage).
+ * React 19 rejects raw `<script>` in client-rendered layout trees — use next/script.
  */
+import Script from "next/script";
+import { THEME_BOOT_SCRIPT } from "@/lib/shell/theme";
+
 export function ThemeBootScript() {
   return (
-    <script
+    <Script
       id="kxd-theme-boot"
-      dangerouslySetInnerHTML={{
-        __html: `(function(){try{var k="kxd-theme";var c="kxd-theme";var pref="system";var m=document.cookie.match(new RegExp("(?:^|; )"+c+"=([^;]*)"));if(m){try{pref=decodeURIComponent(m[1]);}catch(e){}}try{var ls=localStorage.getItem(k);if(ls==="light"||ls==="dark"||ls==="system")pref=ls;}catch(e){}if(pref!=="light"&&pref!=="dark"&&pref!=="system")pref="system";var resolved=pref==="system"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):pref;document.documentElement.setAttribute("data-theme",resolved);document.documentElement.style.colorScheme=resolved;}catch(e){}})();`,
-      }}
+      strategy="beforeInteractive"
+      dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }}
     />
   );
 }
+
+export { THEME_BOOT_SCRIPT };

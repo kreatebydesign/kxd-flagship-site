@@ -29,10 +29,9 @@ export default async function WorkEngineLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <ThemeBootScript />
-      </head>
+      <head />
       <body className="antialiased">
+        <ThemeBootScript />
         <StudioOperationsChrome>{children}</StudioOperationsChrome>
       </body>
     </html>

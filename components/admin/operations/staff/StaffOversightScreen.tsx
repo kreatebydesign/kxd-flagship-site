@@ -458,6 +458,11 @@ export function StaffOversightScreen({
             onMessage={setMessage}
             onError={setError}
           />
+        ) : canReviewPayroll ? (
+          <p className="kxd-os-prose--support" role="status" style={{ marginBottom: "1.25rem" }}>
+            Payroll ledger is not available in local SQLite review. Team oversight below is fully
+            usable. Connect Postgres payroll for live payroll panels (payroll release integration).
+          </p>
         ) : null}
 
         <section aria-label="Team members">

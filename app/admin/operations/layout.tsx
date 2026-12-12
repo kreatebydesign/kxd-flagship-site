@@ -45,10 +45,9 @@ export default async function OperationsLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <ThemeBootScript />
-      </head>
+      <head />
       <body className="antialiased">
+        <ThemeBootScript />
         {children}
       </body>
     </html>

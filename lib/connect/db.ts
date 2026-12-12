@@ -7,6 +7,13 @@
 
 import "server-only";
 
+/** Matches payload.config.ts: Postgres only when DATABASE_URI/URL is set. */
+export function isPayloadPostgresConfigured(): boolean {
+  return Boolean(
+    process.env.DATABASE_URI?.trim() || process.env.DATABASE_URL?.trim(),
+  );
+}
+
 export type ConnectPgExecutable = {
   execute: (query: unknown) => Promise<unknown>;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -32,6 +39,9 @@ export function canUseConnectPostgres(payload: {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   db?: any;
 }): boolean {
+  if (!isPayloadPostgresConfigured()) {
+    return false;
+  }
   return getConnectPostgresExecutor(payload) != null;
 }
 

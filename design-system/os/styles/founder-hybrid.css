@@ -74,6 +74,11 @@ html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
   padding: 1.25rem 0.875rem 1rem;
 }
 
+/* kxd-os.css shell polish sets sidebar surface with !important — keep obsidian founder rail */
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar {
+  background: var(--kxd-founder-sidebar-bg) !important;
+}
+
 .kxd-founder-hybrid .kxd-os-app__main {
   background: var(--kxd-founder-workspace-bg);
 }
