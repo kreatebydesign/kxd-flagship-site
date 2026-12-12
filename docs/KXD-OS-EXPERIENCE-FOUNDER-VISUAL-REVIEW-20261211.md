@@ -6,8 +6,9 @@
 |------|--------|
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
-| Founder verdict | **NOT APPROVED** for production until Matt re-reviews post-P1. Obsidian sidebar direction **approved**. |
-| Commits | `c27b9893` P1 → `c29314e0` scroll restoration |
+| Founder verdict | **APPROVED for release preparation** (12 Dec 2026). P1 direction + automated certification accepted. **Local manual visual review waived**; final visual acceptance **in production** after integration promote. Obsidian sidebar direction **approved**. |
+| Commits | `c27b9893` P1 → `c29314e0` scroll → `8c5daf45` evidence doc |
+| Integration | See `docs/KXD-OS-EXPERIENCE-INTEGRATION-READINESS.md` |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
@@ -98,24 +99,24 @@ KXD_CAPTURE_LABEL=after-p1-completion QA_BASE_URL=http://localhost:3014 npx tsx 
 | Founder chrome smoke | 11 routes incl. payroll hash + money-moves + agreements; monogram 22px |
 | Team oversight | Pass (SQLite payroll notice) |
 | Work composer | Pass (gold submit `rgb(194, 170, 114)`) |
-| Certification manifest | **52/56** pass; **4** failures (all strategic-agreement breadcrumbs — local fixture / contract `9` data, not chrome) |
+| Certification manifest | **56/56** after scroll + fixture resolve (`after-scroll-correction`; contract **1** in `.payload/experience-qa-fixtures.json`) |
 
 **Minor watch:** intermittent React script-tag console error on payroll route during HMR; logged, not blocking smoke.
 
-## Remaining genuine blockers (not waived)
+## Release preparation (not product blockers)
 
-| Blocker | Type | Note |
-|---------|------|------|
-| Strategic agreement fixture | Data / QA | Contract `9` breadcrumbs absent in local DB for certification deep link; fix fixture ID or seed agreement before treating as product defect |
+| Item | Type | Note |
+|------|------|------|
+| Integration merge | Engineering | 8 predicted conflicts with Sales PR **#152**; main merges clean; see integration readiness doc |
+| Staff document auth | Security | PR **#155** merges clean into experience; ship to main before or with integration window |
 | Primal $1,200 vs $24k agreement | Commercial ops | Out of scope; see `docs/KXD-OS-EXPERIENCE-QA-DATA-NOTES.md` |
-| Payroll ledger | Integration | Postgres + `chore/payroll-release-20261201`; SQLite shows explicit unavailable state only |
-| Sales PR #152 | Integration | Experience branch does not duplicate; reconcile when merging intelligence workstream |
-| Production approval | Process | Matt sign-off after spot-checking screenshot packet above |
+| Payroll ledger | Capability | Postgres + `chore/payroll-release-20261201`; experience UI is presentation + SQLite guards only |
+| Production visual | Process | Matt sign-off on **production** after integrated promote (local review waived) |
 
 ## Dependencies (holds)
 
-No production merge, deploy, or payroll worktree changes from this branch.
+No **independent** production deploy of this branch alone. No payroll engine or production DB mutations from experience workstream.
 
 ## Dev server
 
-`npm run dev -- -p 3014` from experience worktree until founder sign-off.
+`npm run dev -- -p 3014` from experience worktree optional for integration spot-checks; not required for waived local visual review.
