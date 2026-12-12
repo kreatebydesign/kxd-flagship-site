@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLinkStatus } from "next/link";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
+import { normalizeFounderNavHref } from "@/lib/admin/founder-hybrid/navigation";
 
 function NavPendingAck() {
   const { pending } = useLinkStatus();
@@ -26,6 +27,9 @@ export function OperatorNavLink({
   href,
   ...rest
 }: OperatorNavLinkProps) {
+  const resolvedHref =
+    typeof href === "string" ? normalizeFounderNavHref(href) : href;
+
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
     if (event.defaultPrevented) return;
@@ -33,14 +37,14 @@ export function OperatorNavLink({
       return;
     }
     if (!onSoftNavigate) return;
-    const nextHref = typeof href === "string" ? href : String(href);
+    const nextHref = typeof resolvedHref === "string" ? resolvedHref : String(resolvedHref);
     if (onSoftNavigate(nextHref)) {
       event.preventDefault();
     }
   };
 
   return (
-    <Link href={href} className={className} onClick={handleClick} prefetch {...rest}>
+    <Link href={resolvedHref} className={className} onClick={handleClick} prefetch {...rest}>
       <NavPendingAck />
       {children}
     </Link>

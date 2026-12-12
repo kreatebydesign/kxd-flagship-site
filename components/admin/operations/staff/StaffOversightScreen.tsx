@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
+import {
+  FOUNDER_PAYROLL_SECTION_ID,
+  isFounderPayrollReviewHash,
+  resolveFounderActiveNavId,
+} from "@/lib/admin/founder-hybrid/navigation";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import {
@@ -329,6 +335,28 @@ export function StaffOversightScreen({
   const [respOwnerId, setRespOwnerId] = useState<string>(String(firstMemberId));
   const [respCadence, setRespCadence] = useState("weekdays");
   const [respApproval, setRespApproval] = useState(false);
+  const [locationHash, setLocationHash] = useState(() =>
+    typeof window === "undefined" ? "" : window.location.hash,
+  );
+
+  useEffect(() => {
+    const sync = () => setLocationHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  const payrollReview =
+    FOUNDER_HYBRID_SHELL_ENABLED &&
+    canReviewPayroll &&
+    isFounderPayrollReviewHash(locationHash);
+
+  const shellActiveId = useMemo(() => {
+    if (FOUNDER_HYBRID_SHELL_ENABLED) {
+      return resolveFounderActiveNavId("/admin/operations/staff/oversight", locationHash);
+    }
+    return canReviewPayroll ? "staff-payroll" : "staff";
+  }, [canReviewPayroll, locationHash]);
 
   async function startPreview(staffId: number) {
     setPreviewingId(staffId);
@@ -422,12 +450,24 @@ export function StaffOversightScreen({
   }
 
   return (
-    <OperationsShell activeId={canReviewPayroll ? "staff-payroll" : "staff"}>
-      <KxdPage className="kxd-os-page--ops kxd-os-page--staff">
+    <OperationsShell activeId={shellActiveId} showQuickActions={false}>
+      <KxdPage
+        className={[
+          "kxd-os-page--ops kxd-os-page--staff",
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-team" : "",
+          payrollReview ? "kxd-founder-payroll-mode" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <OperationsPageHero
-          eyebrow="Staff oversight"
-          title="Team readiness"
-          lead="Assign work, set priority and dates, manage recurring responsibilities, preview daily plans, and clear drafts awaiting your decision."
+          eyebrow={payrollReview ? "Finance" : "Team"}
+          title={payrollReview ? "Payroll review" : "Team readiness"}
+          lead={
+            payrollReview
+              ? "Wages, pay periods, and settlement review. Staff assignment and recurring responsibilities stay under Team below."
+              : "Assign work, set priority and dates, manage recurring responsibilities, preview daily plans, and clear drafts awaiting your decision."
+          }
         />
 
         {error ? (
@@ -452,15 +492,24 @@ export function StaffOversightScreen({
           </p>
         ) : null}
 
-        {canReviewPayroll && payrollWorkspace ? (
-          <StaffPayrollFounderWorkspace
-            workspace={payrollWorkspace}
-            onMessage={setMessage}
-            onError={setError}
-          />
+        {canReviewPayroll ? (
+          <section id={FOUNDER_PAYROLL_SECTION_ID} className="kxd-founder-payroll-review" aria-label="Payroll review">
+            {payrollWorkspace ? (
+              <StaffPayrollFounderWorkspace
+                workspace={payrollWorkspace}
+                onMessage={setMessage}
+                onError={setError}
+              />
+            ) : (
+              <p className="kxd-os-prose--support" role="status" style={{ marginBottom: "1.25rem" }}>
+                Payroll ledger is not available in local SQLite review. Team oversight below is fully
+                usable. Connect Postgres payroll for live payroll panels (payroll release integration).
+              </p>
+            )}
+          </section>
         ) : null}
 
-        <section aria-label="Team members">
+        <section aria-label="Team members" className="kxd-founder-team-operations">
           <OpsSectionHead label="Team members" count={data.members.length} />
           <OpsCard>
             {data.members.length === 0 ? (

@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { FounderFinanceDataNotice } from "@/components/admin/founder-hybrid/FounderFinanceDataNotice";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import {
   OpsEmpty,
   OpsKpiStrip,
@@ -2183,14 +2185,25 @@ export function CommercialAgreementsScreen() {
   const selectedLinkIsMapped = Boolean(selectedLinkClient?.stripeCustomerId);
 
   return (
-    <OperationsShell activeId="commercial-agreements">
-      <KxdPage className="kxd-os-page--ops">
+    <OperationsShell activeId="commercial-agreements" showQuickActions={false}>
+      <KxdPage
+        className={[
+          "kxd-os-page--ops",
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-finance" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <OperationsPageHero
-          eyebrow="KXD OS · Commercial"
-          title="Commercial Agreements"
+          eyebrow={FOUNDER_HYBRID_SHELL_ENABLED ? "Finance" : "KXD OS · Commercial"}
+          title={FOUNDER_HYBRID_SHELL_ENABLED ? "Agreements" : "Commercial Agreements"}
           lead="Record what was commercially proposed or agreed. Saving does not activate a client plan, change entitlements, or grant portal access."
           presence
         />
+
+        {FOUNDER_HYBRID_SHELL_ENABLED ? (
+          <FounderFinanceDataNotice verifiedNote="Agreement records feed verified commercial totals in Money Moves." />
+        ) : null}
 
         <OpsKpiStrip
           items={[

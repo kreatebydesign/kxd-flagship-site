@@ -1,0 +1,91 @@
+/**
+ * Maps legacy KXD OS presentation primitives to signature product tokens
+ * when html.kxd-product-experience is active. Enables route-wide unification
+ * without rewriting every page immediately.
+ */
+
+html.kxd-product-experience .kxd-os-page,
+html.kxd-product-experience .kxd-os-app__main {
+  background: transparent;
+  color: var(--kxd-product-text-primary);
+}
+
+html.kxd-product-experience .kxd-os-btn {
+  font-family: inherit;
+  font-size: var(--kxd-product-text-meta);
+  font-weight: 500;
+  min-height: var(--kxd-product-control-height);
+  padding: 0 var(--kxd-product-space-4);
+  border-radius: var(--kxd-product-radius-control);
+  border: 1px solid var(--kxd-product-border-strong);
+  background: var(--kxd-product-surface);
+  color: var(--kxd-product-text-primary);
+}
+
+html.kxd-product-experience .kxd-os-btn--primary {
+  background: var(--kxd-product-action);
+  border-color: var(--kxd-product-action);
+  color: #fff;
+}
+
+html.kxd-product-experience .kxd-os-btn--ghost {
+  background: transparent;
+}
+
+html.kxd-product-experience .kxd-os-card {
+  border: 1px solid var(--kxd-product-border-subtle);
+  border-radius: var(--kxd-product-radius-control);
+  background: var(--kxd-product-surface);
+  box-shadow: none;
+}
+
+html.kxd-product-experience .kxd-os-meta,
+html.kxd-product-experience .kxd-os-body {
+  color: var(--kxd-product-text-secondary);
+  font-size: var(--kxd-product-text-body);
+}
+
+html.kxd-product-experience .kxd-os-headline,
+html.kxd-product-experience .kxd-os-section__label {
+  color: var(--kxd-product-text-primary);
+  font-weight: 600;
+}
+
+html.kxd-product-experience .kxd-os-sidebar,
+html.kxd-product-experience .kxd-os-shell--app .kxd-os-sidebar {
+  display: none !important;
+}
+
+html.kxd-product-experience .kxd-os-quick-action-bar {
+  display: none;
+}
+
+html.kxd-product-experience .kxd-exec-header {
+  display: none;
+}
+
+html.kxd-product-experience .kxd-flagship-subtitle,
+html.kxd-product-experience .kxd-flagship-secondary-line {
+  font-family: var(--kxd-product-font-ui);
+  color: var(--kxd-product-text-secondary);
+}
+
+html.kxd-product-experience .kxd-commercial-cert-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kxd-product-text-table);
+}
+
+html.kxd-product-experience .kxd-commercial-cert-table th {
+  text-align: left;
+  font-size: var(--kxd-product-text-caption);
+  font-weight: 500;
+  color: var(--kxd-product-text-muted);
+  padding-bottom: var(--kxd-product-space-3);
+  border-bottom: 1px solid var(--kxd-product-border-strong);
+}
+
+html.kxd-product-experience .kxd-commercial-cert-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--kxd-product-border-subtle);
+}

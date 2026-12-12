@@ -1,0 +1,216 @@
+/**
+ * KXD OS — Experience composition primitives (Edition 1).
+ * Typography, spacing, and data formatting for authenticated shells.
+ * Import after kxd-os.css; founder profile may extend via founder-hybrid.css.
+ */
+
+/* Page and record hierarchy */
+
+.kxd-os-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--kxd-os-space-4) var(--kxd-os-space-6);
+  margin-bottom: var(--kxd-os-space-6);
+  padding-bottom: var(--kxd-os-space-4);
+  border-bottom: 1px solid var(--kxd-os-border-divider);
+}
+
+.kxd-os-page-header__main {
+  min-width: min(100%, 18rem);
+  flex: 1 1 18rem;
+}
+
+.kxd-os-page-header__eyebrow {
+  margin: 0 0 var(--kxd-os-space-2);
+  font-size: var(--kxd-os-type-section-size);
+  font-weight: var(--kxd-os-type-section-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kxd-os-text-faint);
+}
+
+.kxd-os-page-header__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-os-page-header__subtitle {
+  margin: var(--kxd-os-space-2) 0 0;
+  font-size: var(--kxd-os-type-support-size);
+  line-height: var(--kxd-os-type-support-lh);
+  color: var(--kxd-os-text-secondary);
+  max-width: var(--khig-reading-width);
+}
+
+.kxd-os-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kxd-os-space-2);
+}
+
+.kxd-os-breadcrumbs {
+  margin: 0 0 var(--kxd-os-space-4);
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--kxd-os-type-meta-size);
+  line-height: var(--kxd-os-type-meta-lh);
+  color: var(--kxd-os-text-faint);
+}
+
+.kxd-os-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.kxd-os-breadcrumbs__item:not(:last-child)::after {
+  content: "/";
+  color: var(--kxd-os-text-faint);
+  opacity: 0.65;
+  font-weight: 400;
+}
+
+.kxd-os-breadcrumbs__link {
+  color: var(--kxd-os-text-secondary);
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 0.1rem 0.2rem;
+}
+
+.kxd-os-breadcrumbs__link:hover {
+  color: var(--kxd-os-text-primary);
+  background: var(--kxd-os-bg-muted);
+}
+
+.kxd-os-breadcrumbs__current {
+  color: var(--kxd-os-text-primary);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Structured metadata (dates, money, status) */
+
+.kxd-os-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-size: var(--kxd-os-type-meta-size);
+  line-height: var(--kxd-os-type-meta-lh);
+  color: var(--kxd-os-text-secondary);
+}
+
+.kxd-os-meta-row__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--kxd-os-text-faint);
+}
+
+.kxd-os-meta-row__value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-os-amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.kxd-os-prose--support {
+  font-size: var(--kxd-os-type-support-size);
+  line-height: var(--kxd-os-type-support-lh);
+  max-width: var(--kxd-os-type-support-measure);
+  color: var(--kxd-os-text-secondary);
+}
+
+.kxd-os-prose--support p {
+  margin: 0 0 0.75rem;
+}
+
+.kxd-os-prose--support p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables — alignment rhythm */
+
+.kxd-os-table--experience {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--kxd-os-type-body-size);
+  line-height: var(--kxd-os-type-body-lh);
+}
+
+.kxd-os-table--experience th {
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--kxd-os-text-faint);
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--kxd-os-border-divider);
+}
+
+.kxd-os-table--experience td {
+  padding: 0.55rem 0.65rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--kxd-os-border-divider);
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-os-table--experience td.kxd-os-table__num,
+.kxd-os-table--experience th.kxd-os-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty / loading / error (shared copy container) */
+
+.kxd-os-state-panel {
+  padding: var(--kxd-os-space-8) var(--kxd-os-space-6);
+  text-align: center;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.kxd-os-state-panel__title {
+  margin: 0 0 var(--kxd-os-space-2);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kxd-os-text-primary);
+}
+
+.kxd-os-state-panel__copy {
+  margin: 0;
+  font-size: var(--kxd-os-type-support-size);
+  line-height: var(--kxd-os-type-support-lh);
+  color: var(--kxd-os-text-secondary);
+}
+
+.kxd-founder-hybrid .kxd-os-page-header {
+  border-bottom-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-hybrid .kxd-os-page-header__title {
+  font-family: var(--kxd-os-font-display);
+}

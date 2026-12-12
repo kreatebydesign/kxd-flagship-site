@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const body = (await request.json()) as {

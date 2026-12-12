@@ -28,7 +28,7 @@ export async function seedPrimalMultiSigningFixture() {
   if (!clientId) {
     const created = (await payload.create({
       collection: "clients" as never,
-      data: { name: "Primal QA Multi-Entity (fixture)", slug, status: "active" },
+      data: { name: "Primal QA Multi-Entity (fixture)", slug, status: "active" } as never,
       overrideAccess: true,
     })) as { id: number };
     clientId = created.id;

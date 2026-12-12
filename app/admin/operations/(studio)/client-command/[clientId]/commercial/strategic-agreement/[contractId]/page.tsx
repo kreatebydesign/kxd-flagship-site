@@ -32,17 +32,22 @@ export default async function StrategicAgreementReviewPage({
   const actor = user ? staffActorFromUser(user) : null;
   const showFounder = Boolean(actor && isFounderOrAdmin(actor));
 
-  const adminAgreementPath = `/admin/operations/client-command/${clientId}/commercial/agreements/${contractId}`;
+  const clientCommandPath = `/admin/operations/client-command/${clientId}`;
+  const adminAgreementPath = `${clientCommandPath}/commercial/agreements/${contractId}`;
   const pdfHref = `/api/admin/operations/strategic-agreement/${contractId}/pdf`;
   const documentHash = resolveStrategicAgreementDocumentHashForContract({
     legalProvisions: { strategicMasterAgreement: loaded.pkg },
   });
 
   return (
-    <OperationsShell activeId="clients" clientId={clientId}>
+    <OperationsShell activeId="clients" clientId={clientId} showQuickActions={false}>
       <FounderRecordChrome
-        backHref={adminAgreementPath}
-        backLabel="← Commercial agreement workspace"
+        breadcrumbs={[
+          { label: "Clients", href: "/admin/operations/clients" },
+          { label: loaded.pkg.clientDisplayName, href: clientCommandPath },
+          { label: "Commercial agreement", href: adminAgreementPath },
+          { label: "Strategic agreement review" },
+        ]}
       >
       <StrategicMasterAgreementReview
         pkg={loaded.pkg}

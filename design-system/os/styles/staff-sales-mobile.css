@@ -1,0 +1,51 @@
+/* Staff sales — mobile-first touch and safe-area refinements (Cathy certification path). */
+
+.kxd-staff-sales-mobile,
+.kxd-flagship-canvas:has(.kxd-staff-sales-mobile) {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.kxd-staff-sales-mobile a,
+.kxd-staff-sales-mobile button,
+.kxd-flagship-canvas .kxd-flagship-subnav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.kxd-staff-sales-mobile .kxd-product-row,
+.kxd-staff-sales-mobile .kxd-flagship-record {
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  .kxd-flagship-subnav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .kxd-flagship-subnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kxd-flagship-title {
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .kxd-flagship-metrics--staff {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kxd-flagship-canvas * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

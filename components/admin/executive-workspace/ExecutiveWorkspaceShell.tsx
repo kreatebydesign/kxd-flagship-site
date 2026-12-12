@@ -10,6 +10,8 @@ import {
   KxdIntelligenceWorkspace,
 } from "@/components/os";
 import type { ExecutiveWorkspaceId } from "@/lib/executive-workspace";
+import { FounderWorkspaceScroll } from "@/components/admin/founder-hybrid/FounderWorkspaceScroll";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import { ExecutiveHeader } from "./ExecutiveHeader";
 import { QuickCreateHost } from "./QuickCreateHost";
 import { WorkspaceMemoryProvider } from "./WorkspaceMemoryProvider";
@@ -45,6 +47,7 @@ export function ExecutiveWorkspaceShell({
         arrival ? "kxd-exec-workspace kxd-exec-workspace--arrival" : "kxd-exec-workspace"
       }
     >
+      {FOUNDER_HYBRID_SHELL_ENABLED ? <FounderWorkspaceScroll /> : null}
       <ExecutiveHeader userLabel={userLabel} arrival={arrival} />
       <div className="kxd-exec-workspace__body">{children}</div>
       <CommandPalette />

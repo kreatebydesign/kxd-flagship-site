@@ -1,0 +1,93 @@
+/**
+ * Flagship application shell — one visual identity for founder + staff surfaces.
+ */
+
+html.kxd-flagship-experience .kxd-exec-workspace {
+  background: var(--kxd-flagship-obsidian);
+}
+
+html.kxd-flagship-experience .kxd-exec-header {
+  background: linear-gradient(180deg, var(--kxd-flagship-slate) 0%, var(--kxd-flagship-carbon) 100%) !important;
+  border-bottom: 1px solid var(--kxd-flagship-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  min-height: 3.5rem;
+}
+
+html.kxd-flagship-experience .kxd-exec-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--kxd-flagship-metallic);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+html.kxd-flagship-experience .kxd-exec-header {
+  position: relative;
+}
+
+html.kxd-flagship-experience .kxd-exec-header__workspace {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  color: var(--kxd-flagship-muted) !important;
+}
+
+html.kxd-flagship-experience .kxd-exec-header__workspace.is-active {
+  color: var(--kxd-flagship-ink) !important;
+  background: rgba(194, 170, 114, 0.16) !important;
+  box-shadow: inset 0 -2px 0 var(--kxd-flagship-gold);
+}
+
+html.kxd-flagship-experience .kxd-exec-header__identity {
+  font-size: 0.6875rem !important;
+  letter-spacing: 0.14em !important;
+  color: var(--kxd-flagship-muted) !important;
+}
+
+html.kxd-flagship-experience .kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar {
+  background: var(--kxd-flagship-void) !important;
+  border-right: 1px solid var(--kxd-flagship-line);
+}
+
+html.kxd-flagship-experience .kxd-founder-sidebar__mark {
+  color: var(--kxd-flagship-monogram) !important;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+}
+
+html.kxd-flagship-experience .kxd-founder-sidebar__link {
+  display: flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9375rem !important;
+  font-weight: 500;
+  padding: 0.55rem 0.65rem !important;
+}
+
+html.kxd-flagship-experience .kxd-founder-sidebar__nav-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--kxd-flagship-muted);
+}
+
+html.kxd-flagship-experience .kxd-founder-sidebar__link--active .kxd-founder-sidebar__nav-icon {
+  color: var(--kxd-flagship-gold);
+}
+
+html.kxd-flagship-experience .kxd-os-shell.kxd-founder-hybrid .kxd-os-app__main {
+  background: var(--kxd-flagship-graphite) !important;
+}
+
+html.kxd-flagship-experience .kxd-os-page {
+  max-width: none !important;
+}
+
+html.kxd-flagship-experience .kxd-os-shell--staff .kxd-os-sidebar {
+  background: var(--kxd-flagship-void) !important;
+  border-right: 1px solid var(--kxd-flagship-line);
+}

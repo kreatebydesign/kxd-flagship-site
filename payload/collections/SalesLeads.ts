@@ -1,6 +1,11 @@
 import type { CollectionConfig } from "payload";
-import { isAuthenticated } from "../access/index.ts";
+import {
+  isAuthenticated,
+  studioOperatorFieldAccess,
+} from "../access/index.ts";
 import { PAYLOAD_GROUPS } from "../admin/groups.ts";
+import { salesLeadAssignmentHistoryAfterChange } from "../hooks/sales-lead-assignment-history.ts";
+import { salesLeadProspectEligibilityBeforeChange } from "../hooks/sales-lead-prospect-eligibility.ts";
 
 export const SalesLeads: CollectionConfig = {
   slug: "sales-leads",
@@ -26,6 +31,10 @@ export const SalesLeads: CollectionConfig = {
     create: isAuthenticated,
     update: isAuthenticated,
     delete: isAuthenticated,
+  },
+  hooks: {
+    beforeChange: [salesLeadProspectEligibilityBeforeChange],
+    afterChange: [salesLeadAssignmentHistoryAfterChange],
   },
   fields: [
     {
@@ -299,8 +308,18 @@ export const SalesLeads: CollectionConfig = {
         {
           label: "Forecast",
           fields: [
-            { name: "estimatedValue", type: "number", label: "Estimated Value ($)" },
-            { name: "estimatedMRR", type: "number", label: "Estimated MRR ($)" },
+            {
+              name: "estimatedValue",
+              type: "number",
+              label: "Estimated Value ($)",
+              access: { read: studioOperatorFieldAccess, update: studioOperatorFieldAccess },
+            },
+            {
+              name: "estimatedMRR",
+              type: "number",
+              label: "Estimated MRR ($)",
+              access: { read: studioOperatorFieldAccess, update: studioOperatorFieldAccess },
+            },
             {
               name: "probability",
               type: "number",
@@ -308,6 +327,7 @@ export const SalesLeads: CollectionConfig = {
               min: 0,
               max: 100,
               defaultValue: 25,
+              access: { read: studioOperatorFieldAccess, update: studioOperatorFieldAccess },
             },
             {
               name: "nextFollowUp",

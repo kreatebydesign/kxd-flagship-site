@@ -10,6 +10,7 @@ import type { ExecutiveContextRef } from "@/lib/executive-context/types";
 import {
   buildDayShapeCalendarLine,
   buildScheduleEmptyMessage,
+  isCalendarNotConnectedMessage,
 } from "@/lib/executive-today/calendar-freshness";
 import type { ExecutiveDayOrientation, ExecutiveTodayBrief } from "./brief/types";
 import {
@@ -117,13 +118,21 @@ function humanizeActionLabel(label: string | null): string | null {
  * Morning Answer — deterministic chief-of-staff opening over existing truth.
  * Experience Constitution: emotion before information; never invent facts.
  */
+function postureTimePhrase(dayPeriod: TodayDayPeriod): string {
+  if (dayPeriod === "Afternoon") return "this afternoon";
+  if (dayPeriod === "Evening") return "this evening";
+  return "this morning";
+}
+
 export function composePostureLine(input: {
   orientation: ExecutiveDayOrientation | null;
   businessMomentum: "quiet" | "steady" | "elevated" | "pressured";
   waitingCount: number;
   isCalm: boolean;
+  dayPeriod?: TodayDayPeriod;
 }): string {
   const { orientation, businessMomentum, waitingCount, isCalm } = input;
+  const when = postureTimePhrase(input.dayPeriod ?? "Morning");
 
   if (orientation === "recovery_required") {
     return "One commitment needs you before the day can settle.";
@@ -144,7 +153,7 @@ export function composePostureLine(input: {
     return "The business is steady. One thing is waiting.";
   }
   if (isCalm || businessMomentum === "quiet" || orientation === "clear") {
-    return "You are clear this morning.";
+    return `You are clear ${when}.`;
   }
   if (orientation === "focused") {
     return "You have room to finish the work that matters.";
@@ -165,6 +174,8 @@ export function composeDaySentence(input: {
   isCalm: boolean;
   happeningNow: string | null;
   nextCommitment: string | null;
+  calendarAvailable?: boolean | null;
+  calendarFailureMessage?: string | null;
 }): string {
   if (input.happeningNow) {
     return `Right now: ${input.happeningNow}.`;
@@ -172,11 +183,17 @@ export function composeDaySentence(input: {
   if (input.nextCommitment) {
     return `Next: ${input.nextCommitment}.`;
   }
+  if (input.calendarAvailable === false) {
+    if (isCalendarNotConnectedMessage(input.calendarFailureMessage ?? null)) {
+      return "Calendar is not connected. Open time on the schedule is unverified.";
+    }
+    return "Calendar could not be read. Open time on the schedule is unverified.";
+  }
   if (input.orientation === "clear" || (input.isCalm && input.scheduleCount === 0)) {
     return "Nothing urgent is pulling at the day.";
   }
   if (input.scheduleCount === 0) {
-    return "The day is open.";
+    return "No timed commitments are on the calendar right now.";
   }
   if (input.waitingCount > 0 && input.scheduleCount <= 2) {
     return "A light day with a few decisions waiting.";
@@ -340,7 +357,11 @@ export function composeMomentumLine(input: {
   waitingCount: number;
   priorityCount: number;
   isCalm: boolean;
+  calendarAvailable?: boolean | null;
 }): string {
+  if (input.calendarAvailable === false && input.waitingCount === 0 && input.priorityCount === 0) {
+    return "Limited operational signal today — calendar and priorities are thin. That is not the same as an all-clear.";
+  }
   if (input.isCalm && input.waitingCount === 0) {
     return "Quiet runway — room for one meaningful advance.";
   }
@@ -394,6 +415,23 @@ export function recomposeTodayExperience(
   const flowPeriods = brief
     ? composeFlowPeriods(brief.dayFlow, brief.bounds.timeZone)
     : [];
+  const dayPeriod: TodayDayPeriod = (() => {
+    if (!brief) return "Morning";
+    try {
+      const hour = Number(
+        new Intl.DateTimeFormat("en-US", {
+          hour: "numeric",
+          hour12: false,
+          timeZone: brief.bounds.timeZone,
+        }).format(new Date()),
+      );
+      if (hour < 12) return "Morning";
+      if (hour < 17) return "Afternoon";
+      return "Evening";
+    } catch {
+      return "Morning";
+    }
+  })();
 
   return {
     postureLine: composePostureLine({
@@ -401,6 +439,7 @@ export function recomposeTodayExperience(
       businessMomentum: extras.businessMomentum,
       waitingCount: waitingForYou.length,
       isCalm,
+      dayPeriod,
     }),
     daySentence: composeDaySentence({
       orientation: brief?.orientation ?? null,
@@ -409,6 +448,8 @@ export function recomposeTodayExperience(
       isCalm,
       happeningNow: brief?.current.happeningNow ?? null,
       nextCommitment: brief?.current.nextCommitment ?? null,
+      calendarAvailable: brief ? brief.freshness.calendarAvailable : null,
+      calendarFailureMessage: brief?.freshness.calendarFailureMessage ?? null,
     }),
     dayShapeLine: composeDayShapeLine({
       orientation: brief?.orientation ?? null,
@@ -431,6 +472,7 @@ export function recomposeTodayExperience(
       waitingCount: waitingForYou.length,
       priorityCount: data.focus.length,
       isCalm,
+      calendarAvailable: brief ? brief.freshness.calendarAvailable : null,
     }),
     signals: selectDecisionSignals(data.activity),
     signalsEmpty: "Nothing here changes today’s decisions.",

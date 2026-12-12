@@ -1,0 +1,79 @@
+/* Concept A — Obsidian Executive */
+
+.kxd-elite-command--obsidian {
+  --kxd-elite-canvas: #121214;
+  --kxd-elite-surface: #1a1a1e;
+  --kxd-elite-elevated: #222228;
+  --kxd-elite-text: #eceae6;
+  --kxd-elite-muted: #9a9894;
+  --kxd-elite-line: color-mix(in srgb, var(--kxd-elite-gold) 22%, #3a3a40);
+  color: var(--kxd-elite-text);
+  background: var(--kxd-elite-canvas);
+  margin: -0.5rem -0.25rem 0;
+  padding: 1rem 1.25rem 2rem;
+  border-radius: 8px;
+}
+
+.kxd-elite-command--obsidian .kxd-elite-picker {
+  background: var(--kxd-elite-surface);
+  border: 1px solid var(--kxd-elite-line);
+  color: var(--kxd-elite-muted);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-picker__link {
+  color: var(--kxd-elite-text);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-picker__link[aria-current="page"] {
+  border-color: var(--kxd-elite-gold);
+  background: color-mix(in srgb, var(--kxd-elite-gold) 12%, transparent);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-instrument {
+  border: 1px solid var(--kxd-elite-line);
+  background: var(--kxd-elite-surface);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-instrument__cell {
+  border-right: 1px solid var(--kxd-elite-line);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-instrument__cell:last-child {
+  border-right: none;
+}
+
+.kxd-elite-command--obsidian .kxd-elite-instrument__label {
+  color: var(--kxd-elite-muted);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-instrument__value {
+  color: var(--kxd-elite-text);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-panel {
+  background: var(--kxd-elite-surface);
+  border: 1px solid var(--kxd-elite-line);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-panel__title {
+  color: var(--kxd-elite-gold);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-row__btn {
+  border-color: var(--kxd-elite-line);
+  color: var(--kxd-elite-text);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-row__btn:hover {
+  background: var(--kxd-elite-elevated);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-board__card {
+  background: var(--kxd-elite-elevated);
+  border: 1px solid var(--kxd-elite-line);
+  color: var(--kxd-elite-text);
+}
+
+.kxd-elite-command--obsidian .kxd-elite-board__head {
+  color: var(--kxd-elite-muted);
+}

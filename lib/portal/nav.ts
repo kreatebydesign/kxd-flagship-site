@@ -246,6 +246,7 @@ export function getEnabledPortalNavGroups(
     websiteEditorUrl?: string | null;
     portalMemberEmail?: string | null;
     isOperatorPreview?: boolean;
+    suppressPrimalOperationalDeepLinks?: boolean;
   },
 ): PortalNavGroup[] {
   const portfolioNavAvailable = Boolean(options?.portfolioNavAvailable);
@@ -429,6 +430,11 @@ export function getEnabledPortalNavGroups(
     withCommercial,
     navProfile.identity.clientSlug,
     visibilityCtx,
+    {
+      suppressForPrimalManagementBridge: Boolean(
+        options?.suppressPrimalOperationalDeepLinks,
+      ),
+    },
   );
 
   // CES Client Command shell: calm four-destination primary nav.

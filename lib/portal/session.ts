@@ -340,15 +340,19 @@ export async function getPortalSession(): Promise<PortalSession | null> {
       return null;
     }
 
+    const welcomeCompletedAt = user.welcomeCompletedAt
+      ? String(user.welcomeCompletedAt)
+      : user.welcomeDone === true
+        ? "1970-01-01T00:00:00.000Z"
+        : null;
+
     return asPortalUserSession({
       portalUserId,
       clientId,
       email: String(user.email ?? ""),
       displayName: String(user.displayName ?? clientName),
       clientName,
-      welcomeCompletedAt: user.welcomeCompletedAt
-        ? String(user.welcomeCompletedAt)
-        : null,
+      welcomeCompletedAt,
     });
   } catch {
     return null;

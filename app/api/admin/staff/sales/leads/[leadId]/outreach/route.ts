@@ -3,6 +3,7 @@ import { requireStaffCapabilityApi } from "@/lib/staff/guard";
 import { getStaffPreviewSession } from "@/lib/staff/preview";
 import type { OutreachKind } from "@/lib/sales/follow-up-policy";
 import { logStaffProspectOutreach } from "@/lib/staff/sales/data";
+import { assertSalesOperationalApiReady } from "@/lib/staff/onboarding/sales-operational-api-gate";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -29,6 +30,9 @@ export async function POST(
       { status: 403 },
     );
   }
+
+  const operational = await assertSalesOperationalApiReady(gated.actor);
+  if (operational) return operational;
 
   const { leadId: raw } = await ctx.params;
   const leadId = Number(raw);

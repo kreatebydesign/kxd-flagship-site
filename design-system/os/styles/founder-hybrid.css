@@ -9,6 +9,10 @@
   --kxd-founder-sidebar-muted: #b8b2a6;
   --kxd-founder-sidebar-active: #ffffff;
   --kxd-founder-sidebar-accent: #c2aa72;
+  --kxd-founder-monogram-stroke: #c5a65c;
+  --kxd-founder-gold: #c2aa72;
+  --kxd-founder-gold-soft: color-mix(in srgb, #c2aa72 14%, transparent);
+  --kxd-founder-gold-strong: #a89258;
   --kxd-founder-workspace-bg: #ece8e1;
   --kxd-founder-surface: #faf8f4;
   --kxd-founder-border: #d4cec3;
@@ -18,18 +22,66 @@
   --kxd-os-bg-page: var(--kxd-founder-workspace-bg);
   --kxd-os-bg-canvas: var(--kxd-founder-workspace-bg);
   --kxd-os-bg-surface: var(--kxd-founder-surface);
+  --kxd-os-bg-elevated: #ffffff;
+  --kxd-os-bg-floating: var(--kxd-founder-surface);
+  --kxd-os-bg-panel: color-mix(in srgb, var(--kxd-founder-workspace-bg) 55%, var(--kxd-founder-surface));
   --kxd-os-text-primary: var(--kxd-founder-text);
   --kxd-os-text-secondary: var(--kxd-founder-text-muted);
   --kxd-os-text-muted: var(--kxd-founder-text-muted);
+  --kxd-os-text-faint: color-mix(in srgb, var(--kxd-founder-text-muted) 88%, var(--kxd-founder-text));
+  --kxd-os-border-default: var(--kxd-founder-border);
+  --kxd-os-border-divider: color-mix(in srgb, var(--kxd-founder-border) 75%, transparent);
   --kxd-os-accent: var(--kxd-founder-sidebar-accent);
   --kxd-os-accent-hover: #d0b984;
-  --kxd-os-font-display: Georgia, "Iowan Old Style", Palatino, serif;
+  --kxd-os-intel-input-bg: #ffffff;
+  color-scheme: light;
+  --kxd-os-font-display: "Didot", "Didot LT STD", "Bodoni 72", "Libre Bodoni", Georgia,
+    "Iowan Old Style", Palatino, serif;
+}
+
+/*
+ * Founder hybrid is a fixed light workspace surface.
+ * Global html[data-theme="dark"] retargets OS tokens; re-assert workspace + control tokens here
+ * so forms stay readable (dark fields + dark text was a production defect).
+ */
+html[data-theme="dark"] .kxd-founder-hybrid {
+  --kxd-os-bg-page: var(--kxd-founder-workspace-bg);
+  --kxd-os-bg-canvas: var(--kxd-founder-workspace-bg);
+  --kxd-os-bg-surface: var(--kxd-founder-surface);
+  --kxd-os-bg-elevated: #ffffff;
+  --kxd-os-bg-floating: var(--kxd-founder-surface);
+  --kxd-os-bg-panel: color-mix(in srgb, var(--kxd-founder-workspace-bg) 55%, var(--kxd-founder-surface));
+  --kxd-os-text-primary: var(--kxd-founder-text);
+  --kxd-os-text-secondary: var(--kxd-founder-text-muted);
+  --kxd-os-text-muted: var(--kxd-founder-text-muted);
+  --kxd-os-text-faint: color-mix(in srgb, var(--kxd-founder-text-muted) 88%, var(--kxd-founder-text));
+  --kxd-os-border-default: var(--kxd-founder-border);
+  --kxd-os-border-divider: color-mix(in srgb, var(--kxd-founder-border) 75%, transparent);
+  --kxd-os-intel-input-bg: #ffffff;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-input,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-select {
+  background-color: var(--kxd-os-bg-elevated);
+  color: var(--kxd-os-text-primary);
+}
+
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-input::placeholder,
+html[data-theme="dark"] .kxd-founder-hybrid .kxd-os-textarea::placeholder {
+  color: var(--kxd-os-text-faint);
 }
 
 .kxd-founder-hybrid .kxd-os-sidebar {
   background: var(--kxd-founder-sidebar-bg);
   box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.22);
   padding: 1.25rem 0.875rem 1rem;
+}
+
+/* kxd-os.css shell polish sets sidebar surface with !important — keep obsidian founder rail */
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar {
+  background: var(--kxd-founder-sidebar-bg) !important;
 }
 
 .kxd-founder-hybrid .kxd-os-app__main {
@@ -45,6 +97,11 @@
   display: none;
 }
 
+/* Insights lives in the founder rail — hide duplicate Intelligence trigger in the header. */
+.kxd-founder-hybrid .kxd-exec-header .kxd-exec-header__intel {
+  display: none;
+}
+
 .kxd-founder-hybrid .kxd-exec-header {
   border-bottom: 1px solid var(--kxd-founder-border);
   background: var(--kxd-founder-surface);
@@ -54,6 +111,21 @@
 .kxd-founder-hybrid .kxd-os-sidebar__ritual-link,
 .kxd-founder-hybrid .kxd-os-sidebar__cms {
   color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__date,
+.kxd-founder-hybrid .kxd-os-sidebar__cms {
+  color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-founder-hybrid .kxd-os-sidebar__cms:hover {
+  color: var(--kxd-founder-sidebar-active);
 }
 
 .kxd-founder-sidebar {
@@ -112,6 +184,41 @@
   border-color: rgba(194, 170, 114, 0.35);
   box-shadow: inset 3px 0 0 var(--kxd-founder-sidebar-accent);
   font-weight: 600;
+}
+
+.kxd-founder-sidebar__sub {
+  list-style: none;
+  margin: 0.2rem 0 0.35rem;
+  padding: 0 0 0 0.55rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kxd-founder-sidebar__sub-link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(245, 242, 235, 0.62);
+  text-decoration: none;
+  border-radius: 4px;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.kxd-founder-sidebar__sub-link:hover {
+  color: var(--kxd-founder-sidebar-active);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.kxd-founder-sidebar__sub-link--active {
+  color: var(--kxd-founder-sidebar-active);
+  background: rgba(194, 170, 114, 0.12);
+  box-shadow: inset 2px 0 0 var(--kxd-founder-sidebar-accent);
 }
 
 .kxd-founder-sidebar__foot {
@@ -333,6 +440,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.875rem;
+  align-items: start;
 }
 
 .kxd-founder-panel--span {
@@ -349,9 +457,11 @@
   background: var(--kxd-founder-surface);
   border: 1px solid var(--kxd-founder-border);
   border-radius: 8px;
-  min-height: 12rem;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .kxd-founder-panel__head {
@@ -434,7 +544,7 @@
 
 .kxd-founder-schedule__row {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 5rem);
   gap: 0.5rem;
   align-items: baseline;
   padding: 0.4rem 0.35rem;
@@ -442,6 +552,7 @@
   text-decoration: none;
   color: var(--kxd-founder-text);
   border-radius: 4px;
+  min-width: 0;
 }
 
 .kxd-founder-schedule__row:hover {
@@ -453,10 +564,21 @@
   color: var(--kxd-founder-text-muted);
 }
 
+.kxd-founder-schedule__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .kxd-founder-schedule__meta {
   font-size: 0.6875rem;
   color: var(--kxd-founder-text-muted);
   text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
 }
 
 .kxd-founder-today__footer {
@@ -1156,7 +1278,112 @@ html.kxd-founder-mobile-nav-open {
 }
 
 .kxd-os-work-engine--founder-hybrid .kxd-os-work-engine__main--planning {
-  max-width: min(48rem, 100%);
+  max-width: min(72rem, 100%);
+}
+
+.kxd-founder-work__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.kxd-founder-work__hero-actions .kxd-os-work-composer-trigger {
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--kxd-founder-gold) 45%, var(--kxd-founder-border));
+  background: var(--kxd-founder-gold-soft);
+  color: var(--kxd-founder-text);
+  cursor: pointer;
+}
+
+.kxd-founder-work__hero-actions .kxd-os-work-composer-trigger:hover {
+  border-color: var(--kxd-founder-gold);
+  background: color-mix(in srgb, var(--kxd-founder-gold) 22%, var(--kxd-founder-surface));
+}
+
+.kxd-founder-finance-subnav {
+  margin-bottom: 1.25rem;
+}
+
+.kxd-founder-finance-subnav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.kxd-founder-finance-subnav__link {
+  display: inline-flex;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--kxd-founder-text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.kxd-founder-finance-subnav__link:hover {
+  color: var(--kxd-founder-text);
+  background: var(--kxd-founder-surface);
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-finance-subnav__link--active {
+  color: var(--kxd-founder-text);
+  background: var(--kxd-founder-gold-soft);
+  border-color: color-mix(in srgb, var(--kxd-founder-gold) 35%, var(--kxd-founder-border));
+  box-shadow: inset 2px 0 0 var(--kxd-founder-gold);
+}
+
+.kxd-founder-settings__panel {
+  max-width: 32rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__health-note {
+  margin: 0 0 1.5rem;
+  max-width: var(--khig-reading-width);
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__platform-card.kxd-os-ops-briefing-surface {
+  padding: 1.125rem 1.25rem;
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__platform-summary {
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform {
+  margin: 0;
+  gap: 0.875rem;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform li {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--kxd-founder-surface) 92%, var(--kxd-founder-workspace-bg));
+  border: 1px solid var(--kxd-founder-border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform li .kxd-os-meta {
+  margin-top: 0.15rem;
+  padding-left: 0;
 }
 
 @media (max-width: 768px) {
@@ -1496,4 +1723,302 @@ html.kxd-founder-mobile-nav-open {
     justify-content: space-between;
     width: 100%;
   }
+}
+
+/* —— Sidebar defect fix: kxd-os.css forces light sidebar with !important —— */
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar {
+  background: var(--kxd-founder-sidebar-bg) !important;
+  box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.35) !important;
+  color: var(--kxd-founder-sidebar-text);
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar__foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 0.75rem;
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar__date,
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar__cms {
+  color: var(--kxd-founder-sidebar-muted) !important;
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar__cms:hover {
+  color: var(--kxd-founder-sidebar-active) !important;
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__link,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__settings-link,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__tools-link {
+  color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__link:hover,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__settings-link:hover,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__tools-link:hover {
+  color: var(--kxd-founder-sidebar-active);
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__mark {
+  color: var(--kxd-founder-sidebar-muted);
+}
+
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__link:focus-visible,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__settings-link:focus-visible,
+.kxd-os-shell.kxd-founder-hybrid .kxd-founder-sidebar__tools-link:focus-visible {
+  outline: 2px solid var(--kxd-founder-sidebar-accent);
+  outline-offset: 2px;
+}
+
+/* Workspace scroll + sticky header clearance */
+
+.kxd-founder-hybrid .kxd-os-app {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.kxd-founder-hybrid .kxd-os-app__main {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 1rem;
+}
+
+.kxd-founder-hybrid .kxd-exec-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__brand {
+  display: inline-flex;
+  align-items: center;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.kxd-os-logo-mark--exec {
+  height: 22px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__brand img,
+.kxd-founder-hybrid .kxd-exec-header__brand svg {
+  height: 22px;
+  max-height: 22px;
+  min-height: 22px;
+  width: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+}
+
+.kxd-founder-hybrid .kxd-founder-clients__header {
+  overflow: visible;
+}
+
+/* Create Work composer — founder gold, not default blue */
+
+.kxd-founder-hybrid .kxd-os-work-composer__footer .kxd-os-btn--primary {
+  background: var(--kxd-founder-gold);
+  border-color: color-mix(in srgb, var(--kxd-founder-gold) 55%, #141312);
+  color: #141312;
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer {
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer__title,
+.kxd-founder-hybrid .kxd-os-work-composer__description,
+.kxd-founder-hybrid .kxd-os-work-composer select,
+.kxd-founder-hybrid .kxd-os-work-composer input:not([type="checkbox"]) {
+  border-color: var(--kxd-founder-border);
+  background: #ffffff;
+  color: var(--kxd-founder-text);
+}
+
+/* Editorial page titles */
+
+.kxd-founder-hybrid .kxd-os-ops-hero__title,
+.kxd-founder-hybrid .kxd-founder-today__title,
+.kxd-founder-hybrid .kxd-founder-clients__title {
+  font-family: var(--kxd-os-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.kxd-founder-finance-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--kxd-founder-border);
+  background: color-mix(in srgb, var(--kxd-founder-workspace-bg) 45%, var(--kxd-founder-surface));
+}
+
+.kxd-founder-finance-notice__title {
+  margin: 0 0 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kxd-founder-text-muted);
+}
+
+.kxd-founder-finance-notice__list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--kxd-founder-text-muted);
+}
+
+.kxd-founder-finance-notice__list li + li {
+  margin-top: 0.35rem;
+}
+
+.kxd-founder-finance__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.kxd-founder-payroll-mode .kxd-founder-payroll-review {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--kxd-founder-border);
+}
+
+.kxd-founder-payroll-mode .kxd-founder-team-operations {
+  margin-top: 0.5rem;
+}
+
+.kxd-founder-payroll-mode .kxd-founder-team-operations > .kxd-os-ops-section-head .kxd-os-section__label::before {
+  content: "Team · ";
+  color: var(--kxd-founder-text-muted);
+  font-weight: 500;
+}
+
+.kxd-founder-today__duo {
+  align-items: stretch;
+}
+
+@media (max-width: 900px) {
+  .kxd-founder-today__duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kxd-founder-hybrid .kxd-founder-row > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kxd-founder-hybrid .kxd-exec-header__left {
+  flex-shrink: 0;
+  min-width: 0;
+  padding-right: 0.25rem;
+}
+
+/* Work composer dialog — full founder token pass */
+
+.kxd-founder-hybrid .kxd-os-work-composer-overlay {
+  background: color-mix(in srgb, #141312 42%, transparent);
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer {
+  background: var(--kxd-founder-surface);
+  color: var(--kxd-founder-text);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer__headline {
+  font-family: var(--kxd-os-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer .kxd-os-btn--primary,
+.kxd-founder-hybrid .kxd-os-work-composer .kxd-os-work-composer__submit,
+.kxd-founder-hybrid .kxd-os-work-composer-trigger--primary {
+  background: var(--kxd-founder-gold) !important;
+  border: 1px solid color-mix(in srgb, var(--kxd-founder-gold) 55%, #141312) !important;
+  color: #141312 !important;
+  font-weight: 600;
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer .kxd-os-work-composer__submit:not(:disabled):hover {
+  background: var(--kxd-os-accent-hover) !important;
+  color: #141312 !important;
+}
+
+/* Portaled dialogs (composer) sit outside the shell node — scope via html hook. */
+html.kxd-founder-hybrid-root {
+  --kxd-founder-gold: #c2aa72;
+  --kxd-os-accent-hover: #d0b984;
+  --kxd-founder-surface: #faf8f4;
+  --kxd-founder-border: #d4cec3;
+  --kxd-founder-text: #141312;
+}
+
+html.kxd-founder-hybrid-root .kxd-os-work-composer__submit {
+  background: #c2aa72 !important;
+  color: #141312 !important;
+}
+
+html.kxd-founder-hybrid-root .kxd-os-work-composer__submit:not(:disabled):hover {
+  background: var(--kxd-os-accent-hover) !important;
+  color: #141312 !important;
+}
+
+html.kxd-founder-hybrid-root .kxd-os-work-composer {
+  background: var(--kxd-founder-surface);
+  color: var(--kxd-founder-text);
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-hybrid .kxd-os-work-composer .kxd-os-btn--secondary {
+  background: var(--kxd-founder-surface);
+  border-color: var(--kxd-founder-border);
+}
+
+/* Sales density */
+
+.kxd-founder-sales .kxd-os-operations-section {
+  margin-bottom: 1rem;
+}
+
+.kxd-founder-sales .kxd-os-section {
+  margin-bottom: 1.1rem;
+}
+
+/* Default / legacy blue primaries inside founder shell */
+
+.kxd-founder-hybrid .kxd-os-btn--primary,
+.kxd-founder-hybrid button[class*="--primary"]:not(.kxd-founder-btn--quiet) {
+  background: var(--kxd-founder-gold);
+  border-color: color-mix(in srgb, var(--kxd-founder-gold) 50%, #141312);
+  color: #141312;
+}
+
+.kxd-founder-hybrid .kxd-os-input,
+.kxd-founder-hybrid .kxd-os-textarea,
+.kxd-founder-hybrid .kxd-os-select,
+.kxd-founder-hybrid .kxd-founder-clients__search {
+  border-radius: 8px;
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-hybrid .kxd-os-input:focus-visible,
+.kxd-founder-hybrid .kxd-os-textarea:focus-visible,
+.kxd-founder-hybrid .kxd-os-select:focus-visible,
+.kxd-founder-hybrid .kxd-founder-clients__search:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--kxd-founder-gold) 65%, transparent);
+  outline-offset: 2px;
 }

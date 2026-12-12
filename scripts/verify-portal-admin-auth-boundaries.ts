@@ -4,6 +4,7 @@
  */
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { resolveNodeModulesFile } from "./lib/resolve-node-modules-file.ts";
 
 const root = process.cwd();
 
@@ -29,14 +30,22 @@ function main() {
   const users = read("payload/collections/Users.ts");
   const payloadConfig = read("payload.config.ts");
   const middleware = read("lib/admin/middleware.ts");
-  const payloadAuthCookie = read(
-    "node_modules/@payloadcms/next/dist/utilities/setPayloadAuthCookie.js",
+  const payloadAuthCookie = readFileSync(
+    resolveNodeModulesFile("@payloadcms/next/dist/utilities/setPayloadAuthCookie.js", root),
+    "utf8",
   );
-  const payloadLoginOp = read("node_modules/payload/dist/auth/operations/login.js");
-  const authenticateLocal = read(
-    "node_modules/payload/dist/auth/strategies/local/authenticate.js",
+  const payloadLoginOp = readFileSync(
+    resolveNodeModulesFile("payload/dist/auth/operations/login.js", root),
+    "utf8",
   );
-  const cookiesJs = read("node_modules/payload/dist/auth/cookies.js");
+  const authenticateLocal = readFileSync(
+    resolveNodeModulesFile("payload/dist/auth/strategies/local/authenticate.js", root),
+    "utf8",
+  );
+  const cookiesJs = readFileSync(
+    resolveNodeModulesFile("payload/dist/auth/cookies.js", root),
+    "utf8",
+  );
 
   check(
     "portal login uses payload.login LocalAPI (lockout path)",
@@ -227,7 +236,12 @@ function main() {
       // Logout destroys the session cookie — must remain callable without
       // requirePayloadAdminApi so restricted staff can always sign out.
       if (rel === "app/api/admin/auth/logout/route.ts") continue;
+      const strategicOperatorGate =
+        rel.includes("app/api/admin/operations/strategic-agreement/") &&
+        src.includes("getPayloadAdminUser") &&
+        src.includes("denyUnlessOperatorClientAccess");
       if (
+        !strategicOperatorGate &&
         !src.includes("requirePayloadAdminApi") &&
         !src.includes("requireStaffCapabilityApi") &&
         !src.includes("requireStaffCapabilityReadApi") &&

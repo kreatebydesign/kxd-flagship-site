@@ -7,7 +7,6 @@ import "server-only";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { staffActorFromUser } from "@/lib/staff/actor";
-import { actorHasStaffCapability } from "@/lib/staff/permissions";
 import { relUserId } from "@/lib/staff/sales/access";
 import type { SalesDoc } from "./types";
 import { type AnyDoc } from "./promote-helpers";
@@ -16,6 +15,10 @@ import {
   type InboundAssigneeCandidate,
   type InboundStaffAssignment,
 } from "./inbound-staff-assignment-policy";
+import {
+  ACTIVE_INBOUND_SALES_STAFF_ROLES,
+  isActiveSalesOperator,
+} from "./active-sales-operators";
 
 export {
   inboundAssignmentActivitySuffix,
@@ -35,7 +38,7 @@ export async function listEligibleInboundSalesAssignees(
     collection: "users" as any,
     where: {
       and: [
-        { staffRole: { equals: "business_development_specialist" } },
+        { staffRole: { in: [...ACTIVE_INBOUND_SALES_STAFF_ROLES] } },
         { staffOnboardingCompletedAt: { exists: true } },
       ],
     },
@@ -47,8 +50,7 @@ export async function listEligibleInboundSalesAssignees(
   const eligible: InboundAssigneeCandidate[] = [];
   for (const doc of users.docs) {
     const actor = staffActorFromUser(doc);
-    if (!actor?.onboardingCompletedAt) continue;
-    if (!actorHasStaffCapability(actor, "staff.sales.manage")) continue;
+    if (!isActiveSalesOperator(actor)) continue;
     eligible.push({ userId: actor.userId, displayName: actor.displayName });
   }
   return eligible;

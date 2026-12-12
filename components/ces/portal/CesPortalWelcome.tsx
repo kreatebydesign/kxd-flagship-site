@@ -9,6 +9,8 @@ export interface CesPortalWelcomeProps {
   profile: ResolvedExperienceProfile;
   clientName: string;
   websiteUrl: string | null;
+  /** Post-welcome destination (Primal management bridge preserves calendar/leads). */
+  continuePath?: string;
 }
 
 async function markWelcomeComplete(): Promise<boolean> {
@@ -17,7 +19,12 @@ async function markWelcomeComplete(): Promise<boolean> {
   return res.ok && Boolean(data.ok);
 }
 
-export function CesPortalWelcome({ profile, clientName, websiteUrl }: CesPortalWelcomeProps) {
+export function CesPortalWelcome({
+  profile,
+  clientName,
+  websiteUrl,
+  continuePath = "/portal",
+}: CesPortalWelcomeProps) {
   const router = useRouter();
   const [busy, setBusy] = useState<"review" | "continue" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -138,7 +145,7 @@ export function CesPortalWelcome({ profile, clientName, websiteUrl }: CesPortalW
             type="button"
             className="kxd-ces-btn kxd-ces-btn--ghost"
             disabled={busy != null}
-            onClick={() => void goTo("/portal", "continue")}
+            onClick={() => void goTo(continuePath, "continue")}
           >
             {busy === "continue"
               ? PORTAL_CLIENT_LANGUAGE.welcomeEntering

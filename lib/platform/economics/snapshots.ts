@@ -8,6 +8,10 @@ import type {
   PlatformEconomicsSnapshotSummary,
   PlatformEconomicsComputed,
 } from "./types";
+import {
+  economicsDomainToPayloadJson,
+  economicsPayloadJsonToInputs,
+} from "./payload-json.ts";
 
 type SnapshotDoc = {
   id: number | string;
@@ -96,10 +100,26 @@ export async function createPlatformEconomicsSnapshot(args: {
       calculationVersion: args.calculationVersion,
       capturedAt: new Date().toISOString(),
       sourceFingerprint: args.sourceFingerprint,
-      inputs: args.inputs,
-      outputs: args.outputs,
-      milestoneNotes: args.milestoneNotes,
+      inputs: economicsDomainToPayloadJson(args.inputs),
+      outputs: economicsDomainToPayloadJson(args.outputs),
+      milestoneNotes: economicsDomainToPayloadJson(args.milestoneNotes),
     },
   });
-  return doc as SnapshotDoc;
+  const inputs = economicsPayloadJsonToInputs(doc.inputs);
+  const outputs = asOutputs(doc.outputs);
+  if (!inputs || !outputs) {
+    throw new Error("Platform economics snapshot persistence returned invalid JSON.");
+  }
+  return {
+    id: doc.id,
+    label: String(doc.label),
+    calculationVersion: String(doc.calculationVersion),
+    capturedAt: String(doc.capturedAt),
+    sourceFingerprint: String(doc.sourceFingerprint),
+    inputs,
+    outputs,
+    milestoneNotes: Array.isArray(doc.milestoneNotes)
+      ? doc.milestoneNotes.map((note) => String(note))
+      : [],
+  };
 }

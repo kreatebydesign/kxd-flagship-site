@@ -3,6 +3,8 @@ import { ThemeBootScript } from "@/components/os/ThemeBootScript";
 import "../globals.css";
 import "../../design-system/os/styles/kxd-os.css";
 import "../../design-system/ces/styles/kxd-ces.css";
+import "../../design-system/os/product/kxd-product-tokens.css";
+import "../../design-system/os/product/kxd-product-portal.css";
 
 export const metadata: Metadata = {
   title: {
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PortalRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="kxd-product-family-portal" suppressHydrationWarning>
       <head>
         <ThemeBootScript />
       </head>

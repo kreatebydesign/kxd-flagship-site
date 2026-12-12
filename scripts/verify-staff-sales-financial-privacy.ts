@@ -214,6 +214,7 @@ assert.match(dataSrc, /recordedByStaffUserId:\s*actor\.userId/);
 
 const typesSrc = read("lib/staff/sales/types.ts");
 assert.doesNotMatch(typesSrc, /estimatedValue/);
+assert.doesNotMatch(typesSrc, /probability/);
 
 const policySrc = read("lib/staff/sales/policy.ts");
 assert.doesNotMatch(

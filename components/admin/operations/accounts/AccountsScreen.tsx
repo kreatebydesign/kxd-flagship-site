@@ -14,8 +14,10 @@ import {
   KxdTableRow,
   type KxdBadgeVariant,
 } from "@/components/os";
+import { FounderFinanceDataNotice } from "@/components/admin/founder-hybrid/FounderFinanceDataNotice";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import {
   OpsCard,
   OpsEmpty,
@@ -88,6 +90,7 @@ export interface AccountsScreenProps {
     top1Name: string;
     top1MRR: string;
   };
+  verifiedMrrDisplay?: string | null;
 }
 
 const TIER_LABEL: Record<string, string> = {
@@ -142,15 +145,37 @@ export function AccountsScreen({
   flagshipClientNames,
   topAccountsByMRR,
   concentration,
+  verifiedMrrDisplay = null,
 }: AccountsScreenProps) {
   return (
-    <OperationsShell activeId="accounts">
-      <KxdPage className="kxd-os-page--ops">
+    <OperationsShell activeId="accounts" showQuickActions={false}>
+      <KxdPage
+        className={[
+          "kxd-os-page--ops",
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-finance" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <OperationsPageHero
-          eyebrow="KXD OS · Strategic Account Intelligence"
-          title="Account Intelligence"
-          lead={`${dateDisplay} · Strategic signal across client health, revenue concentration, renewal pressure, and expansion opportunity.`}
+          eyebrow={FOUNDER_HYBRID_SHELL_ENABLED ? "Finance" : "KXD OS · Strategic Account Intelligence"}
+          title={FOUNDER_HYBRID_SHELL_ENABLED ? "Overview" : "Account Intelligence"}
+          lead={
+            FOUNDER_HYBRID_SHELL_ENABLED
+              ? `${dateDisplay}. Retainer concentration, renewal pressure, and relationship signal. Tracked MRR below uses client retainer fields; verified commercial MRR lives in Money Moves.`
+              : `${dateDisplay} · Strategic signal across client health, revenue concentration, renewal pressure, and expansion opportunity.`
+          }
         />
+
+        {FOUNDER_HYBRID_SHELL_ENABLED ? (
+          <FounderFinanceDataNotice
+            verifiedNote={
+              verifiedMrrDisplay
+                ? `Current verified total: ${verifiedMrrDisplay}.`
+                : "Open Money Moves for the verified commercial total."
+            }
+          />
+        ) : null}
 
         <div className="kxd-os-ops-hero-row">
           <KxdSurface variant="glass" className="kxd-os-ops-surface-padding">
@@ -179,7 +204,7 @@ export function AccountsScreen({
             <KxdTable>
               <KxdTableHead>
                 <KxdTableRow>
-                  {["Client", "Tier / Status", "Score", "MRR", "Signals"].map((heading) => (
+                  {["Client", "Tier / Status", "Score", "Tracked MRR", "Signals"].map((heading) => (
                     <KxdTableHeaderCell key={heading}>{heading}</KxdTableHeaderCell>
                   ))}
                 </KxdTableRow>

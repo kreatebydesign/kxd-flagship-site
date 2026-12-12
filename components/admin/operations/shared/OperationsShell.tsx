@@ -9,6 +9,7 @@ import { NotificationCenter } from "@/components/admin/operations/notifications"
 import { QuickActionBar } from "@/components/admin/operations/quick-actions";
 import { FounderHybridSidebarNav } from "@/components/admin/founder-hybrid/FounderHybridSidebarNav";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
+import { resolveFounderActiveNavId } from "@/lib/admin/founder-hybrid/navigation";
 import { OperationsSidebarNav } from "./OperationsSidebarNav";
 import { OperationsRouteProgress } from "./OperationsRouteProgress";
 import { OperatorNavLink } from "./OperatorNavLink";
@@ -19,13 +20,20 @@ import {
 import { getEditionOperationsNavGroups } from "@/lib/editions/navigation";
 import { StaffSignOutButton } from "@/components/admin/operations/staff/StaffSignOutButton";
 import { useStaffNavContext } from "@/components/admin/operations/staff/StaffNavContext";
-import { useOperationsChromeContext } from "./OperationsChromeContext";
+import {
+  useOperationsChromeContext,
+  type OperationsChromeState,
+} from "./OperationsChromeContext";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 
 /**
  * Restricted-staff chrome — Portfolio, Relationship Events, and Timeline stay out.
  * Page allowlists in `lib/staff/permissions.ts` enforce the same boundary on direct URLs.
  */
-function buildStaffNavGroups(showSalesDevelopmentNav: boolean): OperationsNavGroup[] {
+function buildStaffNavGroups(
+  showSalesDevelopmentNav: boolean,
+  salesNavLabel: string,
+): OperationsNavGroup[] {
   const items: OperationsNavGroup["items"] = [
     { id: "staff", label: "Staff home", href: "/admin/operations/staff" },
     { id: "staff-my-work", label: "My work", href: "/admin/operations/staff/my-work" },
@@ -38,7 +46,7 @@ function buildStaffNavGroups(showSalesDevelopmentNav: boolean): OperationsNavGro
   if (showSalesDevelopmentNav) {
     items.push({
       id: "staff-sales",
-      label: "Sales development",
+      label: salesNavLabel,
       href: "/admin/operations/staff/sales",
     });
   }
@@ -73,6 +81,20 @@ export interface OperationsShellProps {
   showQuickActions?: boolean;
 }
 
+function useFounderNavHashSync(patch: ((partial: Partial<OperationsChromeState>) => void) | undefined) {
+  const pathname = usePathname() ?? "";
+
+  useEffect(() => {
+    if (!FOUNDER_HYBRID_SHELL_ENABLED || !patch) return;
+    const apply = () => {
+      patch({ activeId: resolveFounderActiveNavId(pathname, window.location.hash) });
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, [pathname, patch]);
+}
+
 export function OperationsShellFrame({
   activeId,
   dateDisplay,
@@ -81,10 +103,10 @@ export function OperationsShellFrame({
   variant = "full",
   showQuickActions = true,
 }: OperationsShellProps) {
-  const { showSalesDevelopmentNav } = useStaffNavContext();
+  const { showSalesDevelopmentNav, salesNavLabel } = useStaffNavContext();
   const navGroups =
     variant === "staff"
-      ? buildStaffNavGroups(showSalesDevelopmentNav)
+      ? buildStaffNavGroups(showSalesDevelopmentNav, salesNavLabel)
       : getEditionOperationsNavGroups();
   const isStaff = variant === "staff";
   const founderHybrid = FOUNDER_HYBRID_SHELL_ENABLED && !isStaff;
@@ -92,6 +114,8 @@ export function OperationsShellFrame({
     ? "kxd-os-shell--app kxd-founder-hybrid"
     : "kxd-os-shell--app";
   const pathname = usePathname() ?? "";
+  const chrome = useOperationsChromeContext();
+  useFounderNavHashSync(chrome?.mode === "layout" ? chrome.patch : undefined);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileNavId = "kxd-founder-mobile-nav";
@@ -117,6 +141,12 @@ export function OperationsShellFrame({
     document.documentElement.classList.toggle("kxd-founder-mobile-nav-open", mobileNavOpen);
     return () => document.documentElement.classList.remove("kxd-founder-mobile-nav-open");
   }, [mobileNavOpen]);
+
+  useEffect(() => {
+    if (!founderHybrid) return;
+    document.documentElement.classList.add("kxd-founder-hybrid-root");
+    return () => document.documentElement.classList.remove("kxd-founder-hybrid-root");
+  }, [founderHybrid]);
 
   const appClass = [
     "kxd-os-app",
@@ -217,17 +247,25 @@ export function OperationsShellFrame({
  * page props and renders children only so navigation does not remount the sidebar.
  */
 export function OperationsShell(props: OperationsShellProps) {
+  const inProductShell = useProductShellActive();
   const chrome = useOperationsChromeContext();
+
+  if (inProductShell) {
+    return <>{props.children}</>;
+  }
 
   useLayoutEffect(() => {
     if (chrome?.mode !== "layout") return;
-    chrome.patch({
+    const partial: Partial<OperationsChromeState> = {
       activeId: props.activeId,
-      dateDisplay: props.dateDisplay,
-      clientId: props.clientId,
       variant: props.variant ?? "full",
-      showQuickActions: props.showQuickActions ?? true,
-    });
+    };
+    if (props.dateDisplay !== undefined) partial.dateDisplay = props.dateDisplay;
+    if (props.clientId !== undefined) partial.clientId = props.clientId;
+    if (props.showQuickActions !== undefined) {
+      partial.showQuickActions = props.showQuickActions;
+    }
+    chrome.patch(partial);
   }, [
     chrome,
     props.activeId,

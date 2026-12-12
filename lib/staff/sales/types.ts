@@ -1,5 +1,7 @@
 import type { AttentionKind } from "@/lib/sales/attention";
 import type { NextAction } from "@/lib/sales/next-action";
+import type { StaffOpportunityIndicators } from "./indicators";
+import type { StaffSalesExperience } from "./experience";
 
 export type StaffSalesProspectRow = {
   id: number;
@@ -26,6 +28,7 @@ export type StaffSalesActivityRow = {
 };
 
 export type StaffSalesListData = {
+  experience: StaffSalesExperience;
   prospects: StaffSalesProspectRow[];
   attention: StaffSalesProspectRow[];
   counts: {
@@ -33,6 +36,7 @@ export type StaffSalesListData = {
     open: number;
     overdue: number;
     dueToday: number;
+    stalled: number;
   };
   generatedAt: string;
 };
@@ -45,7 +49,7 @@ export type StaffSalesDetailData = {
     industry: string | null;
     notes: string | null;
     nextActionNote: string | null;
-    probability: number | null;
+    indicators: StaffOpportunityIndicators;
     createdAt: string;
     isOperatorControlled: boolean;
   };

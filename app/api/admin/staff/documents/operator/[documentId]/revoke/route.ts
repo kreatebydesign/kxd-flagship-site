@@ -9,7 +9,7 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ documentId: string }> },
 ) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const documentId = Number((await context.params).documentId);

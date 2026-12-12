@@ -14,6 +14,8 @@ import {
   OpsStatusBadge,
 } from "@/components/admin/operations/shared/OpsBriefing";
 import { KxdPage } from "@/components/os";
+import { StaffSalesSubnav } from "@/components/admin/operations/staff/StaffSalesSubnav";
+import { useStaffSalesExperience } from "@/components/admin/operations/staff/StaffSalesExperienceContext";
 import type { StaffSalesListData, StaffSalesProspectRow } from "@/lib/staff/sales/types";
 
 function attentionVariant(
@@ -64,6 +66,7 @@ function ProspectRow({ row }: { row: StaffSalesProspectRow }) {
 }
 
 export function StaffSalesScreen({ data }: { data: StaffSalesListData }) {
+  const experience = useStaffSalesExperience();
   const router = useRouter();
   const [showCreate, setShowCreate] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -115,10 +118,12 @@ export function StaffSalesScreen({ data }: { data: StaffSalesListData }) {
     <OperationsShell activeId="staff-sales" variant="staff">
       <KxdPage className="kxd-os-page--ops kxd-os-page--staff">
         <OperationsPageHero
-          eyebrow="Business development"
-          title="Sales development"
-          lead="Your prospects, outreach, and follow-ups — scoped to you. Pricing, proposals, and closing stay with Matt."
+          eyebrow={experience.workspaceTitle}
+          title={experience.welcomeLine}
+          lead={experience.heroLead}
         />
+
+        <StaffSalesSubnav items={experience.nav} />
 
         <p className="kxd-os-meta" style={{ marginBottom: "1.25rem" }}>
           <Link href="/admin/operations/staff" className="kxd-os-link-quiet">
@@ -143,6 +148,11 @@ export function StaffSalesScreen({ data }: { data: StaffSalesListData }) {
               label: "Due today",
               value: String(data.counts.dueToday),
               sub: "Follow-ups",
+            },
+            {
+              label: "Stalled",
+              value: String(data.counts.stalled),
+              sub: "Needs a touch",
             },
           ]}
         />
@@ -234,7 +244,7 @@ export function StaffSalesScreen({ data }: { data: StaffSalesListData }) {
             <OpsCard className="kxd-os-ops-card-padding">
               <OpsEmpty message="No prospects yet" />
               <p style={{ marginTop: "0.75rem" }}>
-                Add a qualified prospect when you have a real $7.5k–$20k+ website opportunity.
+                Add a qualified prospect when you have genuine fit and credible opportunity signals.
                 Log every outreach here so Matt can see history before discovery calls.
               </p>
             </OpsCard>

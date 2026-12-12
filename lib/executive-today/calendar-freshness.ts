@@ -65,7 +65,7 @@ export function buildDayShapeCalendarLine(input: {
   calendarAvailable: boolean;
   calendarFailureMessage: string | null;
 }): string {
-  if (input.calendarAvailable !== false) {
+  if (input.calendarAvailable) {
     return "Schedule quiet for now — your time is still yours.";
   }
   if (isCalendarNotConnectedMessage(input.calendarFailureMessage)) {

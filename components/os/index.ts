@@ -71,3 +71,15 @@ export type {
 export type { KxdBadgeVariant } from "./KxdBadge";
 export type { KxdButtonVariant, KxdButtonSize } from "./KxdButton";
 export type { KxdSurfaceVariant } from "./KxdSurface";
+
+export {
+  FlagshipExperienceAttacher,
+  useFlagshipExperienceActive,
+  FLAGSHIP_EXPERIENCE_CLASS,
+  FounderNavIcon,
+  FlagshipPipelineDonut,
+  FlagshipActivitySeries,
+  FlagshipTeamPerformance,
+  FlagshipAchievementRecognition,
+} from "./flagship";
+export type { FlagshipAchievement } from "./flagship";

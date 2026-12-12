@@ -134,7 +134,14 @@ import { ReportTemplates } from "./payload/collections/ReportTemplates.ts";
 import { ResearchLeads } from "./payload/collections/ResearchLeads.ts";
 import { Retainers } from "./payload/collections/Retainers.ts";
 import { SalesActivities } from "./payload/collections/SalesActivities.ts";
+import { SalesAchievementEvents } from "./payload/collections/SalesAchievementEvents.ts";
+import { SalesMeetingBookings } from "./payload/collections/SalesMeetingBookings.ts";
+import { SalesRadarReviews } from "./payload/collections/SalesRadarReviews.ts";
 import { SalesLeads } from "./payload/collections/SalesLeads.ts";
+import { SalesLeadAssignmentEvents } from "./payload/collections/SalesLeadAssignmentEvents.ts";
+import { SalesProspectSuppressions } from "./payload/collections/SalesProspectSuppressions.ts";
+import { KxdServiceCatalogItems } from "./payload/collections/KxdServiceCatalogItems.ts";
+import { KxdBrandDocumentTemplates } from "./payload/collections/KxdBrandDocumentTemplates.ts";
 import { Reviews } from "./payload/collections/Reviews.ts";
 import { Services } from "./payload/collections/Services.ts";
 import { SocialPostRequests } from "./payload/collections/SocialPostRequests.ts";
@@ -337,6 +344,10 @@ export default buildConfig({
     ClientSuccessPlans,
     SuccessCheckIns,
     SalesLeads,
+    SalesLeadAssignmentEvents,
+    SalesProspectSuppressions,
+    KxdServiceCatalogItems,
+    KxdBrandDocumentTemplates,
     Proposals,
     ProposalTemplates,
     ProposalSections,
@@ -356,6 +367,9 @@ export default buildConfig({
     ProposalAgreements,
     ProposalViewEvents,
     SalesActivities,
+    SalesMeetingBookings,
+    SalesAchievementEvents,
+    SalesRadarReviews,
     MonthlyReports,
     ReportingFacts,
     ReportingSyncStates,

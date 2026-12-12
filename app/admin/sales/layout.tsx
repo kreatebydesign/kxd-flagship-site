@@ -3,18 +3,20 @@
  */
 import type { Metadata } from "next";
 import { trustedLayoutReturnPath } from "@/lib/admin/trusted-layout-return-path";
-import { ThemeBootScript } from "@/components/os/ThemeBootScript";
+import { AdminProductDocumentLayout } from "@/components/os/product/AdminProductDocumentLayout";
 import "../../globals.css";
 import "../../../design-system/os/styles/kxd-os.css";
 import "../../../design-system/os/styles/founder-hybrid.css";
-import { StudioOperationsChrome } from "@/components/admin/operations/shared/StudioOperationsChrome";
+import "../../../design-system/os/styles/experience-composition.css";
+import "../../../design-system/os/flagship/index.css";
+import "../../../design-system/os/product/index.css";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export const metadata: Metadata = {
   title: "KXD OS · Sales",
-  description: "KXD Sales Engine — pipeline, proposals, and forecast.",
+  description: "Sales — opportunities, prospects, meetings, and proposals.",
   robots: { index: false, follow: false },
 };
 
@@ -36,13 +38,8 @@ export default async function SalesLayout({
   await requireStaffAwarePage(returnPath);
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <ThemeBootScript />
-      </head>
-      <body className="antialiased">
-        <StudioOperationsChrome>{children}</StudioOperationsChrome>
-      </body>
-    </html>
+    <AdminProductDocumentLayout activeId="sales-pipeline" shell="founder">
+      {children}
+    </AdminProductDocumentLayout>
   );
 }

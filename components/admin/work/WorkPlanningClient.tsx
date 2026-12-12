@@ -34,6 +34,7 @@ import { WorkPlanningViews } from "@/components/admin/work/WorkPlanningViews";
 import type { WorkListItem } from "@/lib/work/types";
 import { useOperationsChromeContext } from "@/components/admin/operations/shared/OperationsChromeContext";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 
 function parseFiltersFromMemory(raw: Record<string, unknown>): WorkViewFilters {
   return {
@@ -188,8 +189,10 @@ export function WorkPlanningClient({
   }, [view.counts]);
 
   const chrome = useOperationsChromeContext();
+  const inProductShell = useProductShellActive();
   const embeddedInFounderChrome =
-    FOUNDER_HYBRID_SHELL_ENABLED && chrome?.mode === "layout";
+    inProductShell ||
+    (FOUNDER_HYBRID_SHELL_ENABLED && chrome?.mode === "layout");
 
   const planningSurface = (
     <>
@@ -197,7 +200,11 @@ export function WorkPlanningClient({
         className={[
           "kxd-os-work-engine",
           "kxd-os-work-engine--planning",
-          embeddedInFounderChrome ? "kxd-os-work-engine--founder-hybrid kxd-founder-page" : "",
+          embeddedInFounderChrome
+            ? inProductShell
+              ? "kxd-product-page"
+              : "kxd-os-work-engine--founder-hybrid kxd-founder-page"
+            : "",
         ]
           .filter(Boolean)
           .join(" ")}
@@ -217,13 +224,22 @@ export function WorkPlanningClient({
         ) : null}
 
         <main className="kxd-os-work-engine__main kxd-os-work-engine__main--planning">
-            <header className="kxd-os-work-engine__hero">
-              <p className="kxd-founder-today__eyebrow">Work</p>
-              <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">{greeting}</h1>
-              <p className="kxd-os-work-engine__lede kxd-founder-work__lede">
-                {dateDisplay}. Plan the day. Move what matters. Leave the rest.
-              </p>
-              <p className="kxd-os-work-engine__stats">{statsLine}</p>
+            <header className="kxd-os-work-engine__hero kxd-founder-work__hero">
+              <div className="kxd-founder-work__hero-main">
+                <p className="kxd-founder-today__eyebrow">Work</p>
+                <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">Work queue</h1>
+                <p className="kxd-os-work-engine__lede kxd-founder-work__lede">
+                  {embeddedInFounderChrome
+                    ? `${dateDisplay}. Plan execution, filters, and what moves next.`
+                    : `${greeting} ${dateDisplay}. Plan the day. Move what matters.`}
+                </p>
+                <p className="kxd-os-work-engine__stats">{statsLine}</p>
+              </div>
+              {embeddedInFounderChrome ? (
+                <div className="kxd-founder-work__hero-actions">
+                  <WorkComposerTrigger />
+                </div>
+              ) : null}
             </header>
 
             <WorkPlanningViews

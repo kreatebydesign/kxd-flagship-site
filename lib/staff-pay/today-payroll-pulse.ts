@@ -15,6 +15,9 @@ export type TodayPayrollPulse = {
 export async function loadTodayPayrollPulse(): Promise<TodayPayrollPulse | null> {
   try {
     const workspace = await loadPayrollFounderWorkspace();
+    if (!workspace) {
+      return null;
+    }
     const tyler =
       workspace.employees.find((e) => e.wagesOutstandingCents > 0) ??
       workspace.employees[0];
