@@ -7,7 +7,7 @@
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
 | Founder verdict | **NOT APPROVED** for production until Matt re-reviews post-P1. Obsidian sidebar direction **approved**. |
-| Commits | `c46b54e5` consolidated nav → **P1 completion commit pending** (`git log -1` after pull) |
+| Commits | `c46b54e5` consolidated nav → `c27b9893` P1 completion |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
