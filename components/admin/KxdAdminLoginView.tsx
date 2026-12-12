@@ -7,6 +7,8 @@ import { staffLandingPathForUser } from "@/lib/staff/load";
 import { isRestrictedStaff } from "@/lib/staff/permissions";
 import { PayloadLogo } from "./PayloadLogo";
 import { KxdAdminLoginForm } from "./KxdAdminLoginForm";
+import { KxdAdminLocalDevLoginNotice } from "./KxdAdminLocalDevLoginNotice";
+import { getLocalDevAuthPublicHint } from "@/lib/sales-intelligence/dev/local-dev-auth";
 
 /**
  * Custom Payload Admin Login view.
@@ -60,6 +62,8 @@ export function KxdAdminLoginView({
       ? collections[userSlug as keyof typeof collections]
       : undefined;
   const collectionConfig = authCollection?.config;
+  const localDevHint = getLocalDevAuthPublicHint();
+
   const localStrategyDisabled = Boolean(
     collectionConfig?.auth &&
       "disableLocalStrategy" in collectionConfig.auth &&
@@ -74,8 +78,12 @@ export function KxdAdminLoginView({
           Enter your business. Today is waiting.
         </p>
       </div>
+      <KxdAdminLocalDevLoginNotice />
       {!localStrategyDisabled ? (
-        <KxdAdminLoginForm searchParams={searchParams} />
+        <KxdAdminLoginForm
+          searchParams={searchParams}
+          localFounderDevEmail={localDevHint.enabled ? localDevHint.founderDevEmail : null}
+        />
       ) : null}
     </div>
   );

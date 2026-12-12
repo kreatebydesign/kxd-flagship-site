@@ -1,0 +1,4 @@
+# Copy to .credentials/kxd-sales-staging-cert.env (gitignored). Preview Neon only — never production main.
+KXD_SALES_STAGING_POSTGRES_CERTIFY=1
+KXD_SALES_STAGING_DATABASE_URL=
+KXD_SERVER_ONLY_SHIM=1

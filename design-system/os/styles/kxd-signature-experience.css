@@ -1,0 +1,358 @@
+/**
+ * KXD Signature — full-shell exploration (dev-only via html.kxd-signature-experience).
+ */
+
+html.kxd-signature-experience {
+  --kxd-sig-gold: #c2aa72;
+  --kxd-sig-monogram: #c5a65c;
+  --kxd-sig-graphite: #141416;
+  --kxd-sig-carbon: #1e1e22;
+  --kxd-sig-platinum: #e8e4dc;
+  --kxd-sig-ink: #f7f5f0;
+  --kxd-sig-muted: #b8b4ac;
+  --kxd-sig-line: rgba(194, 170, 114, 0.22);
+  --kxd-sig-elevated: #26262c;
+}
+
+html.kxd-signature-experience .kxd-exec-workspace {
+  background: var(--kxd-sig-graphite);
+}
+
+html.kxd-signature-experience .kxd-exec-header {
+  background: var(--kxd-sig-carbon) !important;
+  border-bottom: 1px solid var(--kxd-sig-line) !important;
+  color: var(--kxd-sig-ink);
+}
+
+html.kxd-signature-experience .kxd-exec-header__workspace {
+  color: var(--kxd-sig-muted) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+}
+
+html.kxd-signature-experience .kxd-exec-header__workspace:hover {
+  color: var(--kxd-sig-ink) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+html.kxd-signature-experience .kxd-exec-header__workspace.is-active {
+  color: var(--kxd-sig-ink) !important;
+  background: rgba(194, 170, 114, 0.16) !important;
+  box-shadow: inset 0 -2px 0 var(--kxd-sig-gold);
+}
+
+html.kxd-signature-experience .kxd-exec-header__current {
+  color: var(--kxd-sig-platinum) !important;
+}
+
+html.kxd-signature-experience .kxd-exec-header__action {
+  color: var(--kxd-sig-muted) !important;
+}
+
+html.kxd-signature-experience .kxd-exec-header__action:hover {
+  color: var(--kxd-sig-ink) !important;
+}
+
+html.kxd-signature-experience .kxd-os-shell.kxd-founder-hybrid .kxd-os-sidebar {
+  background: #111113 !important;
+}
+
+html.kxd-signature-experience .kxd-os-shell.kxd-founder-hybrid .kxd-os-app__main {
+  background: var(--kxd-sig-graphite) !important;
+}
+
+html.kxd-signature-experience .kxd-signature-canvas {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 1.25rem 2.5rem;
+  color: var(--kxd-sig-ink);
+}
+
+.kxd-signature-canvas a {
+  color: var(--kxd-sig-gold);
+}
+
+.kxd-signature-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1rem;
+  background: var(--kxd-sig-carbon);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.kxd-signature-mode-bar a {
+  text-decoration: none;
+  color: var(--kxd-sig-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.kxd-signature-mode-bar a[aria-current="page"] {
+  color: var(--kxd-sig-ink);
+  background: rgba(194, 170, 114, 0.18);
+  font-weight: 600;
+}
+
+.kxd-signature-mode-bar--on-light {
+  background: rgba(194, 170, 114, 0.1);
+  border-color: rgba(194, 170, 114, 0.45);
+  color: #1a1a1c;
+}
+
+.kxd-signature-mode-bar--on-light a {
+  color: #3d3a34;
+}
+
+.kxd-signature-mode-bar--on-light a[aria-current="page"] {
+  color: #1a1a1c;
+  background: rgba(194, 170, 114, 0.22);
+}
+
+.kxd-signature-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+  gap: 1.25rem;
+  align-items: stretch;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 1100px) {
+  .kxd-signature-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kxd-signature-hero__identity {
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(145deg, var(--kxd-sig-carbon) 0%, #18181c 100%);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 12px;
+}
+
+.kxd-signature-hero__title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--kxd-sig-ink);
+}
+
+.kxd-signature-hero__lead {
+  margin: 0.65rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--kxd-sig-muted);
+  max-width: 48ch;
+}
+
+.kxd-signature-focal {
+  padding: 1.5rem;
+  background: var(--kxd-sig-elevated);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kxd-signature-focal__value {
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--kxd-sig-gold);
+  line-height: 1;
+}
+
+.kxd-signature-focal__label {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--kxd-sig-platinum);
+}
+
+.kxd-signature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 1200px) {
+  .kxd-signature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kxd-signature-panel {
+  background: var(--kxd-sig-carbon);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+}
+
+.kxd-signature-panel__heading {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--kxd-sig-platinum);
+  letter-spacing: -0.01em;
+}
+
+.kxd-signature-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .kxd-signature-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kxd-signature-metric {
+  padding: 1rem 1.1rem;
+  background: var(--kxd-sig-carbon);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 10px;
+}
+
+.kxd-signature-metric__value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--kxd-sig-ink);
+}
+
+.kxd-signature-metric__label {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--kxd-sig-muted);
+}
+
+.kxd-signature-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kxd-signature-bar-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr 2.5rem;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.kxd-signature-bar-row__track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kxd-signature-bar-row__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--kxd-sig-monogram), var(--kxd-sig-gold));
+  border-radius: 4px;
+}
+
+.kxd-signature-opp {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.kxd-signature-opp:last-child {
+  border-bottom: none;
+}
+
+.kxd-signature-opp__summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.kxd-signature-opp__summary::-webkit-details-marker {
+  display: none;
+}
+
+.kxd-signature-opp__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--kxd-sig-ink);
+}
+
+.kxd-signature-opp__meta {
+  font-size: 0.875rem;
+  color: var(--kxd-sig-muted);
+  margin-top: 0.2rem;
+}
+
+.kxd-signature-opp__badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(194, 170, 114, 0.15);
+  color: var(--kxd-sig-gold);
+  white-space: nowrap;
+}
+
+.kxd-signature-opp__body {
+  padding: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kxd-signature-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--kxd-sig-ink);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--kxd-sig-line);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kxd-signature-btn:hover {
+  background: rgba(194, 170, 114, 0.12);
+  border-color: var(--kxd-sig-gold);
+}
+
+.kxd-signature-btn--primary {
+  background: rgba(194, 170, 114, 0.2);
+  border-color: var(--kxd-sig-gold);
+  color: var(--kxd-sig-ink);
+}
+
+.kxd-signature-achievement {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.9375rem;
+}
+
+.kxd-signature-empty {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--kxd-sig-muted);
+  padding: 0.5rem 0;
+}

@@ -78,16 +78,15 @@ async function upsertExecutiveProfile(clientId: number, clientName: string): Pro
 
   if (existing.docs[0]) {
     const profile = existing.docs[0] as AnyDoc;
-    const patch: AnyDoc = {
-      internalPriority: "critical",
-      estimatedAnnualValue,
-      relationshipStatus: "active",
-      clientTier: "A",
-    };
     await payload.update({
       collection: "executive-client-profiles" as never,
       id: profile.id,
-      data: patch,
+      data: {
+        internalPriority: "critical",
+        estimatedAnnualValue,
+        relationshipStatus: "active",
+        clientTier: "A",
+      } as never,
       overrideAccess: true,
     });
     return;
@@ -102,7 +101,7 @@ async function upsertExecutiveProfile(clientId: number, clientName: string): Pro
       estimatedAnnualValue,
       relationshipStatus: "active",
       clientTier: "A",
-    },
+    } as never,
     overrideAccess: true,
   });
 }
@@ -180,7 +179,7 @@ export async function upsertPrimalStrategicAgreementDraft(): Promise<PrimalStrat
           },
         },
         lifecyclePackage: lifecycle,
-      },
+      } as never,
       overrideAccess: true,
     });
   } else {
@@ -219,7 +218,7 @@ export async function upsertPrimalStrategicAgreementDraft(): Promise<PrimalStrat
           },
         },
         lifecyclePackage: lifecycle,
-      },
+      } as never,
       overrideAccess: true,
     })) as AnyDoc;
     contractId = Number(createdDoc.id);

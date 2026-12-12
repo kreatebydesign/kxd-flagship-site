@@ -38,6 +38,7 @@ export function resolveStudioShowQuickActions(pathname: string): boolean {
   if (pathname === "/admin/operations/today") return false;
   if (pathname === "/admin/work" || pathname.startsWith("/admin/work/")) return false;
   if (pathname === "/admin/sales" || pathname.startsWith("/admin/sales/")) return false;
+  if (pathname.startsWith("/admin/operations/design-system/flagship-review")) return false;
   return true;
 }
 

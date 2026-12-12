@@ -34,6 +34,7 @@ import { WorkPlanningViews } from "@/components/admin/work/WorkPlanningViews";
 import type { WorkListItem } from "@/lib/work/types";
 import { useOperationsChromeContext } from "@/components/admin/operations/shared/OperationsChromeContext";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
+import { useProductShellActive } from "@/components/os/product/ProductShellContext";
 
 function parseFiltersFromMemory(raw: Record<string, unknown>): WorkViewFilters {
   return {
@@ -188,8 +189,10 @@ export function WorkPlanningClient({
   }, [view.counts]);
 
   const chrome = useOperationsChromeContext();
+  const inProductShell = useProductShellActive();
   const embeddedInFounderChrome =
-    FOUNDER_HYBRID_SHELL_ENABLED && chrome?.mode === "layout";
+    inProductShell ||
+    (FOUNDER_HYBRID_SHELL_ENABLED && chrome?.mode === "layout");
 
   const planningSurface = (
     <>
@@ -197,7 +200,11 @@ export function WorkPlanningClient({
         className={[
           "kxd-os-work-engine",
           "kxd-os-work-engine--planning",
-          embeddedInFounderChrome ? "kxd-os-work-engine--founder-hybrid kxd-founder-page" : "",
+          embeddedInFounderChrome
+            ? inProductShell
+              ? "kxd-product-page"
+              : "kxd-os-work-engine--founder-hybrid kxd-founder-page"
+            : "",
         ]
           .filter(Boolean)
           .join(" ")}

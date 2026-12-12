@@ -144,6 +144,45 @@ function buildShiftLine(
   };
 }
 
+async function loadStaffMyTimePayPageWithoutPostgres(
+  actor: StaffActor,
+): Promise<StaffMyTimePayPageData> {
+  const staffUserId = actor.userId;
+  const [payPeriodPayroll, settlementView] = await Promise.all([
+    loadStaffPayPeriodPayrollPresentation(staffUserId),
+    loadStaffPayrollSettlementView(staffUserId),
+  ]);
+
+  return {
+    payPeriodPayroll,
+    paymentReferencesById: {},
+    settlementView,
+    viewer: { userId: staffUserId, displayName: actor.displayName },
+    hourlyRateCents: 0,
+    grossBeforeTaxDisclaimer: GROSS_BEFORE_TAX,
+    preliminaryDisclaimer: PRELIMINARY_DISCLAIMER,
+    paymentRecordedDisclaimer: `${PAYMENT_RECORDED_LEGACY} Pay period tables require Postgres; local SQLite certification shows shell and disclaimers only.`,
+    periods: [],
+    provisionalHistorical: null,
+    ownerApprovedHistoricalEntries: [],
+    oct21Reconciliation: TYLER_OCT_21_2026_RECONCILIATION,
+    summaryTotals: {
+      verifiedPreliminaryGrossCents: 0,
+      ownerApprovedHistoricalGrossCents: null,
+      ownerApprovedHistoricalMinutes: null,
+      pendingProposedHistoricalGrossCents: null,
+      documentedGrossSubtotalCents: null,
+      settledGrossCents: null,
+      outstandingGrossCents: null,
+      wageLedgerReady: false,
+      combinedIllustrativeDisclaimer: COMBINED_DISCLAIMER,
+    },
+    wageSettlement: null,
+    myRequests: [],
+    documentedOutsideClockEvents: loadDocumentedOutsideClockEvents(),
+  };
+}
+
 export async function loadStaffMyTimePayPage(actor: StaffActor): Promise<StaffMyTimePayPageData> {
   assertStaffCapability(actor, "staff.time.read.self");
   const staffUserId = actor.userId;
@@ -151,7 +190,7 @@ export async function loadStaffMyTimePayPage(actor: StaffActor): Promise<StaffMy
   const payload = await getPayload({ config });
   const db = getConnectPostgresExecutor(payload);
   if (!db) {
-    throw new Error("STAFF_MY_TIME_PAY_REQUIRES_POSTGRES");
+    return loadStaffMyTimePayPageWithoutPostgres(actor);
   }
 
   const employmentResult = await db.execute(

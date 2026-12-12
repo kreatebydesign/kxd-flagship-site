@@ -87,12 +87,15 @@ function formatEventDate(iso: string | null | undefined): string | null {
  * Build a compact Sales activity summary from populated OI fields only.
  * Empty/null values are omitted — never emit "Grade: null" style lines.
  */
+export type OpportunityIntelligenceSummaryAudience = "operator" | "staff";
+
 export function buildOpportunityIntelligencePromoteSummary(
   input: OpportunityIntelligenceSnapshotInput,
+  audience: OpportunityIntelligenceSummaryAudience = "operator",
 ): string | null {
   const lines: string[] = [];
 
-  if (input.grade?.trim()) {
+  if (audience === "operator" && input.grade?.trim()) {
     lines.push(`Grade: ${input.grade.trim()}`);
   }
 
@@ -116,11 +119,13 @@ export function buildOpportunityIntelligencePromoteSummary(
     lines.push(`Urgency: ${RESEARCH_URGENCY_LABEL[urgency] ?? urgency}`);
   }
 
-  const band = input.commercialBand?.trim();
-  if (band) {
-    lines.push(
-      `Commercial potential: ${RESEARCH_COMMERCIAL_BAND_LABEL[band] ?? band}`,
-    );
+  if (audience === "operator") {
+    const band = input.commercialBand?.trim();
+    if (band) {
+      lines.push(
+        `Commercial potential: ${RESEARCH_COMMERCIAL_BAND_LABEL[band] ?? band}`,
+      );
+    }
   }
 
   const channel = input.recommendedChannel?.trim();

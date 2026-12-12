@@ -10,6 +10,7 @@ import { resolveResearchContactDisplay } from "@/lib/research-leads/intake";
 import { buildOpportunityIntelligencePromoteSummary } from "@/lib/research-leads/opportunity-intelligence";
 import { logSalesActivity } from "./activities";
 import { initialResponseDueAt } from "./follow-up-policy";
+import { evaluateProspectAcquisitionEligibility } from "./prospect-eligibility-guard";
 import type { SalesDoc } from "./types";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,6 +132,20 @@ export async function promoteResearchLeadToSales(
   const { companyName, contactName } = prospectNames(research, contact.contactEmail);
   const juniorId = relId(research.juniorCreatorUser);
   const sourcedByName = String(research.researcherName ?? "").trim() || null;
+
+  const eligibility = await evaluateProspectAcquisitionEligibility(
+    {
+      companyName,
+      email: contact.contactEmail,
+      website: contact.opportunityUrl,
+      opportunityUrl: contact.opportunityUrl,
+      phone: contact.contactPhone,
+    },
+    "research_promote",
+  );
+  if (!eligibility.allowed) {
+    return { ok: false, message: eligibility.error, code: "conflict" };
+  }
 
   try {
     const created = (await payload.create({

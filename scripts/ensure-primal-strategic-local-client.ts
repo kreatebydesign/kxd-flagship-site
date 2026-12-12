@@ -36,7 +36,7 @@ async function main() {
 
   const created = (await payload.create({
     collection: "clients" as never,
-    data: PRIMAL,
+    data: PRIMAL as never,
     overrideAccess: true,
   })) as { id: number };
 
