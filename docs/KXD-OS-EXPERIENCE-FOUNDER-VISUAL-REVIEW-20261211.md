@@ -7,7 +7,7 @@
 | Worktree | `.worktrees/kxd-os-experience-optimization-20261210` |
 | Branch | `design/kxd-os-experience-optimization-20261210` |
 | Founder verdict | **NOT APPROVED** for production until Matt re-reviews post-P1. Obsidian sidebar direction **approved**. |
-| Commits | `c46b54e5` consolidated nav → `c27b9893` P1 completion |
+| Commits | `c27b9893` P1 → **scroll correction commit pending** |
 | Local dev | **http://localhost:3014** (keep running for Matt) |
 | LAN | http://192.168.1.199:3014 |
 
@@ -39,6 +39,25 @@ Sign in: **http://localhost:3014/admin/login**
 | Team | http://localhost:3014/admin/operations/staff/oversight |
 | Insights | http://localhost:3014/admin/operations/intelligence |
 | Settings | http://localhost:3014/admin/operations/settings |
+
+## Scroll correction (12 Dec 2026)
+
+**Root cause:** Founder studio uses a **persistent** `OperationsShellFrame`; the scrolling element is `.kxd-os-app__main` (`overflow-y: auto`). Browser and layout scroll position were retained across route changes because the previous controller only ran on pathname change in `useEffect` (after paint), skipped the first load, and competed with `scrollIntoView` on Team/Payroll.
+
+**Fix:** Central `lib/admin/founder-hybrid/workspace-scroll.ts` + `FounderWorkspaceScroll` on `ExecutiveWorkspaceShell` with `history.scrollRestoration = "manual"`, `useLayoutEffect`, double `requestAnimationFrame` settle, hash/`popstate` handling, and **explicit payroll hash** scroll inside the main pane (removed page-local `scrollIntoView`).
+
+**Runtime evidence:**
+
+```bash
+npx tsx scripts/resolve-experience-qa-fixtures.ts
+QA_BASE_URL=http://localhost:3014 npx tsx scripts/verify-founder-workspace-scroll.ts
+```
+
+26 navigation checks (13 routes × desktop/mobile): **all pass** (`scrollTop === 0` after hydration; payroll hash `scrollTop > 40`).
+
+**Certification after scroll + fixture resolve:** `storage/perf/experience-certification-20261210/2026-12-12T01-59-12-968Z/after-scroll-correction/` — **56/56** manifest checks (strategic agreement contract **1** via `.payload/experience-qa-fixtures.json`).
+
+**Payroll console noise (classified):** `scripts/investigate-payroll-console.ts` — single React warning tied to **Next.js devtools chunk in dev** (`next-devtools`), not founder product logic; no production impact expected.
 
 ## P1 completion (12 Dec 2026)
 

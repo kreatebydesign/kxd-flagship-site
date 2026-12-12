@@ -28,7 +28,22 @@ function loadClientId(): string {
 }
 
 function loadContractId(): string {
-  return process.env.KXD_STRATEGIC_QA_CONTRACT_ID?.trim() || "9";
+  const env = process.env.KXD_STRATEGIC_QA_CONTRACT_ID?.trim();
+  if (env) return env;
+  const fixtureCandidates = [
+    path.join(process.cwd(), ".payload/experience-qa-fixtures.json"),
+    path.join(process.cwd(), "../../.payload/experience-qa-fixtures.json"),
+  ];
+  for (const fixturePath of fixtureCandidates) {
+    if (!fs.existsSync(fixturePath)) continue;
+    const raw = JSON.parse(fs.readFileSync(fixturePath, "utf8")) as {
+      strategicAgreement?: { contractId?: number };
+    };
+    if (raw.strategicAgreement?.contractId) {
+      return String(raw.strategicAgreement.contractId);
+    }
+  }
+  return "9";
 }
 
 function loadLocalQaCreds(): { email: string; password: string } {

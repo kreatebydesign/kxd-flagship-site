@@ -351,12 +351,6 @@ export function StaffOversightScreen({
     canReviewPayroll &&
     isFounderPayrollReviewHash(locationHash);
 
-  useEffect(() => {
-    if (!payrollReview) return;
-    const el = document.getElementById(FOUNDER_PAYROLL_SECTION_ID);
-    el?.scrollIntoView({ block: "start", behavior: "auto" });
-  }, [payrollReview, locationHash]);
-
   const shellActiveId = useMemo(() => {
     if (FOUNDER_HYBRID_SHELL_ENABLED) {
       return resolveFounderActiveNavId("/admin/operations/staff/oversight", locationHash);

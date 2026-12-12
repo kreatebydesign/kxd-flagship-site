@@ -10,7 +10,6 @@ import { QuickActionBar } from "@/components/admin/operations/quick-actions";
 import { FounderHybridSidebarNav } from "@/components/admin/founder-hybrid/FounderHybridSidebarNav";
 import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import { resolveFounderActiveNavId } from "@/lib/admin/founder-hybrid/navigation";
-import { FounderWorkspaceScroll } from "@/components/admin/founder-hybrid/FounderWorkspaceScroll";
 import { OperationsSidebarNav } from "./OperationsSidebarNav";
 import { OperationsRouteProgress } from "./OperationsRouteProgress";
 import { OperatorNavLink } from "./OperatorNavLink";
@@ -154,7 +153,6 @@ export function OperationsShellFrame({
 
   return (
     <KxdShell className={shellClass}>
-      <FounderWorkspaceScroll />
       <OperationsRouteProgress />
       <ExecutiveWorkspaceShell clientId={clientId}>
         <div className={appClass}>
