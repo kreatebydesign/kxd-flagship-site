@@ -122,11 +122,11 @@ function buildRoutes(clientId: string, contractId: string): RouteSpec[] {
       expectQuickActions: false,
     },
     { slug: "sales", path: "/admin/sales", expectQuickActions: false },
-    { slug: "finance", path: "/admin/operations/accounts" },
-    { slug: "payroll", path: "/admin/operations/staff/oversight#payroll-review" },
-    { slug: "team", path: "/admin/operations/staff/oversight" },
-    { slug: "insights", path: "/admin/operations/intelligence" },
-    { slug: "settings", path: "/admin/operations/settings" },
+    { slug: "finance", path: "/admin/operations/accounts", expectQuickActions: false },
+    { slug: "payroll", path: "/admin/operations/staff/oversight#payroll-review", expectQuickActions: false },
+    { slug: "team", path: "/admin/operations/staff/oversight", expectQuickActions: false },
+    { slug: "insights", path: "/admin/operations/intelligence", expectQuickActions: false },
+    { slug: "settings", path: "/admin/operations/settings", expectQuickActions: false },
     { slug: "staff-home", path: "/admin/operations/staff" },
   ];
 }
@@ -134,7 +134,8 @@ function buildRoutes(clientId: string, contractId: string): RouteSpec[] {
 async function main() {
   const stamp = new Date().toISOString().replace(/[:.]/g, "-");
   const runDir = path.join(OUT_ROOT, stamp);
-  const beforeDir = path.join(runDir, "after-p0-phase2");
+  const captureLabel = process.env.KXD_CAPTURE_LABEL?.trim() || "after-p0-phase2";
+  const beforeDir = path.join(runDir, captureLabel);
   fs.mkdirSync(beforeDir, { recursive: true });
 
   const clientId = loadClientId();

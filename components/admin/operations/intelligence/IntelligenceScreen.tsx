@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
+import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
 import {
   OpsCard,
@@ -21,13 +23,28 @@ export function IntelligenceScreen({ briefing }: { briefing: ExecutiveBriefing }
     : briefing.recommendedActions;
 
   return (
-    <OperationsShell activeId="intelligence">
-      <KxdPage className="kxd-os-page--ops kxd-os-intelligence">
-        <div className="kxd-os-intelligence-ritual-entry">
-          <Link href="/admin/operations/brief" className="kxd-os-ritual-entry-link">
-            Open Morning Brief →
-          </Link>
-        </div>
+    <OperationsShell activeId="intelligence" showQuickActions={false}>
+      <KxdPage
+        className={[
+          "kxd-os-page--ops kxd-os-intelligence",
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-insights" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {FOUNDER_HYBRID_SHELL_ENABLED ? (
+          <OperationsPageHero
+            eyebrow="Insights"
+            title="Evidence and explanation"
+            lead="Briefings, risks, and opportunities from recorded business context. Use Today for what to do next."
+          />
+        ) : (
+          <div className="kxd-os-intelligence-ritual-entry">
+            <Link href="/admin/operations/brief" className="kxd-os-ritual-entry-link">
+              Open Morning Brief →
+            </Link>
+          </div>
+        )}
         <ExecutiveNarrativeBlock
           narrative={briefing.narrative}
           greeting={briefing.greeting}
@@ -37,6 +54,12 @@ export function IntelligenceScreen({ briefing }: { briefing: ExecutiveBriefing }
         />
 
         <ExecutiveHealthSummary snapshot={briefing.healthSnapshot} />
+        {FOUNDER_HYBRID_SHELL_ENABLED ? (
+          <p className="kxd-os-prose--support kxd-founder-insights__health-note" role="note">
+            Health scores summarize available signals only. Low confidence or missing inputs are not
+            a clean bill of health. See individual sections for evidence.
+          </p>
+        ) : null}
 
         <PrimaryRecommendation recommendation={briefing.primaryRecommendation} />
 
@@ -148,8 +171,10 @@ export function IntelligenceScreen({ briefing }: { briefing: ExecutiveBriefing }
             </NarrativeSection>
 
             <NarrativeSection label="Platform Status" subdued>
-              <OpsCard>
-                <p className="kxd-os-meta">{briefing.platformStatus.summary}</p>
+              <OpsCard className="kxd-founder-insights__platform-card">
+                <p className="kxd-os-meta kxd-founder-insights__platform-summary">
+                  {briefing.platformStatus.summary}
+                </p>
                 <ul className="kxd-os-intelligence-platform">
                   {briefing.platformStatus.items.map((item) => (
                     <li key={item.label}>

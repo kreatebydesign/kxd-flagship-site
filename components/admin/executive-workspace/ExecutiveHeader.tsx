@@ -12,6 +12,7 @@ import {
   resolveWorkspaceIdFromPath,
   workspaceLabel,
 } from "@/lib/executive-workspace";
+import { resolveFounderExecutiveHeaderTitle } from "@/lib/admin/founder-hybrid/executive-header";
 
 /** Shared operator chrome identity — visual only; not a security claim. */
 const OPERATOR_IDENTITY_LABEL = "KXD OS // ENCRYPTED ACCESS · 1220";
@@ -33,6 +34,7 @@ export function ExecutiveHeader({
 }) {
   const pathname = usePathname() || "/admin/operations";
   const workspaceId = resolveWorkspaceIdFromPath(pathname);
+  const founderHeaderTitle = resolveFounderExecutiveHeaderTitle(pathname);
   const status = getExecutiveBusinessStatus();
   const identityLabel = arrival ? ARRIVAL_IDENTITY_LABEL : OPERATOR_IDENTITY_LABEL;
 
@@ -81,7 +83,7 @@ export function ExecutiveHeader({
 
       <div className="kxd-exec-header__center">
         <span className="kxd-exec-header__current" aria-live="polite">
-          {workspaceLabel(workspaceId)}
+          {founderHeaderTitle ?? workspaceLabel(workspaceId)}
         </span>
       </div>
 

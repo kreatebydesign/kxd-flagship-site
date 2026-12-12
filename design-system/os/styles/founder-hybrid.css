@@ -9,6 +9,9 @@
   --kxd-founder-sidebar-muted: #b8b2a6;
   --kxd-founder-sidebar-active: #ffffff;
   --kxd-founder-sidebar-accent: #c2aa72;
+  --kxd-founder-gold: #c2aa72;
+  --kxd-founder-gold-soft: color-mix(in srgb, #c2aa72 14%, transparent);
+  --kxd-founder-gold-strong: #a89258;
   --kxd-founder-workspace-bg: #ece8e1;
   --kxd-founder-surface: #faf8f4;
   --kxd-founder-border: #d4cec3;
@@ -1258,7 +1261,112 @@ html.kxd-founder-mobile-nav-open {
 }
 
 .kxd-os-work-engine--founder-hybrid .kxd-os-work-engine__main--planning {
-  max-width: min(48rem, 100%);
+  max-width: min(72rem, 100%);
+}
+
+.kxd-founder-work__hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.kxd-founder-work__hero-actions .kxd-os-work-composer-trigger {
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--kxd-founder-gold) 45%, var(--kxd-founder-border));
+  background: var(--kxd-founder-gold-soft);
+  color: var(--kxd-founder-text);
+  cursor: pointer;
+}
+
+.kxd-founder-work__hero-actions .kxd-os-work-composer-trigger:hover {
+  border-color: var(--kxd-founder-gold);
+  background: color-mix(in srgb, var(--kxd-founder-gold) 22%, var(--kxd-founder-surface));
+}
+
+.kxd-founder-finance-subnav {
+  margin-bottom: 1.25rem;
+}
+
+.kxd-founder-finance-subnav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.kxd-founder-finance-subnav__link {
+  display: inline-flex;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--kxd-founder-text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.kxd-founder-finance-subnav__link:hover {
+  color: var(--kxd-founder-text);
+  background: var(--kxd-founder-surface);
+  border-color: var(--kxd-founder-border);
+}
+
+.kxd-founder-finance-subnav__link--active {
+  color: var(--kxd-founder-text);
+  background: var(--kxd-founder-gold-soft);
+  border-color: color-mix(in srgb, var(--kxd-founder-gold) 35%, var(--kxd-founder-border));
+  box-shadow: inset 2px 0 0 var(--kxd-founder-gold);
+}
+
+.kxd-founder-settings__panel {
+  max-width: 32rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__health-note {
+  margin: 0 0 1.5rem;
+  max-width: var(--khig-reading-width);
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__platform-card.kxd-os-ops-briefing-surface {
+  padding: 1.125rem 1.25rem;
+}
+
+.kxd-founder-hybrid .kxd-founder-insights__platform-summary {
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform {
+  margin: 0;
+  gap: 0.875rem;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform li {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--kxd-founder-surface) 92%, var(--kxd-founder-workspace-bg));
+  border: 1px solid var(--kxd-founder-border);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.kxd-founder-hybrid .kxd-os-intelligence-platform li .kxd-os-meta {
+  margin-top: 0.15rem;
+  padding-left: 0;
 }
 
 @media (max-width: 768px) {

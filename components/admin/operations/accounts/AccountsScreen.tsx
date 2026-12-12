@@ -14,8 +14,10 @@ import {
   KxdTableRow,
   type KxdBadgeVariant,
 } from "@/components/os";
+import { FounderFinanceSubnav } from "@/components/admin/founder-hybrid/FounderFinanceSubnav";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import {
   OpsCard,
   OpsEmpty,
@@ -145,11 +147,23 @@ export function AccountsScreen({
 }: AccountsScreenProps) {
   return (
     <OperationsShell activeId="accounts">
-      <KxdPage className="kxd-os-page--ops">
+      <KxdPage
+        className={[
+          "kxd-os-page--ops",
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-finance" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {FOUNDER_HYBRID_SHELL_ENABLED ? <FounderFinanceSubnav activeId="accounts" /> : null}
         <OperationsPageHero
-          eyebrow="KXD OS · Strategic Account Intelligence"
-          title="Account Intelligence"
-          lead={`${dateDisplay} · Strategic signal across client health, revenue concentration, renewal pressure, and expansion opportunity.`}
+          eyebrow={FOUNDER_HYBRID_SHELL_ENABLED ? "Finance" : "KXD OS · Strategic Account Intelligence"}
+          title={FOUNDER_HYBRID_SHELL_ENABLED ? "Overview" : "Account Intelligence"}
+          lead={
+            FOUNDER_HYBRID_SHELL_ENABLED
+              ? `${dateDisplay}. Retainer concentration, renewal pressure, and relationship signal. Commercial totals follow your ledger and agreements.`
+              : `${dateDisplay} · Strategic signal across client health, revenue concentration, renewal pressure, and expansion opportunity.`
+          }
         />
 
         <div className="kxd-os-ops-hero-row">

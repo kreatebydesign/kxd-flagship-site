@@ -217,13 +217,20 @@ export function WorkPlanningClient({
         ) : null}
 
         <main className="kxd-os-work-engine__main kxd-os-work-engine__main--planning">
-            <header className="kxd-os-work-engine__hero">
-              <p className="kxd-founder-today__eyebrow">Work</p>
-              <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">{greeting}</h1>
-              <p className="kxd-os-work-engine__lede kxd-founder-work__lede">
-                {dateDisplay}. Plan the day. Move what matters. Leave the rest.
-              </p>
-              <p className="kxd-os-work-engine__stats">{statsLine}</p>
+            <header className="kxd-os-work-engine__hero kxd-founder-work__hero">
+              <div className="kxd-founder-work__hero-main">
+                <p className="kxd-founder-today__eyebrow">Work</p>
+                <h1 className="kxd-os-work-engine__headline kxd-founder-work__title">{greeting}</h1>
+                <p className="kxd-os-work-engine__lede kxd-founder-work__lede">
+                  {dateDisplay}. Plan the day. Move what matters. Leave the rest.
+                </p>
+                <p className="kxd-os-work-engine__stats">{statsLine}</p>
+              </div>
+              {embeddedInFounderChrome ? (
+                <div className="kxd-founder-work__hero-actions">
+                  <WorkComposerTrigger />
+                </div>
+              ) : null}
             </header>
 
             <WorkPlanningViews

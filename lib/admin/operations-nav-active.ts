@@ -38,6 +38,9 @@ export function resolveStudioShowQuickActions(pathname: string): boolean {
   if (pathname === "/admin/operations/today") return false;
   if (pathname === "/admin/work" || pathname.startsWith("/admin/work/")) return false;
   if (pathname === "/admin/sales" || pathname.startsWith("/admin/sales/")) return false;
+  if (FOUNDER_HYBRID_SHELL_ENABLED && isFounderPersistentChromeRoute(pathname)) {
+    return false;
+  }
   return true;
 }
 
