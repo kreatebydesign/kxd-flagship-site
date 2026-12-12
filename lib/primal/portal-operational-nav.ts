@@ -26,7 +26,11 @@ export function injectPrimalOperationalNav(
   groups: PortalNavGroup[],
   clientSlug: string | null | undefined,
   visibilityCtx: PortalModuleVisibilityContext,
+  options?: { suppressForPrimalManagementBridge?: boolean },
 ): PortalNavGroup[] {
+  if (options?.suppressForPrimalManagementBridge) {
+    return groups;
+  }
   if (!isPrimalOperationalNavEligible(clientSlug, visibilityCtx)) {
     return groups;
   }
@@ -46,10 +50,11 @@ export function injectPrimalOperationalNav(
     },
   ];
 
-  const existing = new Set(
-    groups.flatMap((g) => g.items.map((i) => i.id)),
+  const existingIds = new Set(groups.flatMap((g) => g.items.map((i) => i.id)));
+  const existingHrefs = new Set(groups.flatMap((g) => g.items.map((i) => i.href)));
+  const toAdd = items.filter(
+    (item) => !existingIds.has(item.id) && !existingHrefs.has(item.href),
   );
-  const toAdd = items.filter((item) => !existing.has(item.id));
   if (toAdd.length === 0) return groups;
 
   const operateIndex = groups.findIndex((g) => g.label === "Work" || g.label === "Headquarters");

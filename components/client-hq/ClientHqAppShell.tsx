@@ -20,6 +20,7 @@ export function ClientHqAppShell({
   websiteEditorUrl = null,
   operatorPreview = null,
   portalMemberEmail = null,
+  suppressPrimalOperationalDeepLinks = false,
 }: {
   children: React.ReactNode;
   companyName?: string;
@@ -37,6 +38,7 @@ export function ClientHqAppShell({
     mode?: "preview" | "staff-test";
   } | null;
   portalMemberEmail?: string | null;
+  suppressPrimalOperationalDeepLinks?: boolean;
 }) {
   const pathname = usePathname();
   const activeId = resolvePortalNavId(pathname);
@@ -56,6 +58,7 @@ export function ClientHqAppShell({
       websiteEditorUrl={websiteEditorUrl}
       operatorPreview={operatorPreview}
       portalMemberEmail={portalMemberEmail}
+      suppressPrimalOperationalDeepLinks={suppressPrimalOperationalDeepLinks}
     >
       {children}
     </ClientHqShell>

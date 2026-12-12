@@ -52,6 +52,7 @@ export interface ClientHqShellProps {
   } | null;
   /** Active portal member email — member-scoped nav (e.g. Primal Reports). */
   portalMemberEmail?: string | null;
+  suppressPrimalOperationalDeepLinks?: boolean;
   children: ReactNode;
 }
 
@@ -79,6 +80,7 @@ export function ClientHqShell({
   websiteEditorUrl = null,
   operatorPreview = null,
   portalMemberEmail = null,
+  suppressPrimalOperationalDeepLinks = false,
   children,
 }: ClientHqShellProps) {
   const navGroups = getEnabledPortalNavGroups(experienceProfile, {
@@ -89,6 +91,7 @@ export function ClientHqShell({
     websiteEditorUrl,
     portalMemberEmail,
     isOperatorPreview: Boolean(operatorPreview),
+    suppressPrimalOperationalDeepLinks,
   });
   const branding = editionBranding;
   const cssVars = experienceProfile
