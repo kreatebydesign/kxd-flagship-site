@@ -89,12 +89,13 @@ async function main(): Promise<void> {
     staffRole: "business_development_specialist",
     password: bdsPassword,
   });
+  const bdsOtherPassword = randomPassword();
   const bdsOtherUserId = await upsertUser(payload, {
     email: BDS_OTHER_EMAIL,
     displayName: "Preview QA BDS Other",
     role: "editor",
     staffRole: "business_development_specialist",
-    password: randomPassword(),
+    password: bdsOtherPassword,
   });
   const operatorUserId = await upsertUser(payload, {
     email: OPERATOR_EMAIL,
@@ -129,7 +130,11 @@ async function main(): Promise<void> {
     previewBranch: "preview-kxd-os",
     users: {
       bds: { email: BDS_EMAIL, userId: bdsUserId, password: bdsPassword },
-      bdsOther: { email: BDS_OTHER_EMAIL, userId: bdsOtherUserId },
+      bdsOther: {
+        email: BDS_OTHER_EMAIL,
+        userId: bdsOtherUserId,
+        password: bdsOtherPassword,
+      },
       operator: {
         email: OPERATOR_EMAIL,
         userId: operatorUserId,
