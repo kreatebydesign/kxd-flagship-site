@@ -132,6 +132,7 @@ export default async function PortalAppLayout({ children }: { children: React.Re
         commercialNavAvailable={commercialNavAvailable}
         websiteEditorUrl={websiteEditorUrl}
         portalMemberEmail={session.email}
+        suppressPrimalOperationalDeepLinks={primalMgmtSession}
         operatorPreview={
           session.isOperatorPreview
             ? {
