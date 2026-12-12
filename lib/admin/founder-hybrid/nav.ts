@@ -40,19 +40,19 @@ export const FOUNDER_PRIMARY_NAV: FounderPrimaryNavItem[] = [
     id: "accounts",
     label: "Finance",
     href: "/admin/operations/accounts",
-    alsoActiveFor: ["money-moves", "commercial-agreements", "reports", "reporting-ops"],
-  },
-  {
-    id: "staff-payroll",
-    label: "Payroll",
-    href: "/admin/operations/staff/oversight#payroll-review",
-    alsoActiveFor: ["staff"],
+    alsoActiveFor: [
+      "money-moves",
+      "commercial-agreements",
+      "reports",
+      "reporting-ops",
+      "staff-payroll",
+    ],
   },
   {
     id: "staff",
     label: "Team",
     href: "/admin/operations/staff/oversight",
-    alsoActiveFor: ["training", "staff-documents", "staff-time", "staff-my-work", "staff-payroll"],
+    alsoActiveFor: ["training", "staff-documents", "staff-time", "staff-my-work", "staff"],
   },
   {
     id: "intelligence",
@@ -61,6 +61,33 @@ export const FOUNDER_PRIMARY_NAV: FounderPrimaryNavItem[] = [
     alsoActiveFor: ["brain", "founder-intelligence", "executive", "timeline", "strategy"],
   },
 ];
+
+/** Finance section destinations (routes unchanged; presentation only). */
+export const FOUNDER_FINANCE_SUB_NAV = [
+  { id: "accounts" as const, label: "Overview", href: "/admin/operations/accounts" },
+  {
+    id: "staff-payroll" as const,
+    label: "Payroll",
+    href: "/admin/operations/staff/oversight#payroll-review",
+  },
+  { id: "money-moves" as const, label: "Money moves", href: "/admin/operations/money-moves" },
+  {
+    id: "commercial-agreements" as const,
+    label: "Agreements",
+    href: "/admin/operations/commercial-agreements",
+  },
+] as const;
+
+export function isFounderFinanceSectionActive(activeId: OperationsNavId): boolean {
+  return (
+    activeId === "accounts" ||
+    activeId === "staff-payroll" ||
+    activeId === "money-moves" ||
+    activeId === "commercial-agreements" ||
+    activeId === "reports" ||
+    activeId === "reporting-ops"
+  );
+}
 
 export const FOUNDER_SETTINGS_HREFS = [
   { label: "Settings", href: "/admin/operations/settings", id: "settings" as const },

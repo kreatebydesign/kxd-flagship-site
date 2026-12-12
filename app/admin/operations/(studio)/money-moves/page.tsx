@@ -13,8 +13,10 @@ import {
   KxdSection,
   type KxdBadgeVariant,
 } from "@/components/os";
+import { FounderFinanceDataNotice } from "@/components/admin/founder-hybrid/FounderFinanceDataNotice";
 import { OperationsPageHero } from "@/components/admin/operations/shared/OperationsPageHero";
 import { OperationsShell } from "@/components/admin/operations/shared/OperationsShell";
+import { FOUNDER_HYBRID_SHELL_ENABLED } from "@/lib/admin/founder-hybrid/flags";
 import { loadMoneyMovesSnapshot, loadSalesMemory } from "@/lib/commercial";
 import type { MoneyMoveState } from "@/lib/commercial";
 
@@ -57,25 +59,29 @@ export default async function MoneyMovesPage() {
     moves.items.filter((i) => i.state === state);
 
   return (
-    <OperationsShell activeId="money-moves">
-      <KxdPage>
+    <OperationsShell activeId="money-moves" showQuickActions={false}>
+      <KxdPage
+        className={[
+          FOUNDER_HYBRID_SHELL_ENABLED ? "kxd-founder-page kxd-founder-finance" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         <OperationsPageHero
-          eyebrow="Business"
+          eyebrow={FOUNDER_HYBRID_SHELL_ENABLED ? "Finance" : "Business"}
           title="Money Moves"
-          lead="What money exists now, what is coming, what is blocked by action, and what needs confirmation — from canonical commercial truth only."
+          lead="Verified commercial totals and action queue. Tracked client retainers on Finance Overview are separate; compare sources instead of assuming they match."
         />
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(10rem, 1fr))",
-            gap: "1rem",
-            marginBottom: "1.5rem",
-          }}
-        >
+        {FOUNDER_HYBRID_SHELL_ENABLED ? (
+          <FounderFinanceDataNotice trackedNote="See Finance Overview for tracked MRR from client fields." />
+        ) : null}
+
+        <div className="kxd-founder-finance__metrics">
           <KxdMetric
             label="Verified MRR"
             value={money(moves.totals.currentVerifiedMrrCents)}
+            sub="Agreements & ledger"
           />
           <KxdMetric
             label="Pending / future MRR"

@@ -11,6 +11,7 @@ import {
   type LicensingDeliverable,
   type WhiteSpaceOpportunity,
 } from "@/components/admin/operations/accounts/AccountsScreen";
+import { loadMoneyMovesSnapshot } from "@/lib/commercial";
 
 export const dynamic = "force-dynamic";
 
@@ -325,6 +326,14 @@ export default async function AccountsPage() {
       ? Math.round(allScores.reduce((sum, account) => sum + account.score, 0) / allScores.length)
       : 0;
 
+  let verifiedMrrDisplay: string | null = null;
+  try {
+    const commercial = await loadMoneyMovesSnapshot();
+    verifiedMrrDisplay = fmtMoney(commercial.totals.currentVerifiedMrrCents / 100);
+  } catch {
+    verifiedMrrDisplay = null;
+  }
+
   const kpis = [
     {
       label: "Active Clients",
@@ -333,11 +342,21 @@ export default async function AccountsPage() {
       alert: false,
     },
     {
-      label: "Monthly Revenue",
+      label: "Tracked MRR",
       value: fmtMoney(totalMRR),
-      sub: `${activeWithMRR.length} retainer clients`,
+      sub: `Client retainer fields · ${activeWithMRR.length} relationships`,
       alert: false,
     },
+    ...(verifiedMrrDisplay
+      ? [
+          {
+            label: "Verified MRR",
+            value: verifiedMrrDisplay,
+            sub: "Commercial agreements & Money Moves ledger",
+            alert: false,
+          },
+        ]
+      : []),
     {
       label: "Avg Account Score",
       value: String(avgScore),
@@ -347,13 +366,13 @@ export default async function AccountsPage() {
     {
       label: "Concentration Risk",
       value: `${top1Pct}%`,
-      sub: `Top 3 = ${top3Pct}% of MRR`,
+      sub: `Top 3 = ${top3Pct}% of tracked MRR`,
       alert: concentrationRisk === "high",
     },
     {
       label: "Founder Alerts",
       value: String(founderAttention.length),
-      sub: founderAttention.length === 0 ? "All clear" : "Action required",
+      sub: founderAttention.length === 0 ? "No alerts surfaced" : "Action required",
       alert: founderAttention.length > 0,
     },
     {
@@ -423,6 +442,7 @@ export default async function AccountsPage() {
         top1Name: activeWithMRR[0]?.name ?? "—",
         top1MRR: fmtMoney(top1MRR),
       }}
+      verifiedMrrDisplay={verifiedMrrDisplay}
     />
   );
 }

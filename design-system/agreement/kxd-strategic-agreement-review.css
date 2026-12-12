@@ -80,6 +80,46 @@
 .kxd-strategic-agreement__header-actions {
   flex: 1 1 16rem;
   max-width: 100%;
+  min-width: min(100%, 18rem);
+}
+
+.kxd-strategic-agreement__signing-issuance {
+  display: grid;
+  gap: 0.65rem 0.85rem;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--kxd-founder-border, #d4cec3);
+  background: color-mix(in srgb, var(--kxd-founder-surface, #faf8f4) 94%, #ffffff);
+}
+
+@media (min-width: 720px) {
+  .kxd-strategic-agreement__header {
+    align-items: stretch;
+  }
+
+  .kxd-strategic-agreement__header-actions {
+    flex: 0 1 22rem;
+    margin-left: auto;
+  }
+
+  .kxd-strategic-agreement__signing-issuance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kxd-strategic-agreement__signing-issuance .kxd-os-field:first-of-type {
+    grid-column: 1;
+  }
+
+  .kxd-strategic-agreement__signing-issuance .kxd-os-field:nth-of-type(2) {
+    grid-column: 2;
+  }
+
+  .kxd-strategic-agreement__signing-issuance .kxd-os-btn,
+  .kxd-strategic-agreement__signing-issuance .kxd-strategic-agreement__sign-status {
+    grid-column: 1 / -1;
+  }
 }
 
 .kxd-strategic-agreement__nav-strip {

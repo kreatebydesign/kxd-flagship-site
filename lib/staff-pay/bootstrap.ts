@@ -2,7 +2,7 @@ import "server-only";
 
 import type { Payload } from "payload";
 import { sql } from "@payloadcms/db-postgres";
-import { getConnectPostgresExecutor } from "@/lib/connect/db";
+import { canUseConnectPostgres, getConnectPostgresExecutor } from "@/lib/connect/db";
 import { STAFF_PAYROLL_DEFAULTS } from "./constants";
 import {
   ensureStaffPayPeriodHorizon,
@@ -33,6 +33,9 @@ async function dbExecute(payload: Payload, query: ReturnType<typeof sql>): Promi
 }
 
 export async function ensureStaffPayrollFoundation(payload: Payload): Promise<void> {
+  if (!canUseConnectPostgres(payload)) {
+    return;
+  }
   if (!bootstrapPromise) {
     bootstrapPromise = runBootstrap(payload).catch((error) => {
       bootstrapPromise = null;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { KxdIntelligenceTrigger, KxdOsLogo } from "@/components/os";
 import { openActivityCenter } from "@/lib/activity-engine/events";
 import {
@@ -12,6 +13,7 @@ import {
   resolveWorkspaceIdFromPath,
   workspaceLabel,
 } from "@/lib/executive-workspace";
+import { resolveFounderExecutiveHeaderTitle } from "@/lib/admin/founder-hybrid/executive-header";
 
 /** Shared operator chrome identity — visual only; not a security claim. */
 const OPERATOR_IDENTITY_LABEL = "KXD OS // ENCRYPTED ACCESS · 1220";
@@ -32,7 +34,23 @@ export function ExecutiveHeader({
   arrival?: boolean;
 }) {
   const pathname = usePathname() || "/admin/operations";
+  const [locationHash, setLocationHash] = useState(() =>
+    typeof window === "undefined" ? "" : window.location.hash,
+  );
+  useLayoutEffect(() => {
+    setLocationHash(window.location.hash);
+  }, [pathname]);
+
+  useEffect(() => {
+    const sync = () => setLocationHash(window.location.hash);
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
   const workspaceId = resolveWorkspaceIdFromPath(pathname);
+  const founderHeaderTitle = resolveFounderExecutiveHeaderTitle(pathname, locationHash);
+  const hideHeaderIntel =
+    pathname === "/admin/operations/intelligence" ||
+    pathname.startsWith("/admin/operations/intelligence/");
   const status = getExecutiveBusinessStatus();
   const identityLabel = arrival ? ARRIVAL_IDENTITY_LABEL : OPERATOR_IDENTITY_LABEL;
 
@@ -43,7 +61,7 @@ export function ExecutiveHeader({
       data-experience={arrival ? "held" : undefined}
     >
       <div className="kxd-exec-header__left">
-        <KxdOsLogo height={18} className="kxd-exec-header__brand" />
+        <KxdOsLogo height={22} className="kxd-exec-header__brand" />
         <nav
           className="kxd-exec-header__workspaces"
           aria-label="Workspaces"
@@ -81,12 +99,12 @@ export function ExecutiveHeader({
 
       <div className="kxd-exec-header__center">
         <span className="kxd-exec-header__current" aria-live="polite">
-          {workspaceLabel(workspaceId)}
+          {founderHeaderTitle ?? workspaceLabel(workspaceId)}
         </span>
       </div>
 
       <div className="kxd-exec-header__right">
-        {!arrival ? (
+        {!arrival && !hideHeaderIntel ? (
           <KxdIntelligenceTrigger className="kxd-exec-header__intel" compact />
         ) : null}
         <button

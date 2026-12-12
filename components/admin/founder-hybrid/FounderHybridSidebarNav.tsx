@@ -1,16 +1,22 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { OperatorNavLink } from "@/components/admin/operations/shared/OperatorNavLink";
 import type { OperationsNavId } from "@/components/admin/operations/shared/operations-nav";
 import {
+  FOUNDER_FINANCE_SUB_NAV,
   FOUNDER_PRIMARY_NAV,
   FOUNDER_SETTINGS_HREFS,
   getFounderAdvancedNavGroups,
   isFounderPrimaryNavActive,
 } from "@/lib/admin/founder-hybrid/nav";
 import { FounderNavIcon, useFlagshipExperienceActive } from "@/components/os/flagship";
+import {
+  isFounderPayrollReviewHash,
+  shouldExpandFounderFinanceSubnav,
+} from "@/lib/admin/founder-hybrid/navigation";
 
 export interface FounderHybridSidebarNavProps {
   activeId: OperationsNavId;
@@ -18,8 +24,17 @@ export interface FounderHybridSidebarNavProps {
 
 export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavProps) {
   const [toolsOpen, setToolsOpen] = useState(false);
+  const pathname = usePathname() ?? "";
+  const [locationHash, setLocationHash] = useState("");
   const advancedGroups = getFounderAdvancedNavGroups();
   const flagshipIcons = useFlagshipExperienceActive();
+
+  useEffect(() => {
+    const sync = () => setLocationHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
 
   return (
     <div className="kxd-founder-sidebar">
@@ -30,8 +45,10 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
         <ul className="kxd-founder-sidebar__list">
           {FOUNDER_PRIMARY_NAV.map((item) => {
             const isActive = isFounderPrimaryNavActive(activeId, item);
+            const showFinanceSub = item.id === "accounts";
+            const financeOpen = showFinanceSub && shouldExpandFounderFinanceSubnav(activeId);
             return (
-              <li key={item.id}>
+              <li key={item.id} className={showFinanceSub ? "kxd-founder-sidebar__item--finance" : undefined}>
                 <OperatorNavLink
                   href={item.href}
                   className={[
@@ -40,11 +57,46 @@ export function FounderHybridSidebarNav({ activeId }: FounderHybridSidebarNavPro
                   ]
                     .filter(Boolean)
                     .join(" ")}
-                  aria-current={isActive ? "page" : undefined}
+                  aria-current={isActive && !financeOpen ? "page" : undefined}
                 >
                   {flagshipIcons ? <FounderNavIcon navId={item.id} /> : null}
                   {item.label}
                 </OperatorNavLink>
+                {showFinanceSub && financeOpen ? (
+                  <ul
+                    className={[
+                      "kxd-founder-sidebar__sub",
+                      financeOpen ? "kxd-founder-sidebar__sub--open" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    aria-label="Finance"
+                  >
+                    {FOUNDER_FINANCE_SUB_NAV.map((sub) => {
+                      const subActive =
+                        activeId === sub.id ||
+                        (sub.id === "staff-payroll" &&
+                          pathname.startsWith("/admin/operations/staff/oversight") &&
+                          isFounderPayrollReviewHash(locationHash));
+                      return (
+                        <li key={sub.id}>
+                          <OperatorNavLink
+                            href={sub.href}
+                            className={[
+                              "kxd-founder-sidebar__sub-link",
+                              subActive ? "kxd-founder-sidebar__sub-link--active" : "",
+                            ]
+                              .filter(Boolean)
+                              .join(" ")}
+                            aria-current={subActive ? "page" : undefined}
+                          >
+                            {sub.label}
+                          </OperatorNavLink>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
               </li>
             );
           })}

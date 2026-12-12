@@ -39,6 +39,10 @@ export function resolveStudioShowQuickActions(pathname: string): boolean {
   if (pathname === "/admin/work" || pathname.startsWith("/admin/work/")) return false;
   if (pathname === "/admin/sales" || pathname.startsWith("/admin/sales/")) return false;
   if (pathname.startsWith("/admin/operations/design-system/flagship-review")) return false;
+  if (pathname.startsWith("/admin/operations/staff/oversight")) return false;
+  if (FOUNDER_HYBRID_SHELL_ENABLED && isFounderPersistentChromeRoute(pathname)) {
+    return false;
+  }
   return true;
 }
 
@@ -58,7 +62,12 @@ export function isStudioPersistentChromeRoute(pathname: string): boolean {
  */
 export function isFounderPersistentChromeRoute(pathname: string): boolean {
   if (!FOUNDER_HYBRID_SHELL_ENABLED) return false;
-  if (pathname.startsWith("/admin/operations/staff")) return false;
+  if (
+    pathname.startsWith("/admin/operations/staff") &&
+    !pathname.startsWith("/admin/operations/staff/oversight")
+  ) {
+    return false;
+  }
   if (isStudioRitualRoute(pathname)) return false;
 
   if (pathname.startsWith("/admin/operations/")) return true;
@@ -97,7 +106,10 @@ function resolveFounderPrimaryNavId(pathname: string): OperationsNavId | null {
       const nested = pathname.startsWith(`${nav.href}/`);
       if (!exact && !nested) continue;
       if (!match || nav.href.length > match.href.length) {
-        match = { href: nav.href, id: primaryId };
+        match = {
+          href: nav.href,
+          id: FOUNDER_HYBRID_SHELL_ENABLED ? nav.id : primaryId,
+        };
       }
     }
   }

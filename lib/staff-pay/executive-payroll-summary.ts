@@ -3,7 +3,7 @@ import "server-only";
 import { sql } from "@payloadcms/db-postgres";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { getConnectPostgresExecutor } from "@/lib/connect/db";
+import { canUseConnectPostgres, getConnectPostgresExecutor } from "@/lib/connect/db";
 import { ensureStaffPayrollFoundation, loadUpcomingPaydaySummary } from "./bootstrap";
 import { loadStaffWageSettlementSummary } from "./wage-payments/load-settlement";
 import {
@@ -49,8 +49,26 @@ export type ExecutivePayrollSummary = {
   disclaimer: string;
 };
 
+function localSqlitePayrollSummaryPlaceholder(): ExecutivePayrollSummary {
+  return {
+    generatedAt: new Date().toISOString(),
+    nextPayday: null,
+    nextPeriodLabel: null,
+    accruingPeriodLabel: null,
+    overduePayPeriodLabels: [],
+    employees: [],
+    hasUnresolvedExcess: false,
+    hasOverdueWages: false,
+    disclaimer:
+      "Payroll ledger data is not available on local SQLite. Team oversight and time tools still work. Full payroll requires the Postgres payroll schema (payroll release integration).",
+  };
+}
+
 export async function loadExecutivePayrollSummary(): Promise<ExecutivePayrollSummary> {
   const payload = await getPayload({ config });
+  if (!canUseConnectPostgres(payload)) {
+    return localSqlitePayrollSummaryPlaceholder();
+  }
   await ensureStaffPayrollFoundation(payload);
 
   const payday = await loadUpcomingPaydaySummary(payload);

@@ -15,6 +15,7 @@ import { formatUsdFromCents } from "./money";
 import { TYLER_PERIOD_1_ROUNDING_TRUE_UP_CENTS } from "./tyler-nov27-payroll-bundle";
 import { tylerPeriod1RoundingTrueUpIfUnsettled } from "./rounding-true-up";
 import { listActiveAllocationsForStaff } from "./wage-payments/queries";
+import { canUseConnectPostgres } from "@/lib/connect/db";
 
 export type PayrollFounderEmployeeRow = {
   staffUserId: number;
@@ -52,13 +53,16 @@ function formatHoursMinutes(totalMinutes: number): string {
   return `${h}h ${m}m`;
 }
 
-export async function loadPayrollFounderWorkspace(): Promise<PayrollFounderWorkspace> {
+export async function loadPayrollFounderWorkspace(): Promise<PayrollFounderWorkspace | null> {
+  const payload = await getPayload({ config });
+  if (!canUseConnectPostgres(payload)) {
+    return null;
+  }
+
   const [summary, oversight] = await Promise.all([
     loadExecutivePayrollSummary(),
     loadStaffOversight(),
   ]);
-
-  const payload = await getPayload({ config });
   const staffUsers = await payload.find({
     collection: "users",
     where: { staffRole: { not_equals: "none" } },

@@ -287,9 +287,9 @@ export function FounderHybridTodayScreen({
         />
         <MetricCard
           label="Clients"
-          value="Review"
-          detail="Accounts that may need attention"
-          href="/admin/operations/clients?view=attention"
+          value="Portfolio"
+          detail="Relationship signal and next actions"
+          href="/admin/operations/clients"
         />
         <MetricCard
           label="Sales"
