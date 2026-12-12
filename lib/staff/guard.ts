@@ -134,8 +134,11 @@ export async function requireStaffCapabilityApi(
 }
 
 /** Read-only staff API gate — allows operator preview of staff surfaces. */
-export async function requireStaffCapabilityReadApi(capability: StaffCapability) {
-  const auth = await requirePayloadAdminApi();
+export async function requireStaffCapabilityReadApi(
+  capability: StaffCapability,
+  request?: Request,
+) {
+  const auth = await requirePayloadAdminApi(request);
   if (auth instanceof NextResponse) return auth;
   const actor = staffActorFromUser(auth);
   if (!actor) {

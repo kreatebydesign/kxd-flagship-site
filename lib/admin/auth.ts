@@ -67,8 +67,12 @@ async function payloadAuthHeaders(inbound?: HeadersInit): Promise<Headers> {
     .map((entry) => `${entry.name}=${entry.value}`)
     .join("; ");
   const fromHeaders = headersList.get("cookie");
-  // Only middleware may set this (see middleware.ts nextWithPath). Never read from inbound Request.
-  const forwarded = headersList.get("x-kxd-forwarded-cookie") ?? undefined;
+  // Middleware strips client spoofing, then sets x-kxd-forwarded-cookie on the forwarded
+  // Request (see middleware.ts). Fall back to inbound when next/headers() omits it on POST.
+  const forwarded =
+    headersList.get("x-kxd-forwarded-cookie") ??
+    inboundHeaders?.get("x-kxd-forwarded-cookie") ??
+    undefined;
   const fromRequest = inboundHeaders?.get("cookie") ?? undefined;
   const cookieParts =
     forwarded || fromStore
@@ -128,7 +132,9 @@ export async function getPayloadAdminUserFromRequest(request: Request) {
  * Restricted staff roles are deny-by-default against non-allowlisted API paths.
  */
 export async function requirePayloadAdminApi(request?: Request) {
-  const user = await resolvePayloadAdminUserFromHeaders(request?.headers);
+  const user = request
+    ? await getPayloadAdminUserFromRequest(request)
+    : await getPayloadAdminUser();
   if (!user) {
     return NextResponse.json(
       { success: false, ok: false, error: "Unauthorized." },

@@ -12,8 +12,8 @@ export const runtime = "nodejs";
 
 type RouteContext = { params: Promise<{ templateId: string }> };
 
-export async function GET(_request: Request, context: RouteContext) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+export async function GET(request: Request, context: RouteContext) {
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const templateId = Number((await context.params).templateId);
@@ -30,7 +30,7 @@ export async function GET(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const templateId = Number((await context.params).templateId);

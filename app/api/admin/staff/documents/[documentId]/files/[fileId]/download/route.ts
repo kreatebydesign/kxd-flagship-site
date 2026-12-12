@@ -9,7 +9,7 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ documentId: string; fileId: string }> },
 ) {
-  const gated = await requireStaffCapabilityReadApi("staff.documents.read");
+  const gated = await requireStaffCapabilityReadApi("staff.documents.read", req);
   if (gated instanceof NextResponse) return gated;
 
   const params = await context.params;
