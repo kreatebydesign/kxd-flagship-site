@@ -85,6 +85,10 @@ for (const step of steps) {
       stdio: "inherit",
       env: {
         ...process.env,
+        KXD_PREVIEW_PRODUCT_CERT: process.env.KXD_PREVIEW_PRODUCT_CERT ?? "",
+        QA_BASE_URL: process.env.QA_BASE_URL ?? "",
+        VERCEL_SHARE_URL: process.env.VERCEL_SHARE_URL ?? "",
+        KXD_PREVIEW_QA_CREDENTIALS_PATH: process.env.KXD_PREVIEW_QA_CREDENTIALS_PATH ?? "",
         KXD_SALES_DEV_ISOLATED: process.env.KXD_SALES_DEV_ISOLATED ?? "1",
         KXD_SERVER_ONLY_SHIM: process.env.KXD_SERVER_ONLY_SHIM ?? "1",
         PAYLOAD_SQLITE_PATH:

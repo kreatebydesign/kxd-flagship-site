@@ -1,0 +1,15 @@
+{
+  "auditedAt": "2026-12-12T11:33:54.397Z",
+  "hostHint": "preview-kxd-os",
+  "salesLeadsColumnCount": 37,
+  "missingSalesLeadsColumns": [],
+  "missingSalesStatusEnumValues": [],
+  "missingSalesTables": [],
+  "appliedReleaseMigrations": [
+    "20261203_sales_intelligence_s2_s3_radar",
+    "20261205_sales_stage_b_c_closure",
+    "20261209_sales_prospect_suppressions",
+    "20261212_sales_leads_intelligence_qualification_fields"
+  ],
+  "pass": true
+}

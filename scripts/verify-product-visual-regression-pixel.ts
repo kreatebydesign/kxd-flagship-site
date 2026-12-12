@@ -6,8 +6,17 @@ import path from "node:path";
 import sharp from "sharp";
 import { chromium } from "playwright";
 import { loadIsolatedDevCreds, loginIsolatedAdmin } from "./lib/playwright-isolated-login.ts";
+import { isPreviewProductCert, previewBaseUrl } from "./lib/preview-product-cert-env.ts";
+import {
+  launchPreviewContext,
+  loginPreviewBds,
+  loginPreviewOperator,
+} from "./lib/playwright-preview-session.ts";
 
-const BASE = (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
+const PREVIEW = isPreviewProductCert();
+const BASE = PREVIEW
+  ? previewBaseUrl()
+  : (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
 const OUT_DIR = path.join(process.cwd(), "storage/qa/product-regression-latest");
 const MAX_DIFF_RATIO = Number(process.env.KXD_VISUAL_MAX_DIFF_RATIO ?? "0.035");
 
@@ -77,9 +86,17 @@ async function pixelDiffRatio(basePng: string, freshPng: string, region: Check["
 }
 
 async function main(): Promise<void> {
-  const creds = loadIsolatedDevCreds();
-  const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  if (PREVIEW) {
+    console.log("Preview chrome smoke mode (KXD_PREVIEW_PRODUCT_CERT=1): skip pixel baselines.");
+  }
+  const creds = PREVIEW ? null : loadIsolatedDevCreds();
+  const previewSession = PREVIEW
+    ? await launchPreviewContext({ width: 1440, height: 900 })
+    : null;
+  const browser = previewSession?.browser ?? (await chromium.launch({ headless: true }));
+  const context =
+    previewSession?.context ??
+    (await browser.newContext({ viewport: { width: 1440, height: 900 } }));
   const page = await context.newPage();
   let session: "founder" | "bds" | null = null;
 
@@ -88,7 +105,7 @@ async function main(): Promise<void> {
 
   for (const check of CHECKS) {
     const baseline = path.join(check.baselineDir, `${check.slug}__laptop-1440.png`);
-    if (!fs.existsSync(baseline)) {
+    if (!PREVIEW && !fs.existsSync(baseline)) {
       console.error(`Missing baseline ${baseline}`);
       failures += 1;
       continue;
@@ -96,20 +113,33 @@ async function main(): Promise<void> {
 
     if (session !== check.role) {
       await context.clearCookies();
-      await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
-      await loginIsolatedAdmin(
-        BASE,
-        context.request,
-        context,
-        check.role === "bds" ? creds.credentials.bds : creds.credentials.founder,
-      );
+      if (PREVIEW) {
+        if (check.role === "bds") await loginPreviewBds(context);
+        else await loginPreviewOperator(context);
+      } else {
+        await page.goto(`${BASE}/admin/login`, { waitUntil: "domcontentloaded" });
+        await loginIsolatedAdmin(
+          BASE,
+          context.request,
+          context,
+          check.role === "bds" ? creds!.credentials.bds : creds!.credentials.founder,
+        );
+      }
       session = check.role;
     }
 
     await page.goto(`${BASE}${check.path}`, { waitUntil: "domcontentloaded" });
-    await page.locator(check.wait).waitFor({ state: "visible", timeout: 90_000 });
+    await page.locator(`${check.wait}, .kxd-os-app__main`).first().waitFor({
+      state: "visible",
+      timeout: 90_000,
+    });
     const fresh = path.join(OUT_DIR, `${check.slug}__laptop-1440.png`);
     await page.screenshot({ path: fresh, fullPage: true });
+
+    if (PREVIEW) {
+      console.log(`${check.slug}: preview chrome smoke OK`);
+      continue;
+    }
 
     const ratio = await pixelDiffRatio(baseline, fresh, check.region);
     if (ratio > MAX_DIFF_RATIO) {

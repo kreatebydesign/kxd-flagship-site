@@ -17,8 +17,17 @@ import {
   loadProductCertManifest,
   PRODUCT_CERT_MANIFEST_PATH,
 } from "../lib/product-certification/cert-manifest.ts";
+import { isPreviewProductCert, previewBaseUrl } from "./lib/preview-product-cert-env.ts";
+import {
+  launchPreviewContext,
+  loginPreviewBds,
+  loginPreviewOperator,
+} from "./lib/playwright-preview-session.ts";
 
-const BASE = (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
+const PREVIEW = isPreviewProductCert();
+const BASE = PREVIEW
+  ? previewBaseUrl()
+  : (process.env.QA_BASE_URL?.trim() || "http://localhost:3001").replace(/\/$/, "");
 const COVERAGE = path.join(process.cwd(), "docs/generated/product-route-coverage.json");
 const OUT_DIR = path.join(process.cwd(), "storage/qa/product-route-certification");
 const NAV_TIMEOUT_MS = Number(process.env.KXD_PRODUCT_ROUTE_NAV_MS ?? "45_000");
@@ -281,10 +290,11 @@ async function main(): Promise<void> {
   const shotDir = path.join(OUT_DIR, stamp);
   fs.mkdirSync(shotDir, { recursive: true });
 
-  const creds = loadIsolatedDevCreds();
+  const creds = PREVIEW ? null : loadIsolatedDevCreds();
   const cert = loadProductCertManifest();
-  const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext();
+  const previewSession = PREVIEW ? await launchPreviewContext() : null;
+  const browser = previewSession?.browser ?? (await chromium.launch({ headless: true }));
+  const context = previewSession?.context ?? (await browser.newContext());
   const page = await context.newPage();
   page.setDefaultTimeout(NAV_TIMEOUT_MS);
   page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS);
@@ -303,11 +313,14 @@ async function main(): Promise<void> {
     } else if (role === "portal_partner") {
       throw new Error("portal_partner route without partnerUser fixture in manifest");
     } else if (role === "founder") {
-      await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.founder);
+      if (PREVIEW) await loginPreviewOperator(context);
+      else await loginIsolatedAdmin(BASE, context.request, context, creds!.credentials.founder);
     } else if (role === "bds") {
-      await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.bds);
+      if (PREVIEW) await loginPreviewBds(context);
+      else await loginIsolatedAdmin(BASE, context.request, context, creds!.credentials.bds);
     } else if (role === "cds") {
-      await loginIsolatedAdmin(BASE, context.request, context, creds.credentials.cds);
+      if (PREVIEW) await loginPreviewOperator(context);
+      else await loginIsolatedAdmin(BASE, context.request, context, creds!.credentials.cds);
     }
     sessionRole = role;
   }
