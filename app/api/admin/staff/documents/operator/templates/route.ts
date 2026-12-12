@@ -11,8 +11,8 @@ import type { StaffDocumentTemplateStatus } from "@/lib/staff-documents/types";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-export async function GET() {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+export async function GET(request: Request) {
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const templates = await listStaffDocumentTemplatesForOperator();
@@ -20,7 +20,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const body = (await request.json()) as {
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.manage", request);
   if (gated instanceof NextResponse) return gated;
 
   const body = (await request.json()) as {

@@ -176,9 +176,24 @@ const ackRoute = read(
 );
 const signRoute = read("app/api/admin/staff/documents/[documentId]/sign/route.ts");
 const assignRoute = read("app/api/admin/staff/documents/operator/assign/route.ts");
-assert.match(ackRoute, /requireStaffCapabilityApi\("staff\.documents\.acknowledge"\)/);
-assert.match(signRoute, /requireStaffCapabilityApi\("staff\.documents\.sign"\)/);
-assert.match(assignRoute, /requireStaffCapabilityApi\("admin\.staff-documents\.manage"\)/);
+assert.match(
+  ackRoute,
+  /requireStaffCapabilityApi\("staff\.documents\.acknowledge", request\)/,
+);
+assert.match(signRoute, /requireStaffCapabilityApi\("staff\.documents\.sign", request\)/);
+assert.match(
+  assignRoute,
+  /requireStaffCapabilityApi\("admin\.staff-documents\.manage", request\)/,
+);
+
+const templatesRoute = read("app/api/admin/staff/documents/operator/templates/route.ts");
+assert.match(
+  templatesRoute,
+  /requireStaffCapabilityApi\("admin\.staff-documents\.manage", request\)/,
+);
+const adminAuth = read("lib/admin/auth.ts");
+assert.match(adminAuth, /inboundHeaders\?\.get\("x-kxd-forwarded-cookie"\)/);
+assert.match(adminAuth, /getPayloadAdminUserFromRequest\(request\)/);
 
 const detailPage = read("app/admin/operations/staff/documents/[documentId]/page.tsx");
 assert.match(detailPage, /getStaffDocumentDetail/);

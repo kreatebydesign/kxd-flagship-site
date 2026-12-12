@@ -9,7 +9,7 @@ export async function POST(
   request: Request,
   context: { params: Promise<{ documentId: string }> },
 ) {
-  const gated = await requireStaffCapabilityApi("admin.staff-documents.countersign");
+  const gated = await requireStaffCapabilityApi("admin.staff-documents.countersign", request);
   if (gated instanceof NextResponse) return gated;
 
   const documentId = Number((await context.params).documentId);
